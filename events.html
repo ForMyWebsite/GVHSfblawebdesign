@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="directory.css">
+  <link rel="stylesheet" href="events.css">
   <script defer src="site.js"></script>
   <script defer src="directory.js"></script>
 </head>
@@ -27,103 +28,127 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="page-hero">
+    <section class="page-hero events-hero">
       <div class="shell">
         <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Calendar</span></nav>
-        <p class="eyebrow">Around Concord</p>
         <h1>Community calendar</h1>
-        <p class="lede">Find where local organizers post public meetings, library programs, park activities, and school events.</p>
+        <p class="lede">Find public meetings, library programs, recreation, and school events in and around Concord.</p>
       </div>
     </section>
 
-    <section class="section shell calendar-layout" data-directory aria-labelledby="calendar-heading">
-      <div>
-        <div class="directory-results-header">
-          <h2 id="calendar-heading">Find a calendar</h2>
-          <p class="directory-status" data-result-count role="status"></p>
+    <section class="calendar-feature" aria-labelledby="township-calendar-heading">
+      <div class="shell calendar-feature-inner">
+        <div>
+          <h2 id="township-calendar-heading">Township calendar and announcements</h2>
+          <p>Check Concord Township for meeting agendas, recreation programs, community events, and schedule changes.</p>
         </div>
-        <form class="calendar-filters" data-filters hidden>
-          <fieldset>
-            <legend>Filter by topic</legend>
-            <div class="calendar-filter-options">
-              <label><input type="radio" name="category" value="" checked><span>All topics</span></label>
-              <label><input type="radio" name="category" value="civic"><span>Civic life</span></label>
-              <label><input type="radio" name="category" value="recreation"><span>Recreation</span></label>
-              <label><input type="radio" name="category" value="library"><span>Libraries</span></label>
-              <label><input type="radio" name="category" value="schools"><span>Schools</span></label>
-            </div>
-          </fieldset>
-        </form>
-        <ul class="resource-list calendar-list" data-results>
-          <li class="resource-row" data-category="civic">
-            <article>
-              <p class="resource-tag">Civic life</p>
-              <h3>Township public meetings</h3>
-              <p>Look for Township Council and board meeting notices, agendas, and posted changes on the municipal site.</p>
-              <a class="directory-link" href="https://www.townshipofconcord.com/">Visit Concord Township <span aria-hidden="true">↗</span></a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="recreation">
-            <article>
-              <p class="resource-tag">Recreation</p>
-              <h3>Township recreation and community events</h3>
-              <p>Check township announcements for community gatherings, seasonal programs, venue details, and registration instructions.</p>
-              <a class="directory-link" href="https://www.townshipofconcord.com/">Visit Concord Township <span aria-hidden="true">↗</span></a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="recreation">
-            <article>
-              <p class="resource-tag">Recreation</p>
-              <h3>State park activities</h3>
-              <p>Look up guided walks, educational programs, and outdoor events in the Pennsylvania state parks calendar.</p>
-              <a class="directory-link" href="https://events.dcnr.pa.gov/">Visit the Pennsylvania DCNR calendar <span aria-hidden="true">↗</span></a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="library">
-            <article>
-              <p class="resource-tag">Libraries</p>
-              <h3>Library programs</h3>
-              <p>Browse county library programs, then look for offerings from Rachel Kohl Community Library and nearby branches.</p>
-              <a class="directory-link" href="https://www.delcolibraries.org/">Visit Delaware County Libraries <span aria-hidden="true">↗</span></a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="schools">
-            <article>
-              <p class="resource-tag">Schools</p>
-              <h3>School district calendars</h3>
-              <p>Find the district calendar or choose a school for individual schedules. Check whether an activity is open to the public.</p>
-              <a class="directory-link" href="https://www.garnetvalley.org/">Visit Garnet Valley School District <span aria-hidden="true">↗</span></a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="civic">
-            <article>
-              <p class="resource-tag">Civic life</p>
-              <h3>Household hazardous waste collections</h3>
-              <p>Check the county schedule for collection dates, accepted materials, and whether an appointment is required.</p>
-              <a class="directory-link" href="https://www.delcoswa.org/">Visit the Delaware County Solid Waste Authority <span aria-hidden="true">↗</span></a>
-            </article>
-          </li>
-        </ul>
+        <a class="button button-primary" href="https://www.townshipofconcord.com/">Visit the Township site</a>
       </div>
+    </section>
 
-      <aside class="directory-aside calendar-notes" aria-labelledby="calendar-notes-heading">
-        <p class="eyebrow">Before you go</p>
-        <h2 id="calendar-notes-heading">Check with the organizer</h2>
-        <p>The linked calendars publish current dates and cancellations. Confirm details before you travel.</p>
-        <details>
-          <summary>Attending a public meeting</summary>
-          <p>Find the current agenda, meeting location, and public comment instructions on the organizer’s site.</p>
-        </details>
-        <details>
-          <summary>Registering for a program</summary>
-          <p>Check the audience, cost, capacity, and sign-up deadline. Use the organizer’s registration link when one is provided.</p>
-        </details>
-        <details>
-          <summary>Checking access information</summary>
-          <p>Ask the organizer about step-free entrances, seating, parking, or accommodations before you leave.</p>
-        </details>
-        <a class="directory-link" href="resources.html">Browse local resources <span aria-hidden="true">→</span></a>
-      </aside>
+    <section class="section shell calendar-directory" data-directory aria-labelledby="calendar-heading">
+      <div class="directory-results-header">
+        <h2 id="calendar-heading">Find a calendar by topic</h2>
+        <p class="directory-status" data-result-count role="status"></p>
+      </div>
+      <form class="calendar-filters" data-filters hidden>
+        <fieldset>
+          <legend class="sr-only">Filter by topic</legend>
+          <div class="calendar-filter-options">
+            <label><input type="radio" name="category" value="" checked><span>All topics</span></label>
+            <label><input type="radio" name="category" value="civic"><span>Civic life</span></label>
+            <label><input type="radio" name="category" value="recreation"><span>Recreation</span></label>
+            <label><input type="radio" name="category" value="library"><span>Libraries</span></label>
+            <label><input type="radio" name="category" value="schools"><span>Schools</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <ul class="resource-list calendar-list" data-results>
+        <li class="resource-row" data-category="civic">
+          <article>
+            <p class="resource-tag">Civic life</p>
+            <div>
+              <h3>Township public meetings</h3>
+              <p>Find Township Council and board meeting notices, agendas, and public comment details.</p>
+            </div>
+            <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township</a>
+          </article>
+        </li>
+        <li class="resource-row" data-category="recreation">
+          <article>
+            <p class="resource-tag">Recreation</p>
+            <div>
+              <h3>Township recreation and community events</h3>
+              <p>Find seasonal programs, community gatherings, and registration information.</p>
+            </div>
+            <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township</a>
+          </article>
+        </li>
+        <li class="resource-row" data-category="recreation">
+          <article>
+            <p class="resource-tag">Recreation</p>
+            <div>
+              <h3>State park activities</h3>
+              <p>Browse guided walks, educational programs, and other outdoor events.</p>
+            </div>
+            <a class="directory-link" href="https://events.dcnr.pa.gov/">Pennsylvania DCNR calendar</a>
+          </article>
+        </li>
+        <li class="resource-row" data-category="library">
+          <article>
+            <p class="resource-tag">Libraries</p>
+            <div>
+              <h3>Library programs</h3>
+              <p>Look for events at Rachel Kohl Community Library and other county branches.</p>
+            </div>
+            <a class="directory-link" href="https://www.delcolibraries.org/">Delaware County Libraries</a>
+          </article>
+        </li>
+        <li class="resource-row" data-category="schools">
+          <article>
+            <p class="resource-tag">Schools</p>
+            <div>
+              <h3>School district calendars</h3>
+              <p>Use the district and individual school calendars to find programs open to the public.</p>
+            </div>
+            <a class="directory-link" href="https://www.garnetvalley.org/">Garnet Valley School District</a>
+          </article>
+        </li>
+        <li class="resource-row" data-category="civic">
+          <article>
+            <p class="resource-tag">Civic life</p>
+            <div>
+              <h3>Household hazardous waste collections</h3>
+              <p>Check collection dates, accepted materials, and appointment requirements.</p>
+            </div>
+            <a class="directory-link" href="https://www.delcoswa.org/">Delaware County Solid Waste Authority</a>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="calendar-planning" aria-labelledby="calendar-notes-heading">
+      <div class="shell calendar-planning-inner">
+        <div>
+          <h2 id="calendar-notes-heading">Before you go</h2>
+          <p>Confirm dates, locations, and changes with the organizer before you travel.</p>
+          <a class="directory-link" href="resources.html">Browse local resources</a>
+        </div>
+        <div class="calendar-planning-topics">
+          <details>
+            <summary>Attending a public meeting</summary>
+            <p>Find the current agenda, meeting location, and public comment instructions on the organizer’s site.</p>
+          </details>
+          <details>
+            <summary>Registering for a program</summary>
+            <p>Check the audience, cost, capacity, and sign-up deadline. Use the organizer’s registration link when one is provided.</p>
+          </details>
+          <details>
+            <summary>Checking access information</summary>
+            <p>Ask the organizer about step-free entrances, seating, parking, or accommodations before you leave.</p>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

@@ -1,0 +1,118 @@
+.events-hero {
+  padding-block: clamp(2.3rem, 5vw, 4.5rem);
+}
+
+.calendar-feature {
+  background: var(--white);
+  border-block-end: 1px solid var(--line);
+}
+
+.calendar-feature-inner,
+.calendar-planning-inner {
+  display: grid;
+  align-items: start;
+  gap: 1rem clamp(1rem, 5vw, 4rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+.calendar-feature-inner {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.calendar-feature h2,
+.calendar-planning h2 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+}
+
+.calendar-feature p,
+.calendar-planning p {
+  max-width: 57ch;
+  margin: .65rem 0 0;
+  color: var(--muted);
+}
+
+.calendar-directory {
+  padding-block: clamp(2.4rem, 6vw, 4.5rem);
+}
+
+.calendar-directory .calendar-filters {
+  margin-block: 1.25rem;
+}
+
+.calendar-filter-options label {
+  border-color: var(--line);
+}
+
+.calendar-filter-options label:has(input:checked) {
+  border-color: var(--forest);
+}
+
+.calendar-list .resource-row article {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) minmax(10rem, .45fr);
+  align-items: baseline;
+  gap: .25rem clamp(1rem, 3vw, 2rem);
+  padding: 1.35rem 0;
+}
+
+.calendar-list .resource-row h3 {
+  margin-block-start: 0;
+}
+
+.calendar-list .directory-link {
+  justify-self: start;
+}
+
+.calendar-planning {
+  border-block-start: 1px solid var(--line);
+  background: var(--white);
+}
+
+.calendar-planning-inner {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+}
+
+.calendar-planning-topics details {
+  border-block-start: 1px solid var(--line);
+}
+
+.calendar-planning-topics details:last-child {
+  border-block-end: 1px solid var(--line);
+}
+
+.calendar-planning-topics summary {
+  padding-block: .75rem;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.calendar-planning-topics details p {
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 52rem) {
+  .calendar-list .resource-row article {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .calendar-list .directory-link {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 34rem) {
+  .calendar-feature-inner,
+  .calendar-planning-inner,
+  .calendar-list .resource-row article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendar-feature .button {
+    justify-self: start;
+  }
+
+  .calendar-list .directory-link {
+    grid-column: auto;
+  }
+}

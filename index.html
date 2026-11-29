@@ -30,9 +30,9 @@
       <video class="hero-video" muted loop playsinline preload="none" poster="assets/concord-poster.webp" data-video="assets/concord-aerial.mp4" aria-hidden="true"></video>
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Concord Township, Pennsylvania</p>
-          <h1 id="home-title">Life in Concord,<br> <em>made easier.</em></h1>
-          <p class="hero-description">Find local services, places to go, and ways to get involved in Concord Township, Delaware County.</p>
+          <p class="eyebrow hero-place">Delaware County, Pennsylvania</p>
+          <h1 id="home-title">Welcome to<br> <em>Concord Township.</em></h1>
+          <p class="hero-description">Find township services, public meetings, local events, and help for everyday needs.</p>
           <form class="hero-search" role="search" action="resources.html">
             <label class="sr-only" for="home-search">Search community resources</label>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
@@ -41,39 +41,69 @@
           </form>
         </div>
         <div class="hero-media">
-          <a href="about.html#media">Prototype aerial illustration</a>
+          <span class="media-label">Prototype illustration</span>
+          <a href="https://www.townshipofconcord.com/">Watch the township’s video</a>
           <button type="button" class="video-toggle" aria-label="Play banner video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7Z"/></svg></button>
         </div>
       </div>
     </section>
 
-    <section class="quick-start" aria-labelledby="quick-title">
+    <nav class="home-shortcuts" aria-label="Popular destinations">
       <div class="shell">
-        <div class="quick-header">
-          <h2 id="quick-title">What can we help you find?</h2>
-          <a class="text-link" href="resources.html">View the directory <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <span>Popular destinations</span>
+        <a href="resources.html?q=trash+pickup">Trash &amp; recycling</a>
+        <a href="events.html?category=civic">Public meetings</a>
+        <a href="resources.html?category=parks">Parks &amp; trails</a>
+        <a href="guides.html#new-residents">New resident checklist</a>
+      </div>
+    </nav>
+
+    <section class="section shell home-calendar" aria-labelledby="calendar-title">
+      <div>
+        <p class="eyebrow">Meetings &amp; events</p>
+        <h2 id="calendar-title">Around Concord</h2>
+        <p class="section-intro">Find the current schedule for public meetings, recreation programs, and events hosted by local libraries and schools.</p>
+        <a class="button button-primary" href="events.html">Explore the community calendar</a>
+      </div>
+      <div class="calendar-links">
+        <h3>Browse calendars by topic</h3>
+        <ul>
+          <li><a href="events.html?category=civic">Township meetings</a></li>
+          <li><a href="events.html?category=recreation">Recreation &amp; community events</a></li>
+          <li><a href="events.html?category=library">Library programs</a></li>
+          <li><a href="events.html?category=schools">School calendars</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section home-services" aria-labelledby="services-title">
+      <div class="shell services-layout">
+        <div>
+          <p class="eyebrow">Resource directory</p>
+          <h2 id="services-title">Find a local service</h2>
+          <p class="section-intro">Start with a topic, then follow the link to the organization that provides the service.</p>
+          <a class="text-link" href="resources.html">Search all resources</a>
         </div>
-        <ul class="task-list">
-          <li><a href="resources.html?category=services"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24h22M5 11h18L14 4Zm2 4v6m7-6v6m7-6v6"/></svg><span>Township services</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
-          <li><a href="resources.html?category=parks"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m14 3 6 8h-3l6 8H5l6-8H8Zm0 16v6"/></svg><span>Parks &amp; trails</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
-          <li><a href="resources.html?category=support"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23 5 14C0 9 7 3 11 7l3 3 3-3c4-4 11 2 6 7Z"/></svg><span>Community support</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
-          <li><a href="resources.html?category=education"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23c-3-3-6-4-11-4V5c5 0 8 1 11 4 3-3 6-4 11-4v14c-5 0-8 1-11 4Zm0-14v14"/></svg><span>Library &amp; schools</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
-          <li><a href="events.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="6" width="20" height="18" rx="1"/><path d="M9 3v6m10-6v6M4 12h20m-14 5h2m4 0h2"/></svg><span>Local events</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
+        <ul class="service-list">
+          <li><a href="resources.html?category=services"><strong>Township services</strong><span>Collection, permits, and voting</span></a></li>
+          <li><a href="resources.html?category=parks"><strong>Parks &amp; trails</strong><span>Local parks and places to walk</span></a></li>
+          <li><a href="resources.html?category=support"><strong>Community support</strong><span>Food, housing, and aging services</span></a></li>
+          <li><a href="resources.html?category=education"><strong>Library &amp; schools</strong><span>Programs, branches, and enrollment</span></a></li>
+          <li><a href="resources.html?category=safety"><strong>Public health &amp; safety</strong><span>County health and emergency resources</span></a></li>
+          <li><a href="resources.html?category=transportation"><strong>Transportation</strong><span>Transit and community ride options</span></a></li>
         </ul>
       </div>
     </section>
 
     <section class="section home-guide shell" aria-labelledby="guide-title">
-      <div class="guide-intro">
+      <div>
         <p class="eyebrow">Resident guides</p>
-        <h2 id="guide-title">A practical place<br>to start.</h2>
-        <p>Get oriented, make a plan for the weekend, or find the right office for a question.</p>
-        <a class="text-link" href="guides.html">Explore resident guides <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <h2 id="guide-title">New to Concord?</h2>
+        <p class="section-intro">Use the moving checklist to confirm your address, arrange collection, locate your schools, and update your mail.</p>
       </div>
-      <div class="guide-links">
-        <a href="guides.html#new-residents"><span><strong>New to Concord?</strong><small>Find the services and contacts you’ll need first.</small></span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
-        <a href="events.html"><span><strong>Make plans close to home</strong><small>Find local calendars for meetings, programs, and more.</small></span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
-        <a href="resources.html?category=transportation"><span><strong>Get around the area</strong><small>Find nearby transit and accessible transportation.</small></span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      <div class="resident-actions">
+        <a class="button button-primary" href="guides.html#new-residents">Start the moving checklist</a>
+        <a class="text-link" href="guides.html">Browse all resident guides</a>
       </div>
     </section>
   </main>

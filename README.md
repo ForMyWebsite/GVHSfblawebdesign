@@ -19,9 +19,9 @@ The same command runs the site locally from the repository folder. Open `http://
 
 | Page | Purpose |
 | --- | --- |
-| **Home** | Introduces Concord Together with an animated aerial illustration and direct paths into the directory, calendars, and guides. |
+| **Home** | Puts township meetings and community calendars near the top, with direct paths to common services and the moving checklist. |
 | **Resources** | Search or filter by category, follow a provider link, or save useful resources to the current browser. |
-| **Events** | Finds organizer calendars for township business, schools, libraries, and recreation. |
+| **Events** | Leads with the official township site, then filters organizer calendars for meetings, schools, libraries, and recreation. |
 | **Resident guides** | Walks through moving, finding help, visiting parks, and participating in local government. |
 | **Sources & project notes** | Documents content sources, media, project rationale, privacy, and evaluation targets. |
 
