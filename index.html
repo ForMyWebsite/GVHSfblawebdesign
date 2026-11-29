@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find local services, parks, events, and practical resident guides in Concord Township, Pennsylvania.">
+  <title>Concord Together | Concord Township Community Guide</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="events.html">Events</a>
+        <a href="guides.html">Resident guides</a>
+      </nav>
+      <a class="official-link" href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="home-hero" aria-labelledby="home-title">
+      <video class="hero-video" muted loop playsinline preload="none" poster="assets/concord-poster.webp" data-video="assets/concord-aerial.mp4" aria-hidden="true"></video>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Concord Township, Pennsylvania</p>
+          <h1 id="home-title">Life in Concord,<br> <em>made easier.</em></h1>
+          <p class="hero-description">Find local services, places to go, and ways to get involved in Concord Township, Delaware County.</p>
+          <form class="hero-search" role="search" action="resources.html">
+            <label class="sr-only" for="home-search">Search community resources</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="home-search" name="q" type="search" placeholder="Try “trash pickup” or “library”">
+            <button type="submit">Search <span class="sr-only">resources</span></button>
+          </form>
+        </div>
+        <div class="hero-media">
+          <a href="about.html#media">Prototype aerial illustration</a>
+          <button type="button" class="video-toggle" aria-label="Play banner video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7Z"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-start" aria-labelledby="quick-title">
+      <div class="shell">
+        <div class="quick-header">
+          <h2 id="quick-title">What can we help you find?</h2>
+          <a class="text-link" href="resources.html">View the directory <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </div>
+        <ul class="task-list">
+          <li><a href="resources.html?category=services"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24h22M5 11h18L14 4Zm2 4v6m7-6v6m7-6v6"/></svg><span>Township services</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
+          <li><a href="resources.html?category=parks"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m14 3 6 8h-3l6 8H5l6-8H8Zm0 16v6"/></svg><span>Parks &amp; trails</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
+          <li><a href="resources.html?category=support"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23 5 14C0 9 7 3 11 7l3 3 3-3c4-4 11 2 6 7Z"/></svg><span>Community support</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
+          <li><a href="resources.html?category=education"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23c-3-3-6-4-11-4V5c5 0 8 1 11 4 3-3 6-4 11-4v14c-5 0-8 1-11 4Zm0-14v14"/></svg><span>Library &amp; schools</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
+          <li><a href="events.html"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="6" width="20" height="18" rx="1"/><path d="M9 3v6m10-6v6M4 12h20m-14 5h2m4 0h2"/></svg><span>Local events</span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section home-guide shell" aria-labelledby="guide-title">
+      <div class="guide-intro">
+        <p class="eyebrow">Resident guides</p>
+        <h2 id="guide-title">A practical place<br>to start.</h2>
+        <p>Get oriented, make a plan for the weekend, or find the right office for a question.</p>
+        <a class="text-link" href="guides.html">Explore resident guides <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      </div>
+      <div class="guide-links">
+        <a href="guides.html#new-residents"><span><strong>New to Concord?</strong><small>Find the services and contacts you’ll need first.</small></span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="events.html"><span><strong>Make plans close to home</strong><small>Find local calendars for meetings, programs, and more.</small></span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="resources.html?category=transportation"><span><strong>Get around the area</strong><small>Find nearby transit and accessible transportation.</small></span><svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="events.html">Events</a>
+        <a href="guides.html">Resident guides</a>
+        <a href="about.html">Sources &amp; project notes</a>
+      </nav>
+      <div class="footer-official">
+        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <small>Independent student prototype</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the primary sources, design decisions, and evaluation plan for Concord Together, an independent community resource website prototype.">
+  <title>Sources &amp; project notes | Concord Together</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guides.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="events.html">Events</a>
+        <a href="guides.html">Resident guides</a>
+      </nav>
+      <a class="official-link" href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Sources &amp; project notes</p>
+        <h1>Behind Concord Together.</h1>
+        <p class="lede">An independent FBLA Website Design prototype for residents of Concord Township in Delaware County, Pennsylvania. The organizations linked here publish the official service details.</p>
+      </div>
+    </section>
+
+    <div class="shell section guide-layout">
+      <aside>
+        <nav class="guide-index" aria-label="On this page">
+          <h2>Project notes</h2>
+          <a href="#sources">Research sources</a>
+          <a href="#media">Media credits</a>
+          <a href="#design">Design and development</a>
+          <a href="#evaluation">Evaluation plan</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+      </aside>
+      <div>
+        <section class="project-section" id="sources">
+          <h2>Research sources</h2>
+          <p>The directory, calendar, and guides link to the organizations responsible for each service. Confirm deadlines, hours, eligibility, and closures with the listed provider before making plans.</p>
+          <dl class="source-list">
+            <div>
+              <dt><a href="https://www.townshipofconcord.com/">Concord Township</a></dt>
+              <dd>Municipal information, local parks, boards, and public meetings. Its opening video inspired the prototype’s homepage banner.</dd>
+            </div>
+            <div>
+              <dt><a href="https://www.delcopa.gov/">Delaware County</a></dt>
+              <dd>County-level services and participating offices, including <a href="https://www.delcopa.gov/vote/">elections</a>, <a href="https://www.delcopa.gov/health/">public health</a>, and <a href="https://www.delcopa.gov/des/">emergency services</a>.</dd>
+            </div>
+            <div>
+              <dt><a href="https://www.delcoswa.org/">Delaware County Solid Waste Authority</a></dt>
+              <dd>County waste management and household hazardous waste collection information.</dd>
+            </div>
+            <div>
+              <dt><a href="https://www.pa211.org/">PA 211</a> and <a href="https://www.delcosa.org/">Delaware County Office of Services for the Aging</a></dt>
+              <dd>Local assistance referrals and programs for older adults.</dd>
+            </div>
+            <div>
+              <dt><a href="https://www.delcolibraries.org/">Delaware County Libraries</a> and <a href="https://www.garnetvalley.org/">Garnet Valley School District</a></dt>
+              <dd>Library branches and programs, school calendars, and enrollment information.</dd>
+            </div>
+            <div>
+              <dt><a href="https://www.septa.org/">SEPTA</a> and <a href="https://www.ctdelco.org/">Community Transit of Delaware County</a></dt>
+              <dd>Public transit routes, trip planning, and county transportation options.</dd>
+            </div>
+            <div>
+              <dt><a href="https://www.pa.gov/agencies/dcnr.html">Pennsylvania Department of Conservation and Natural Resources</a></dt>
+              <dd>State park information, visitor guidance, and recreation programs.</dd>
+            </div>
+            <div>
+              <dt><a href="https://www.usps.com/manage/forward.htm">U.S. Postal Service</a> and <a href="https://www.vote.pa.gov/">Pennsylvania voter services</a></dt>
+              <dd>Change-of-address and voter information used in the resident guides.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="project-section" id="media">
+          <h2>Media credits</h2>
+          <p>The banner animates an aerial illustration of a southeastern Pennsylvania landscape created with OpenAI image generation. The illustration represents a setting like Concord Township. For actual community imagery, visit <a href="https://www.townshipofconcord.com/">Concord Township’s homepage</a>.</p>
+          <p>The prototype bundles <a href="https://fontsource.org/fonts/fraunces">Fraunces</a> and <a href="https://fontsource.org/fonts/manrope">Manrope</a> from Fontsource. Their SIL Open Font License notices are included in the <code>assets</code> folder.</p>
+        </section>
+
+        <section class="project-section" id="design">
+          <h2>Design and development</h2>
+          <h3>Start with a resident’s task</h3>
+          <p>The site groups information by what someone needs to do. The resource directory handles quick searches, the calendar points to current schedules, and the guides explain how to get started when the next step is unclear.</p>
+          <h3>Repeat the parts that guide people</h3>
+          <p>Every page uses the same navigation, type hierarchy, and focus treatment. The home page leads with local identity, while interior pages use a quieter layout so visitors can scan for a service or follow a checklist.</p>
+          <h3>Keep the prototype portable</h3>
+          <p>Semantic HTML and shared styles provide the page structure. Browser JavaScript handles filtering and saved resources. The site runs on a static web server with no account or database, which supports a local demonstration when conference Wi-Fi is unreliable.</p>
+        </section>
+
+        <section class="project-section" id="evaluation">
+          <h2>Evaluation plan</h2>
+          <p>These are targets for testing and improvement. A pilot can use the same three tasks on a desktop, tablet, and phone: find food support, find the official public meeting calendar, and save a resource to revisit.</p>
+          <dl class="metric-list">
+            <div>
+              <dt>Unassisted task completion rate</dt>
+              <dd>Target at least 90% of attempts. Count an attempt as complete when the participant reaches the correct provider or can reopen the saved resource without help. Record errors and first clicks.</dd>
+            </div>
+            <div>
+              <dt>Median time on task</dt>
+              <dd>Target 45 seconds or less for each task. Start timing when the task is read, stop when the success condition is reached, and report unfinished attempts with the completion rate.</dd>
+            </div>
+            <div>
+              <dt>Core Web Vitals</dt>
+              <dd>Target LCP of 2.5 seconds or less, INP of 200 milliseconds or less, and CLS of 0.1 or less at the 75th percentile of visits after deployment. Use local DevTools or Lighthouse runs for diagnostics. <a href="https://web.dev/articles/vitals">Web Vitals reference</a></dd>
+            </div>
+            <div>
+              <dt>Accessibility and compatibility</dt>
+              <dd>Target zero serious or critical automated accessibility findings, then verify visible focus, keyboard operation, zoom, readable text contrast, and reduced-motion behavior manually. <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="project-section" id="privacy">
+          <h2>Privacy</h2>
+          <p>Saved resources are stored in the current browser. Clear this site’s stored data or remove an item in the directory to delete it from the saved list. Search terms and filters may appear in the address bar and browser history. Avoid entering personal information into search.</p>
+          <p>External providers manage their own websites and privacy practices.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="events.html">Events</a>
+        <a href="guides.html">Resident guides</a>
+        <a href="about.html" aria-current="page">Sources &amp; project notes</a>
+      </nav>
+      <div class="footer-official">
+        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <small>Independent student prototype</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find official calendars for meetings, library programs, park activities, and school events near Concord Township.">
+  <title>Community calendar | Concord Together</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="directory.css">
+  <script defer src="site.js"></script>
+  <script defer src="directory.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="events.html" aria-current="page">Events</a>
+        <a href="guides.html">Resident guides</a>
+      </nav>
+      <a class="official-link" href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Calendar</span></nav>
+        <p class="eyebrow">Around Concord</p>
+        <h1>Community calendar</h1>
+        <p class="lede">Find where local organizers post public meetings, library programs, park activities, and school events.</p>
+      </div>
+    </section>
+
+    <section class="section shell calendar-layout" data-directory aria-labelledby="calendar-heading">
+      <div>
+        <div class="directory-results-header">
+          <h2 id="calendar-heading">Find a calendar</h2>
+          <p class="directory-status" data-result-count role="status"></p>
+        </div>
+        <form class="calendar-filters" data-filters hidden>
+          <fieldset>
+            <legend>Filter by topic</legend>
+            <div class="calendar-filter-options">
+              <label><input type="radio" name="category" value="" checked><span>All topics</span></label>
+              <label><input type="radio" name="category" value="civic"><span>Civic life</span></label>
+              <label><input type="radio" name="category" value="recreation"><span>Recreation</span></label>
+              <label><input type="radio" name="category" value="library"><span>Libraries</span></label>
+              <label><input type="radio" name="category" value="schools"><span>Schools</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <ul class="resource-list calendar-list" data-results>
+          <li class="resource-row" data-category="civic">
+            <article>
+              <p class="resource-tag">Civic life</p>
+              <h3>Township public meetings</h3>
+              <p>Look for Township Council and board meeting notices, agendas, and posted changes on the municipal site.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Visit Concord Township <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="resource-row" data-category="recreation">
+            <article>
+              <p class="resource-tag">Recreation</p>
+              <h3>Township recreation and community events</h3>
+              <p>Check township announcements for community gatherings, seasonal programs, venue details, and registration instructions.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Visit Concord Township <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="resource-row" data-category="recreation">
+            <article>
+              <p class="resource-tag">Recreation</p>
+              <h3>State park activities</h3>
+              <p>Look up guided walks, educational programs, and outdoor events in the Pennsylvania state parks calendar.</p>
+              <a class="directory-link" href="https://events.dcnr.pa.gov/">Visit the Pennsylvania DCNR calendar <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="resource-row" data-category="library">
+            <article>
+              <p class="resource-tag">Libraries</p>
+              <h3>Library programs</h3>
+              <p>Browse county library programs, then look for offerings from Rachel Kohl Community Library and nearby branches.</p>
+              <a class="directory-link" href="https://www.delcolibraries.org/">Visit Delaware County Libraries <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="resource-row" data-category="schools">
+            <article>
+              <p class="resource-tag">Schools</p>
+              <h3>School district calendars</h3>
+              <p>Find the district calendar or choose a school for individual schedules. Check whether an activity is open to the public.</p>
+              <a class="directory-link" href="https://www.garnetvalley.org/">Visit Garnet Valley School District <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="resource-row" data-category="civic">
+            <article>
+              <p class="resource-tag">Civic life</p>
+              <h3>Household hazardous waste collections</h3>
+              <p>Check the county schedule for collection dates, accepted materials, and whether an appointment is required.</p>
+              <a class="directory-link" href="https://www.delcoswa.org/">Visit the Delaware County Solid Waste Authority <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="directory-aside calendar-notes" aria-labelledby="calendar-notes-heading">
+        <p class="eyebrow">Before you go</p>
+        <h2 id="calendar-notes-heading">Check with the organizer</h2>
+        <p>The linked calendars publish current dates and cancellations. Confirm details before you travel.</p>
+        <details>
+          <summary>Attending a public meeting</summary>
+          <p>Find the current agenda, meeting location, and public comment instructions on the organizer’s site.</p>
+        </details>
+        <details>
+          <summary>Registering for a program</summary>
+          <p>Check the audience, cost, capacity, and sign-up deadline. Use the organizer’s registration link when one is provided.</p>
+        </details>
+        <details>
+          <summary>Checking access information</summary>
+          <p>Ask the organizer about step-free entrances, seating, parking, or accommodations before you leave.</p>
+        </details>
+        <a class="directory-link" href="resources.html">Browse local resources <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="events.html" aria-current="page">Events</a>
+        <a href="guides.html">Resident guides</a>
+        <a href="about.html">Sources &amp; project notes</a>
+      </nav>
+      <div class="footer-official">
+        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <small>Independent student prototype</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

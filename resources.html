@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find local services, libraries, parks, transit, and other resources for Concord Township, Delaware County.">
+  <title>Resource directory | Concord Together</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="directory.css">
+  <script defer src="site.js"></script>
+  <script defer src="directory.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="events.html">Events</a>
+        <a href="guides.html">Resident guides</a>
+      </nav>
+      <a class="official-link" href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="shell">
+        <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Resources</span></nav>
+        <p class="eyebrow">Concord Township, Pennsylvania</p>
+        <h1>Resource directory</h1>
+        <p class="lede">Find essentials for everyday life in Concord, from township services and trail information to transportation and household support.</p>
+      </div>
+    </section>
+
+    <section class="section shell directory-layout" data-directory aria-labelledby="directory-heading">
+      <form class="directory-filters" aria-label="Filter resources" data-filters hidden>
+        <div class="directory-field">
+          <label for="resource-search">Search resources</label>
+          <input type="search" id="resource-search" name="q" maxlength="150" placeholder="Try library or recycling">
+        </div>
+        <div class="directory-field">
+          <label for="resource-category">Category</label>
+          <select id="resource-category" name="category">
+            <option value="">All categories</option>
+            <option value="services">Township services</option>
+            <option value="support">Family and community support</option>
+            <option value="parks">Parks and recreation</option>
+            <option value="safety">Health and safety</option>
+            <option value="education">Schools and libraries</option>
+            <option value="transportation">Transportation</option>
+          </select>
+        </div>
+        <label class="directory-check"><input type="checkbox" name="saved" value="1"> Show saved resources only</label>
+        <button class="directory-reset" type="reset">Clear filters</button>
+      </form>
+
+      <div class="directory-content">
+        <div class="directory-results-header">
+          <h2 id="directory-heading">Browse resources</h2>
+          <p class="directory-status" data-result-count role="status"></p>
+        </div>
+        <noscript><p>The complete directory is below. Enable JavaScript to filter entries or save resources on this device.</p></noscript>
+        <p class="directory-empty" data-empty hidden>No resources match these filters. Clear the filters or try a different search.</p>
+        <ul class="resource-list" data-results>
+          <li class="resource-row" data-category="services" data-keywords="municipal public works roads pothole snow brush leaf collection stormwater trash garbage pickup">
+            <article id="township">
+              <p class="resource-tag">Township services</p>
+              <h3>Concord Township offices</h3>
+              <p>Find municipal contacts, public works information, local notices, and guidance on township services.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="services" data-keywords="building zoning permit home project addition deck shed renovation land use">
+            <article id="permits">
+              <p class="resource-tag">Township services</p>
+              <h3>Building and zoning</h3>
+              <p>Before starting a home project, check the township site for permit instructions, forms, and the correct office to contact.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="services" data-keywords="trash waste recycling disposal paint batteries electronics hazardous household collection">
+            <article id="waste">
+              <p class="resource-tag">Township services</p>
+              <h3>Recycling and special disposal</h3>
+              <p>Check county solid waste guidance for household hazardous waste, recycling programs, and planned collection events.</p>
+              <a class="directory-link" href="https://www.delcoswa.org/">Delaware County Solid Waste Authority <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="services" data-keywords="vote election registration polling ballot mail in absentee">
+            <article id="voting">
+              <p class="resource-tag">Township services</p>
+              <h3>Voting and elections</h3>
+              <p>Find registration deadlines, polling information, ballot guidance, and election office contacts.</p>
+              <a class="directory-link" href="https://www.delcopa.gov/vote/">Delaware County Elections <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="support" data-keywords="food pantry housing shelter rent utility bills 211 emergency assistance">
+            <article id="pa211">
+              <p class="resource-tag">Family and community support</p>
+              <h3>Food, housing, and utility assistance</h3>
+              <p>Search PA 211 for nearby programs by ZIP code, or call <a href="tel:211">211</a> to speak with a resource navigator.</p>
+              <a class="directory-link" href="https://www.pa211.org/">PA 211 <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="support" data-keywords="seniors disability aging older adults caregiver meals home">
+            <article id="aging">
+              <p class="resource-tag">Family and community support</p>
+              <h3>Services for older adults</h3>
+              <p>Find county guidance on services for older residents, including caregiver support, meals, and in-home services.</p>
+              <a class="directory-link" href="https://www.delcosa.org/">Delaware County Office of Services for the Aging <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="parks" data-keywords="walking hiking trails open space playground fields picnic athletics township park recreation">
+            <article id="township-parks">
+              <p class="resource-tag">Parks and recreation</p>
+              <h3>Township parks and trails</h3>
+              <p>Start with the township site for local parks, trail information, recreation facilities, and any posted closures.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="parks" data-keywords="state park ridley creek hiking biking picnic fishing trails outdoors">
+            <article id="ridley-creek">
+              <p class="resource-tag">Parks and recreation</p>
+              <h3>Ridley Creek State Park</h3>
+              <p>Plan a visit to a nearby state park. Check official maps, hours, activity information, and advisories before heading out.</p>
+              <a class="directory-link" href="https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/ridley-creek-state-park.html">Pennsylvania Department of Conservation and Natural Resources <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="safety" data-keywords="health urgent emergencies police fire ambulance 911 preparedness">
+            <article id="emergency">
+              <p class="resource-tag">Health and safety</p>
+              <h3>Emergency services</h3>
+              <p>For an immediate threat to life or safety, call <a href="tel:911">911</a>. For preparedness and county emergency services information, use the county emergency services site.</p>
+              <a class="directory-link" href="https://www.delcopa.gov/des/">Delaware County Emergency Services <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="safety" data-keywords="health department clinic vaccination vaccines public health food safety">
+            <article id="health">
+              <p class="resource-tag">Health and safety</p>
+              <h3>County public health</h3>
+              <p>Find county public health programs, community health guidance, and information about clinic services.</p>
+              <a class="directory-link" href="https://www.delcopa.gov/health/">Delaware County Health Department <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="education" data-keywords="library books reading ebooks computers print programs story time children rachel kohl">
+            <article id="libraries">
+              <p class="resource-tag">Schools and libraries</p>
+              <h3>Local libraries</h3>
+              <p>Use the county library network to find Rachel Kohl Community Library, search the catalog, and see digital services.</p>
+              <a class="directory-link" href="https://www.delcolibraries.org/">Delaware County Libraries <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="education" data-keywords="school district elementary middle high student enrollment registration garnet valley">
+            <article id="schools">
+              <p class="resource-tag">Schools and libraries</p>
+              <h3>Garnet Valley School District</h3>
+              <p>Find student registration information, school contacts, academic calendars, and board information.</p>
+              <a class="directory-link" href="https://www.garnetvalley.org/">Garnet Valley School District <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="transportation" data-keywords="transit bus train route rail schedule fares trip planner wawa station septa">
+            <article id="transit">
+              <p class="resource-tag">Transportation</p>
+              <h3>SEPTA routes and schedules</h3>
+              <p>Use SEPTA’s trip planner to find a route, check fares and accessibility, and look for service alerts before leaving.</p>
+              <a class="directory-link" href="https://www.septa.org/">SEPTA <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="transportation" data-keywords="transit shared ride disability seniors paratransit medical appointments disability transport">
+            <article id="community-rides">
+              <p class="resource-tag">Transportation</p>
+              <h3>Shared-ride transportation</h3>
+              <p>Check eligibility, service areas, and how to reserve a shared ride with the county community transportation provider.</p>
+              <a class="directory-link" href="https://www.ctdelco.org/">Community Transit of Delaware County <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+        </ul>
+        <p class="directory-footnote">Use each provider’s site to confirm current hours, schedules, and eligibility. <span data-save-note>Saved resources are stored in this browser.</span></p>
+      </div>
+      <aside class="directory-aside" aria-labelledby="directory-help">
+        <p class="eyebrow">A place to start</p>
+        <h2 id="directory-help">Need help finding a service?</h2>
+        <p>PA 211 connects residents with local food, housing, utility, and other assistance. Dial <a href="tel:211">211</a> or look up services online.</p>
+        <a class="directory-link" href="https://www.pa211.org/">Visit PA 211 <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="events.html">Events</a>
+        <a href="guides.html">Resident guides</a>
+        <a href="about.html">Sources &amp; project notes</a>
+      </nav>
+      <div class="footer-official">
+        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <small>Independent student prototype</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
