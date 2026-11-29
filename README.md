@@ -22,6 +22,8 @@ The same command runs the site locally from the repository folder. Open `http://
 | **Home** | Puts township meetings and community calendars near the top, with direct paths to common services and the moving checklist. |
 | **Resources** | Search or filter by category, follow a provider link, or save useful resources to the current browser. |
 | **Events** | Leads with the official township site, then filters organizer calendars for meetings, schools, libraries, and recreation. |
+| **Government** | Connects residents with council meetings, boards, public records, and elections. |
+| **Doing Business** | Helps businesses find verified contacts for permits, zoning, and registration. |
 | **Resident guides** | Walks through moving, finding help, visiting parks, and participating in local government. |
 | **Sources & project notes** | Documents content sources, media, project rationale, privacy, and evaluation targets. |
 
@@ -59,9 +61,9 @@ Collect evidence about the test conditions, including date, browser, viewport, a
 
 ## Prototype verification
 
-All five pages loaded in Chromium at 1440 × 1000, 834 × 1112, 390 × 844, and 320 × 720 without horizontal overflow or failed local requests. To verify the interaction flows, the checks submitted the homepage search, filtered the directory and calendar, saved and reopened a resource, expanded a planning tip, and used the mobile menu and keyboard skip link. The hero was tested for muted autoplay, manual play and pause, and the still frame under reduced motion. With JavaScript disabled, navigation and directory listings remained readable.
+All seven pages loaded in Chromium at 1440 × 1000, 834 × 1112, 390 × 844, and 320 × 720 without horizontal overflow or failed local requests. To verify the interaction flows, the checks submitted the homepage search, filtered the directory and calendar, saved and reopened a resource, expanded a planning tip, and used the mobile menu and keyboard skip link. The hero was tested for muted autoplay, manual play and pause, and the still frame under reduced motion. With JavaScript disabled, navigation and directory listings remained readable.
 
-Automated axe checks at 1440 and 390 pixels wide reported zero violations for the selected WCAG A and AA rules on the five pages. These checks used viewport emulation in one browser. The evaluation targets above call for testing on physical devices and collecting field data after deployment.
+Automated axe checks at 1440 and 390 pixels wide reported zero violations for the selected WCAG A and AA rules on all seven pages. These checks used viewport emulation in one browser. The evaluation targets above call for testing on physical devices and collecting field data after deployment.
 
 ## Banner media
 

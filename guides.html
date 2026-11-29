@@ -16,13 +16,50 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      <form class="header-search" role="search" aria-label="Site search" action="resources.html">
+        <label class="sr-only" for="site-search">Find a community resource</label>
+        <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
+        <button type="submit">Search <span class="sr-only">resources</span></button>
+      </form>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="resources.html">Resources</a>
-        <a href="events.html">Events</a>
-        <a href="guides.html" aria-current="page">Resident guides</a>
+        <details name="primary-navigation">
+          <summary>Government</summary>
+          <ul class="nav-panel">
+            <li><a href="government.html">Government overview</a></li>
+            <li><a href="government.html#council">Council and public meetings</a></li>
+            <li><a href="government.html#boards">Boards and commissions</a></li>
+            <li><a href="government.html#records">Public records</a></li>
+            <li><a href="government.html#elections">Elections</a></li>
+          </ul>
+        </details>
+        <details name="primary-navigation">
+          <summary>Resident Information</summary>
+          <ul class="nav-panel">
+            <li><a href="resources.html">Resource directory</a></li>
+            <li><a href="events.html">Community calendar</a></li>
+            <li><a href="resources.html?category=parks">Parks and trails</a></li>
+            <li><a href="resources.html?category=education">Library and schools</a></li>
+          </ul>
+        </details>
+        <details name="primary-navigation">
+          <summary>Doing Business</summary>
+          <ul class="nav-panel">
+            <li><a href="business.html">Business and permits overview</a></li>
+            <li><a href="business.html#permits">Permits and zoning</a></li>
+            <li><a href="business.html#starting">Starting a business</a></li>
+            <li><a href="business.html#signs">Signs and changes to a property</a></li>
+          </ul>
+        </details>
+        <details name="primary-navigation" class="nav-current">
+          <summary>How Do I</summary>
+          <ul class="nav-panel">
+            <li><a href="guides.html" aria-current="page">Resident guides</a></li>
+            <li><a href="guides.html#new-residents">Get settled after a move</a></li>
+            <li><a href="resources.html?q=trash+pickup">Find trash and recycling information</a></li>
+            <li><a href="guides.html#help">Find help nearby</a></li>
+          </ul>
+        </details>
       </nav>
-      <a class="official-link" href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -99,6 +136,8 @@
         <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
       </div>
       <nav aria-label="Footer navigation">
+        <a href="business.html">Doing business</a>
+        <a href="government.html">Government</a>
         <a href="index.html">Home</a>
         <a href="resources.html">Resources</a>
         <a href="events.html">Events</a>
