@@ -65,7 +65,7 @@ Chromium checks at 320, 390, 834, 1100, and 1440 pixels covered all five pages, 
 
 The [photo list](PHOTO-LIST.md) gives each slot an ID and location or subject. Send new photos as separate files with the matching ID.
 
-The homepage banner displays the page title and service links while the exact clip is pending. To add the clip after transfer, place it at `assets/home-banner.mp4` and remove the `hidden` attribute from the video element in `index.html`. Video is muted by default and its decorative scroll movement follows the device and site motion preferences. The initial color background also works without video.
+The homepage banner displays the page title and service links while the exact clip is pending. To add the clip after transfer, place it at `assets/home-banner.mp4`. Video is muted by default and its decorative scroll movement follows the device and site motion preferences. The initial color background also works without video.
 
 ## Calendar and news sources
 

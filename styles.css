@@ -328,3 +328,25 @@ p { margin: 0 0 1rem; }
 .swatch-woodland { background: #405a45; }
 .swatch-harbor { background: #244b75; }
 .swatch-terracotta { background: #794134; }
+
+.content-fold { width: 100%; border-bottom: 1px solid var(--line); }
+main > .content-fold { width: min(100% - clamp(2rem, 10vw, 9rem), 79rem); margin-inline: auto; }
+main > .content-fold:last-of-type { margin-bottom: 3rem; }
+.content-fold > summary { cursor: pointer; padding: 1rem .25rem; color: var(--ink); }
+.content-fold > summary h2 { display: inline; font-size: clamp(1.15rem, 2.2vw, 1.65rem); }
+.content-fold > summary:hover { color: var(--brick); }
+.content-fold > .service-group { width: 100%; padding-block: .7rem 2rem; border: 0; }
+.content-fold .service-group-heading .photo-slot { margin-top: 1rem; }
+.content-fold > .project-section { padding-block: .35rem 1.3rem; border: 0; }
+.copy-and-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: .85rem; margin-bottom: .65rem; }
+.calendar-feature-photo { margin: 0 0 1.25rem; min-height: 0; }
+@media (max-width: 40rem) {
+  .copy-and-photo { grid-template-columns: minmax(0, 1fr); }
+}
+.content-fold > .directory-layout { width: 100%; padding-block: 1rem 2rem; }
+.dated-calendar-intro:has(.calendar-feature-photo) { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: stretch; }
+.dated-calendar-intro .button { margin-top: .7rem; }
+.dated-calendar-intro .calendar-feature-photo { margin: 0; }
+@media (max-width: 40rem) {
+  .dated-calendar-intro:has(.calendar-feature-photo) { grid-template-columns: minmax(0, 1fr); }
+}

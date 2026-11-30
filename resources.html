@@ -57,6 +57,8 @@
       </ul>
     </nav>
 
+    <details class="content-fold directory-fold">
+      <summary><h2>Browse the resource directory</h2></summary>
     <section class="section shell directory-layout" id="browse-directory" data-directory aria-labelledby="directory-heading">
       <form class="directory-filters" aria-label="Filter resources" data-filters hidden>
         <div class="directory-field">
@@ -296,34 +298,19 @@
         <a class="directory-link" href="https://www.pa211.org/">Visit PA 211 <span aria-hidden="true">↗</span></a>
       </aside>
     </section>
+    </details>
 
-    <div class="shell">
-      <div class="photo-grid">
-        <figure id="picture-b1" class="photo-slot photo-slot-wide">
-          <figcaption>
-            <strong>Picture B1</strong>
-            <span>The public entrance to the Township office, including the sign and approach.</span>
-          </figcaption>
-        </figure>
+    <details class="content-fold">
+      <summary><h2 id="resident-guides-heading">Resident guides</h2></summary>
+      <section class="section shell service-group" id="resident-guides" aria-labelledby="resident-guides-heading">
+      <div class="service-group-heading">
+        <p>Practical steps for moving, paying a sewer bill, reporting a problem, and finding help.</p>
         <figure id="picture-b2" class="photo-slot">
           <figcaption>
             <strong>Picture B2</strong>
             <span>Rachel Kohl Community Library exterior with its entrance visible.</span>
           </figcaption>
         </figure>
-        <figure id="picture-b3" class="photo-slot">
-          <figcaption>
-            <strong>Picture B3</strong>
-            <span>A Concord park trailhead with its map or entrance sign.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <section class="section shell service-group" id="resident-guides" aria-labelledby="resident-guides-heading">
-      <div class="service-group-heading">
-        <h2 id="resident-guides-heading">Resident guides</h2>
-        <p>Practical steps for moving, paying a sewer bill, reporting a problem, and finding help.</p>
       </div>
       <div class="service-entries">
         <section class="service-detail" id="new-residents">
@@ -371,12 +358,20 @@
           <a class="service-link" href="resources.html#council">Find Council agendas, minutes, and livestreams <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </section>
       </div>
-    </section>
+      </section>
+    </details>
 
-    <section class="section shell service-group" id="government" aria-labelledby="government-heading">
+    <details class="content-fold">
+      <summary><h2 id="government-heading">Government</h2></summary>
+      <section class="section shell service-group" id="government" aria-labelledby="government-heading">
       <div class="service-group-heading">
-        <h2 id="government-heading">Government</h2>
         <p>Find council agendas and livestreams, financial reports, Township Code, and public records.</p>
+        <figure id="picture-b1" class="photo-slot">
+          <figcaption>
+            <strong>Picture B1</strong>
+            <span>The public entrance to the Township office, including the sign and approach.</span>
+          </figcaption>
+        </figure>
       </div>
       <div class="service-entries">
         <section class="service-detail" id="council">
@@ -424,12 +419,20 @@
           <a class="service-link" href="https://www.delcopa.gov/vote/">Delaware County Elections <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
         </section>
       </div>
-    </section>
+      </section>
+    </details>
 
-    <section class="section shell service-group" id="business" aria-labelledby="business-heading">
+    <details class="content-fold">
+      <summary><h2 id="business-heading">Doing business</h2></summary>
+      <section class="section shell service-group" id="business" aria-labelledby="business-heading">
       <div class="service-group-heading">
-        <h2 id="business-heading">Doing business</h2>
         <p>Use official Township and state resources for permits, registration, contracts, and property changes.</p>
+        <figure id="picture-b3" class="photo-slot">
+          <figcaption>
+            <strong>Picture B3</strong>
+            <span>A Concord park trailhead with its map or entrance sign.</span>
+          </figcaption>
+        </figure>
       </div>
       <div class="service-entries">
         <section class="service-detail" id="business-permits">
@@ -476,11 +479,13 @@
           <a class="service-link" href="resources.html?category=services#browse-directory">Browse township services <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </section>
       </div>
-    </section>
+      </section>
+    </details>
 
-    <section class="section shell service-group" id="township-updates" aria-labelledby="township-updates-heading">
+    <details class="content-fold">
+      <summary><h2 id="township-updates-heading">Township updates</h2></summary>
+      <section class="section shell service-group" id="township-updates" aria-labelledby="township-updates-heading">
       <div class="service-group-heading">
-        <h2 id="township-updates-heading">Township updates</h2>
         <p>These headlines were featured on the Township site on November 29, 2026. Follow its current announcements for new information.</p>
         <a class="directory-link" href="https://www.townshipofconcord.com/">Official Township site <span aria-hidden="true">↗</span></a>
       </div>
@@ -504,7 +509,8 @@
           <p><a href="resources.html#finance">Find township financial reports</a> · <a href="resources.html#records">Learn how to request a public record</a></p>
         </section>
       </div>
-    </section>
+      </section>
+    </details>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
