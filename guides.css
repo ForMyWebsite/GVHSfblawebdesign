@@ -1,110 +1,40 @@
-.guide-layout {
-  display: grid;
-  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(2rem, 7vw, 7rem);
+.project-section {
+  scroll-margin-block-start: 1.5rem;
 }
 
-.guide-index {
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  background: var(--white);
-}
-
-.guide-index h2 {
-  margin: 0 0 1rem;
-  font: 600 1.3rem/1.2 var(--heading);
-}
-
-.guide-index a {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding-block: .45rem;
-  color: var(--forest);
-  font-size: .9rem;
-  text-underline-offset: .22em;
-}
-
-.guide-index a + a {
-  border-top: 1px solid var(--line);
-}
-
-.resident-guide + .resident-guide {
+.project-section:not([hidden]) ~ .project-section:not([hidden]) {
   margin-top: 2.5rem;
   padding-top: 2.5rem;
   border-top: 1px solid var(--line);
 }
 
-.resident-guide {
-  scroll-margin-top: 7.5rem;
-}
-
-.resident-guide h2,
 .project-section h2 {
-  margin: 0 0 .75rem;
-  font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--heading);
-  letter-spacing: -.03em;
+  margin-bottom: .8rem;
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
 }
 
-.resident-guide p,
-.resident-guide li,
+.project-section h3 {
+  margin: 1.4rem 0 .4rem;
+  font-size: 1.12rem;
+}
+
 .project-section p,
 .project-section dd {
   max-width: 69ch;
-  line-height: 1.65;
 }
 
-.resident-guide ol {
-  display: grid;
-  gap: .85rem;
-  padding-inline-start: 1.5rem;
-  margin: 1.3rem 0;
-}
-
-.resident-guide li {
-  padding-inline-start: .35rem;
-}
-
-.resident-guide li::marker {
-  color: var(--moss);
-  font-weight: 800;
-}
-
-.resident-guide li a,
-.resident-guide p a,
 .project-section a {
   color: var(--forest);
   text-underline-offset: .2em;
 }
 
-.guide-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  min-height: 2.75rem;
-  color: var(--forest);
-  font-weight: 750;
-  text-underline-offset: .25em;
-}
-
-.project-section + .project-section {
-  margin-top: 3.25rem;
-  padding-top: 3.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.project-section {
-  scroll-margin-top: 7.5rem;
-}
-
 .source-list {
-  margin: 1.55rem 0 0;
+  margin: 1.35rem 0 0;
 }
 
 .source-list > div,
 .metric-list > div {
-  padding: 1.05rem 0;
+  padding: 1rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -119,24 +49,51 @@
   color: var(--muted);
 }
 
-.project-section h3 {
-  margin: 1.7rem 0 0;
-  font-size: 1.08rem;
+.demo-checklist {
+  min-width: 0;
+  max-width: 39rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
 }
 
-@media (min-width: 701px) and (min-height: 580px) {
-  .guide-layout > aside {
-    position: sticky;
-    top: 1.5rem;
-  }
+.demo-checklist legend {
+  padding: 0;
+  margin-bottom: .65rem;
+  font-weight: 800;
 }
 
-@media (max-width: 700px) {
-  .guide-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.demo-checklist ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-  .guide-index {
-    padding: 1rem 1.25rem;
-  }
+.demo-checklist li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .7rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.demo-checklist input {
+  margin: .2rem 0 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--forest);
+}
+
+.demo-checklist label {
+  display: block;
+  cursor: pointer;
+}
+
+.demo-checklist a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: .88rem;
+  font-weight: 750;
 }

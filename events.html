@@ -38,275 +38,286 @@
       </div>
     </section>
 
-    <section class="section shell dated-calendar" id="upcoming" data-event-calendar aria-labelledby="dated-heading">
-      <div class="dated-calendar-intro">
-        <div>
-          <h2 id="dated-heading">Township event calendar</h2>
-          <p>These listings appeared on the Concord Township calendar on November 29, 2026. Confirm times, locations, and changes with the township.</p>
-          <a class="button button-primary" href="https://www.townshipofconcord.com/">Visit the Township site</a>
-        </div>
-
-        <figure id="picture-c1" class="photo-slot calendar-feature-photo">
-          <figcaption>
-            <strong>Picture C1</strong>
-            <span>A wide view of a Concord community event, showing the venue and activity.</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="dated-calendar-grid">
-        <div class="month-picker" data-month-picker hidden>
-          <div class="month-picker-header">
-            <button type="button" data-previous-month aria-label="Previous month">Previous</button>
-            <h3 id="month-label" data-month-label aria-live="polite">December 2026</h3>
-            <button type="button" data-next-month aria-label="Next month">Next</button>
-          </div>
-          <table class="month-grid" aria-labelledby="month-label">
-            <thead>
-              <tr>
-                <th scope="col" aria-label="Sunday">Sun</th>
-                <th scope="col" aria-label="Monday">Mon</th>
-                <th scope="col" aria-label="Tuesday">Tue</th>
-                <th scope="col" aria-label="Wednesday">Wed</th>
-                <th scope="col" aria-label="Thursday">Thu</th>
-                <th scope="col" aria-label="Friday">Fri</th>
-                <th scope="col" aria-label="Saturday">Sat</th>
-              </tr>
-            </thead>
-            <tbody data-calendar-days></tbody>
-          </table>
-          <p class="month-picker-hint">Select any date to see its agenda or add a personal event.</p>
-          <div class="month-picker-footer">
-            <button type="button" data-current-month>This month</button>
-            <button type="button" data-published-month hidden>Show captured listings</button>
-          </div>
-        </div>
-
-        <section class="calendar-agenda" id="calendar-agenda" aria-labelledby="agenda-title">
-          <div class="dated-list-header">
-            <h3 id="agenda-title" data-dated-title tabindex="-1">December 2026 agenda</h3>
-            <div class="dated-list-filter" data-dated-filter hidden>
-              <label for="dated-topic">Township event type</label>
-              <select id="dated-topic" data-dated-topic>
-                <option value="">All township events</option>
-                <option value="public-meetings">Public meetings</option>
-                <option value="community">Community activities</option>
-                <option value="observances">Observances</option>
-              </select>
+    <div class="section-workspace shell" data-section-workspace>
+      <nav class="section-navigation" aria-label="Calendar sections">
+        <a href="#upcoming">Township calendar</a>
+        <a href="#event-sources">Organizer calendars</a>
+        <a href="#planning">Before you go</a>
+      </nav>
+      <div class="section-panels">
+        <section class="dated-calendar" id="upcoming" data-section-panel data-event-calendar aria-labelledby="dated-heading">
+          <div class="dated-calendar-intro">
+            <div>
+              <h2 id="dated-heading">Township event calendar</h2>
+              <p>These listings appeared on the Concord Township calendar on November 29, 2026. Confirm times, locations, and changes with the township.</p>
+              <a class="button button-primary" href="https://www.townshipofconcord.com/">Visit the Township site</a>
             </div>
+
+            <figure id="picture-c1" class="photo-slot calendar-feature-photo">
+              <figcaption>
+                <strong>Picture C1</strong>
+                <span>A wide view of a Concord community event, showing the venue and activity.</span>
+              </figcaption>
+            </figure>
           </div>
-          <div class="dated-list-summary">
-            <p data-dated-status role="status"></p>
-            <button type="button" class="dated-clear" data-clear-date hidden>Return to full month</button>
-          </div>
-          <form class="personal-event-form" data-personal-form aria-labelledby="personal-form-title" hidden>
-            <h4 id="personal-form-title">Add a personal event</h4>
-            <p>Personal events stay in this browser.</p>
-            <div class="personal-event-fields">
-              <label for="personal-title">Event name
-                <input id="personal-title" name="title" type="text" maxlength="80" required>
-              </label>
-              <label for="personal-time">Time (Eastern, optional)
-                <input id="personal-time" name="time" type="time">
-              </label>
-              <label for="personal-details">Location or details (optional)
-                <input id="personal-details" name="details" type="text" maxlength="160">
-              </label>
-              <button type="submit" class="button button-primary">Add event</button>
+
+          <div class="dated-calendar-grid">
+            <div class="month-picker" data-month-picker hidden>
+              <div class="month-picker-header">
+                <button type="button" data-previous-month aria-label="Previous month">Previous</button>
+                <h3 id="month-label" data-month-label aria-live="polite">December 2026</h3>
+                <button type="button" data-next-month aria-label="Next month">Next</button>
+              </div>
+              <table class="month-grid" aria-labelledby="month-label">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-label="Sunday">Sun</th>
+                    <th scope="col" aria-label="Monday">Mon</th>
+                    <th scope="col" aria-label="Tuesday">Tue</th>
+                    <th scope="col" aria-label="Wednesday">Wed</th>
+                    <th scope="col" aria-label="Thursday">Thu</th>
+                    <th scope="col" aria-label="Friday">Fri</th>
+                    <th scope="col" aria-label="Saturday">Sat</th>
+                  </tr>
+                </thead>
+                <tbody data-calendar-days></tbody>
+              </table>
+              <p class="month-picker-hint">Select any date to see its agenda or add a personal event.</p>
+              <div class="month-picker-footer">
+                <button type="button" data-current-month>This month</button>
+                <button type="button" data-published-month hidden>Show captured listings</button>
+              </div>
             </div>
+
+            <section class="calendar-agenda" id="calendar-agenda" aria-labelledby="agenda-title">
+              <div class="dated-list-header">
+                <h3 id="agenda-title" data-dated-title tabindex="-1">December 2026 agenda</h3>
+                <div class="dated-list-filter" data-dated-filter hidden>
+                  <label for="dated-topic">Township event type</label>
+                  <select id="dated-topic" data-dated-topic>
+                    <option value="">All township events</option>
+                    <option value="public-meetings">Public meetings</option>
+                    <option value="community">Community activities</option>
+                    <option value="observances">Observances</option>
+                  </select>
+                </div>
+              </div>
+              <div class="dated-list-summary">
+                <p data-dated-status role="status"></p>
+                <button type="button" class="dated-clear" data-clear-date hidden>Return to full month</button>
+              </div>
+              <form class="personal-event-form" data-personal-form aria-labelledby="personal-form-title" hidden>
+                <h4 id="personal-form-title">Add a personal event</h4>
+                <p>Personal events stay in this browser.</p>
+                <div class="personal-event-fields">
+                  <label for="personal-title">Event name
+                    <input id="personal-title" name="title" type="text" maxlength="80" required>
+                  </label>
+                  <label for="personal-time">Time (Eastern, optional)
+                    <input id="personal-time" name="time" type="time">
+                  </label>
+                  <label for="personal-details">Location or details (optional)
+                    <input id="personal-details" name="details" type="text" maxlength="160">
+                  </label>
+                  <button type="submit" class="button button-primary">Add event</button>
+                </div>
+              </form>
+              <p class="personal-event-status" data-personal-status role="status"></p>
+              <ul class="dated-list" data-dated-list>
+                <li class="dated-event" id="council-public-meeting" data-event-topic="public-meetings" tabindex="-1">
+                  <time datetime="2026-12-01"><span>Dec</span><strong>1</strong><span class="sr-only">, 2026</span></time>
+                  <div>
+                    <p class="resource-tag">Public meeting</p>
+                    <h4>Council Public Meeting</h4>
+                    <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+                  </div>
+                </li>
+                <li class="dated-event" id="noise-ordinance-hearing" data-event-topic="public-meetings" tabindex="-1">
+                  <time datetime="2026-12-02"><span>Dec</span><strong>2</strong><span class="sr-only">, 2026</span></time>
+                  <div>
+                    <p class="resource-tag">Public hearing</p>
+                    <h4>Noise Ordinance Public Hearing</h4>
+                    <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+                  </div>
+                </li>
+                <li class="dated-event" id="hanukkah" data-event-topic="observances" tabindex="-1">
+                  <time datetime="2026-12-04"><span>Dec</span><strong>4</strong><span class="sr-only">, 2026</span></time>
+                  <div>
+                    <p class="resource-tag">Observance</p>
+                    <h4>Hanukkah begins</h4>
+                    <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+                  </div>
+                </li>
+                <li class="dated-event" id="concord-holiday-celebration" data-event-topic="community" tabindex="-1">
+                  <time datetime="2026-12-04"><span>Dec</span><strong>4</strong><span class="sr-only">, 2026</span></time>
+                  <div>
+                    <p class="resource-tag">Community activity</p>
+                    <h4>Concord Celebrates the Holidays &amp; Santa Visits</h4>
+                    <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+                  </div>
+                </li>
+                <li class="dated-event" id="miss-brooke-music" data-event-topic="community" tabindex="-1">
+                  <time datetime="2026-12-05"><span>Dec</span><strong>5</strong><span class="sr-only">, 2026</span></time>
+                  <div>
+                    <p class="resource-tag">Community activity</p>
+                    <h4>Miss Brooke Music Holiday Class</h4>
+                    <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+                  </div>
+                </li>
+                <li class="dated-event" id="conditional-use-hearing" data-event-topic="public-meetings" tabindex="-1">
+                  <time datetime="2026-12-08"><span>Dec</span><strong>8</strong><span class="sr-only">, 2026</span></time>
+                  <div>
+                    <p class="resource-tag">Continued public hearing</p>
+                    <h4>Conditional Use Public Hearing for Concord Acquisition, LLC</h4>
+                    <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+                  </div>
+                </li>
+              </ul>
+              <p class="dated-empty" data-dated-empty hidden></p>
+              <section class="personal-agenda" data-personal-agenda aria-labelledby="personal-agenda-title" hidden>
+                <h4 id="personal-agenda-title">Personal events</h4>
+                <ul class="dated-list" data-personal-list></ul>
+              </section>
+              <template data-personal-template>
+                <li class="personal-event">
+                  <div>
+                    <h5 data-personal-title></h5>
+                    <time data-personal-date></time>
+                    <p class="personal-event-details" data-personal-details hidden></p>
+                  </div>
+                  <button type="button" class="button" data-remove-personal>Remove</button>
+                </li>
+              </template>
+            </section>
+          </div>
+        </section>
+
+        <section class="calendar-directory" id="event-sources" data-section-panel data-directory aria-labelledby="calendar-heading">
+          <div class="directory-results-header">
+            <h2 id="calendar-heading">Organizer calendars</h2>
+            <p class="directory-status" data-result-count role="status"></p>
+          </div>
+          <form class="calendar-filters" data-filters hidden>
+            <fieldset>
+              <legend class="sr-only">Filter by topic</legend>
+              <div class="calendar-filter-options">
+                <label><input type="radio" name="category" value="" checked><span>All topics</span></label>
+                <label><input type="radio" name="category" value="civic"><span>Civic life</span></label>
+                <label><input type="radio" name="category" value="recreation"><span>Recreation</span></label>
+                <label><input type="radio" name="category" value="library"><span>Libraries</span></label>
+                <label><input type="radio" name="category" value="schools"><span>Schools</span></label>
+              </div>
+            </fieldset>
           </form>
-          <p class="personal-event-status" data-personal-status role="status"></p>
-          <ul class="dated-list" data-dated-list>
-            <li class="dated-event" id="council-public-meeting" data-event-topic="public-meetings" tabindex="-1">
-              <time datetime="2026-12-01"><span>Dec</span><strong>1</strong><span class="sr-only">, 2026</span></time>
-              <div>
-                <p class="resource-tag">Public meeting</p>
-                <h4>Council Public Meeting</h4>
-                <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
-              </div>
+          <ul class="resource-list calendar-list" data-results>
+            <li class="resource-row" data-category="civic">
+              <article>
+                <p class="resource-tag">Civic life</p>
+                <div>
+                  <h3>Township public meetings</h3>
+                  <p>Find Township Council and board meeting notices, agendas, and public comment details.</p>
+                </div>
+                <a class="directory-link" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+              </article>
             </li>
-            <li class="dated-event" id="noise-ordinance-hearing" data-event-topic="public-meetings" tabindex="-1">
-              <time datetime="2026-12-02"><span>Dec</span><strong>2</strong><span class="sr-only">, 2026</span></time>
-              <div>
-                <p class="resource-tag">Public hearing</p>
-                <h4>Noise Ordinance Public Hearing</h4>
-                <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
-              </div>
+            <li class="resource-row" data-category="recreation">
+              <article>
+                <p class="resource-tag">Recreation</p>
+                <div>
+                  <h3>Township recreation and community events</h3>
+                  <p>Find seasonal programs, community gatherings, and registration information.</p>
+                </div>
+                <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township</a>
+              </article>
             </li>
-            <li class="dated-event" id="hanukkah" data-event-topic="observances" tabindex="-1">
-              <time datetime="2026-12-04"><span>Dec</span><strong>4</strong><span class="sr-only">, 2026</span></time>
-              <div>
-                <p class="resource-tag">Observance</p>
-                <h4>Hanukkah begins</h4>
-                <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
-              </div>
+            <li class="resource-row" data-category="recreation">
+              <article>
+                <p class="resource-tag">Recreation</p>
+                <div>
+                  <h3>State park activities</h3>
+                  <p>Browse guided walks, educational programs, and other outdoor events.</p>
+                </div>
+                <a class="directory-link" href="https://events.dcnr.pa.gov/">Pennsylvania DCNR calendar</a>
+              </article>
             </li>
-            <li class="dated-event" id="concord-holiday-celebration" data-event-topic="community" tabindex="-1">
-              <time datetime="2026-12-04"><span>Dec</span><strong>4</strong><span class="sr-only">, 2026</span></time>
-              <div>
-                <p class="resource-tag">Community activity</p>
-                <h4>Concord Celebrates the Holidays &amp; Santa Visits</h4>
-                <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
-              </div>
+            <li class="resource-row" data-category="library">
+              <article>
+                <p class="resource-tag">Libraries</p>
+                <div>
+                  <h3>Library programs</h3>
+                  <p>Look for events at Rachel Kohl Community Library and other county branches.</p>
+                </div>
+                <a class="directory-link" href="https://www.delcolibraries.org/">Delaware County Libraries</a>
+              </article>
             </li>
-            <li class="dated-event" id="miss-brooke-music" data-event-topic="community" tabindex="-1">
-              <time datetime="2026-12-05"><span>Dec</span><strong>5</strong><span class="sr-only">, 2026</span></time>
-              <div>
-                <p class="resource-tag">Community activity</p>
-                <h4>Miss Brooke Music Holiday Class</h4>
-                <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
-              </div>
+            <li class="resource-row" data-category="schools">
+              <article>
+                <p class="resource-tag">Schools</p>
+                <div>
+                  <h3>School district calendars</h3>
+                  <p>Use the district and individual school calendars to find programs open to the public.</p>
+                </div>
+                <a class="directory-link" href="https://www.garnetvalley.org/">Garnet Valley School District</a>
+              </article>
             </li>
-            <li class="dated-event" id="conditional-use-hearing" data-event-topic="public-meetings" tabindex="-1">
-              <time datetime="2026-12-08"><span>Dec</span><strong>8</strong><span class="sr-only">, 2026</span></time>
-              <div>
-                <p class="resource-tag">Continued public hearing</p>
-                <h4>Conditional Use Public Hearing for Concord Acquisition, LLC</h4>
-                <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
-              </div>
+            <li class="resource-row" data-category="civic">
+              <article>
+                <p class="resource-tag">Civic life</p>
+                <div>
+                  <h3>Household hazardous waste collections</h3>
+                  <p>Check collection dates, accepted materials, and appointment requirements.</p>
+                </div>
+                <a class="directory-link" href="https://www.delcoswa.org/">Delaware County Solid Waste Authority</a>
+              </article>
             </li>
           </ul>
-          <p class="dated-empty" data-dated-empty hidden></p>
-          <section class="personal-agenda" data-personal-agenda aria-labelledby="personal-agenda-title" hidden>
-            <h4 id="personal-agenda-title">Personal events</h4>
-            <ul class="dated-list" data-personal-list></ul>
-          </section>
-          <template data-personal-template>
-            <li class="personal-event">
-              <div>
-                <h5 data-personal-title></h5>
-                <time data-personal-date></time>
-                <p class="personal-event-details" data-personal-details hidden></p>
-              </div>
-              <button type="button" class="button" data-remove-personal>Remove</button>
-            </li>
-          </template>
         </section>
-      </div>
-    </section>
 
-    <section class="calendar-sources" id="event-sources" aria-labelledby="calendar-heading">
-      <div class="section shell calendar-directory" data-directory>
-        <div class="directory-results-header">
-          <h2 id="calendar-heading">Organizer calendars</h2>
-          <p class="directory-status" data-result-count role="status"></p>
-        </div>
-        <form class="calendar-filters" data-filters hidden>
-          <fieldset>
-            <legend class="sr-only">Filter by topic</legend>
-            <div class="calendar-filter-options">
-              <label><input type="radio" name="category" value="" checked><span>All topics</span></label>
-              <label><input type="radio" name="category" value="civic"><span>Civic life</span></label>
-              <label><input type="radio" name="category" value="recreation"><span>Recreation</span></label>
-              <label><input type="radio" name="category" value="library"><span>Libraries</span></label>
-              <label><input type="radio" name="category" value="schools"><span>Schools</span></label>
-            </div>
-          </fieldset>
-        </form>
-        <ul class="resource-list calendar-list" data-results>
-          <li class="resource-row" data-category="civic">
-            <article>
-              <p class="resource-tag">Civic life</p>
-              <div>
-                <h3>Township public meetings</h3>
-                <p>Find Township Council and board meeting notices, agendas, and public comment details.</p>
-              </div>
-              <a class="directory-link" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="recreation">
-            <article>
-              <p class="resource-tag">Recreation</p>
-              <div>
-                <h3>Township recreation and community events</h3>
-                <p>Find seasonal programs, community gatherings, and registration information.</p>
-              </div>
-              <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township</a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="recreation">
-            <article>
-              <p class="resource-tag">Recreation</p>
-              <div>
-                <h3>State park activities</h3>
-                <p>Browse guided walks, educational programs, and other outdoor events.</p>
-              </div>
-              <a class="directory-link" href="https://events.dcnr.pa.gov/">Pennsylvania DCNR calendar</a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="library">
-            <article>
-              <p class="resource-tag">Libraries</p>
-              <div>
-                <h3>Library programs</h3>
-                <p>Look for events at Rachel Kohl Community Library and other county branches.</p>
-              </div>
-              <a class="directory-link" href="https://www.delcolibraries.org/">Delaware County Libraries</a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="schools">
-            <article>
-              <p class="resource-tag">Schools</p>
-              <div>
-                <h3>School district calendars</h3>
-                <p>Use the district and individual school calendars to find programs open to the public.</p>
-              </div>
-              <a class="directory-link" href="https://www.garnetvalley.org/">Garnet Valley School District</a>
-            </article>
-          </li>
-          <li class="resource-row" data-category="civic">
-            <article>
-              <p class="resource-tag">Civic life</p>
-              <div>
-                <h3>Household hazardous waste collections</h3>
-                <p>Check collection dates, accepted materials, and appointment requirements.</p>
-              </div>
-              <a class="directory-link" href="https://www.delcoswa.org/">Delaware County Solid Waste Authority</a>
-            </article>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="calendar-planning" aria-labelledby="calendar-notes-heading">
-      <div class="shell calendar-planning-inner">
-        <div>
+        <section class="calendar-planning" id="planning" data-section-panel aria-labelledby="calendar-notes-heading">
           <h2 id="calendar-notes-heading">Before you go</h2>
           <p>Confirm dates, locations, and changes with the organizer before you travel.</p>
+          <div class="calendar-planning-topics">
+            <section class="calendar-planning-topic" aria-labelledby="plan-meeting">
+              <h3 id="plan-meeting">Attend a public meeting</h3>
+              <div class="copy-and-photo">
+                <div>
+                  <p>Check the meeting location and public comment instructions. The live meeting page has information about attending online.</p>
+                  <a class="directory-link" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Read Township agendas and minutes</a>
+                  <a class="directory-link" href="https://www.townshipofconcord.com/government/concord_meetings_live!/index.php">Concord Meetings Live</a>
+                </div>
+                <figure id="picture-c2" class="photo-slot">
+                  <figcaption>
+                    <strong>Picture C2</strong>
+                    <span>The Township Council meeting room from the public seating area.</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="calendar-planning-topic" aria-labelledby="plan-program">
+              <h3 id="plan-program">Register for a program</h3>
+              <div class="copy-and-photo">
+                <div>
+                  <p>Check who can attend, the cost, and the registration deadline. Use the organizer’s sign-up link when available.</p>
+                  <a class="directory-link" href="#event-sources">Find an organizer’s calendar</a>
+                </div>
+                <figure id="picture-c3" class="photo-slot">
+                  <figcaption>
+                    <strong>Picture C3</strong>
+                    <span>A room set up for a library or arts program before it starts.</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+            <section class="calendar-planning-topic" aria-labelledby="plan-access">
+              <h3 id="plan-access">Check access information</h3>
+              <p>Ask the organizer about step-free entrances, seating, parking, or accommodations before you leave.</p>
+              <a class="directory-link" href="tel:+16104598911">Call the Township office at 610-459-8911</a>
+            </section>
+          </div>
           <a class="directory-link" href="resources.html">Browse local resources</a>
-        </div>
-        <div class="calendar-planning-topics">
-          <details>
-            <summary>Attending a public meeting</summary>
-            <div class="copy-and-photo">
-            <p>Find the current agenda, meeting location, and public comment instructions on the Township site. Use <a href="https://www.townshipofconcord.com/government/concord_meetings_live!/index.php">Concord Meetings Live</a> for streaming information.</p>
-              <figure id="picture-c2" class="photo-slot">
-          <figcaption>
-            <strong>Picture C2</strong>
-            <span>The Township Council meeting room from the public seating area.</span>
-          </figcaption>
-        </figure>
-            </div>
-          </details>
-          <details>
-            <summary>Registering for a program</summary>
-            <div class="copy-and-photo">
-            <p>Check the audience, cost, capacity, and sign-up deadline. Use the organizer’s registration link when one is provided.</p>
-              <figure id="picture-c3" class="photo-slot">
-          <figcaption>
-            <strong>Picture C3</strong>
-            <span>A room set up for a library or arts program before it starts.</span>
-          </figcaption>
-        </figure>
-            </div>
-          </details>
-          <details>
-            <summary>Checking access information</summary>
-            <p>Ask the organizer about step-free entrances, seating, parking, or accommodations before you leave.</p>
-          </details>
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">

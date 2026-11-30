@@ -59,13 +59,13 @@ Collect evidence about the test conditions, including date, browser, viewport, a
 
 ## Prototype verification
 
-Chromium checks at 320, 390, 834, 1100, and 1440 pixels covered all five pages, saved display preferences, and adding and removing events. Selected automated accessibility rules passed at 390 and 1440 pixels. The static township listings were verified with JavaScript disabled. A temporary test clip verified banner playback and reduced motion. Physical device, participant, and field testing remain evaluation targets.
+Chromium checks at 320, 390, 834, 1100, and 1440 pixels covered all five pages, sidebar navigation and direct section links, photo previews, and adding and removing events. Selected automated accessibility rules passed at 390 and 1440 pixels. The static township listings were verified with JavaScript disabled. A temporary test clip verified banner playback and reduced motion. Physical device, participant, and field testing remain evaluation targets.
 
 ## Photo and video handoff
 
-The [photo list](PHOTO-LIST.md) gives each slot an ID and location or subject. Send new photos as separate files with the matching ID.
+The [photo list](PHOTO-LIST.md) describes all 12 photos and gives their exact paths. Upload them in the appropriate folder under [assets/media](assets/media). The site displays named uploads automatically.
 
-The homepage banner displays the page title and service links while the exact clip is pending. To add the clip after transfer, place it at `assets/home-banner.mp4`. Video is muted by default and its decorative scroll movement follows the device and site motion preferences. The initial color background also works without video.
+Use `assets/media/home/home-banner.mp4` for the original clip. An existing `assets/home-banner.mp4` also works. Regular code updates leave media files in place. Keep a separate backup of media that lives only in a Codespace, especially videos too large to commit to ordinary Git.
 
 ## Calendar and news sources
 

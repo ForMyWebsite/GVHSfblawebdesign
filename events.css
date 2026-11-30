@@ -1,9 +1,5 @@
 .events-hero { padding-block-start: clamp(2.3rem, 5vw, 4.5rem); }
 
-.dated-calendar {
-  padding-block: clamp(2.4rem, 6vw, 4.5rem);
-}
-
 .dated-calendar-intro {
   display: flex;
   justify-content: space-between;
@@ -318,26 +314,6 @@ button.month-day[aria-pressed="true"] { background: var(--accent); color: var(--
   color: var(--muted);
 }
 
-.calendar-sources {
-  border-block-start: 1px solid var(--line);
-  background: var(--white);
-}
-
-.calendar-planning-inner {
-  display: grid;
-  align-items: start;
-  gap: 1rem clamp(1rem, 5vw, 4rem);
-  padding-block: clamp(1.75rem, 4vw, 3rem);
-}
-
-.calendar-planning h2 {
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
-}
-
-.calendar-directory {
-  padding-block: clamp(2.4rem, 6vw, 4.5rem);
-}
-
 .calendar-directory .calendar-filters {
   margin-block: 1.25rem;
 }
@@ -366,28 +342,30 @@ button.month-day[aria-pressed="true"] { background: var(--accent); color: var(--
   justify-self: start;
 }
 
-.calendar-planning { border-block-start: 1px solid var(--line); }
-
-.calendar-planning-inner {
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+.calendar-planning-topics {
+  margin-block: 1.25rem .45rem;
 }
 
-.calendar-planning-topics details {
+.calendar-planning-topic {
   border-block-start: 1px solid var(--line);
+  padding-block: 1.1rem;
 }
 
-.calendar-planning-topics details:last-child {
+.calendar-planning-topic:last-child {
   border-block-end: 1px solid var(--line);
 }
 
-.calendar-planning-topics summary {
-  padding-block: .75rem;
-  cursor: pointer;
-  font-weight: 750;
+.calendar-planning-topic .copy-and-photo {
+  margin-block: .5rem 0;
 }
 
-.calendar-planning-topics details p {
-  margin: 0 0 1rem;
+.calendar-planning-topic .photo-slot {
+  margin: 0;
+}
+
+.calendar-planning-topic .directory-link {
+  display: block;
+  width: fit-content;
 }
 
 @media (max-width: 52rem) {
@@ -426,7 +404,6 @@ button.month-day[aria-pressed="true"] { background: var(--accent); color: var(--
   .personal-event-fields { grid-template-columns: minmax(0, 1fr); }
   .personal-event-fields button { justify-self: start; }
 
-  .calendar-planning-inner,
   .calendar-list .resource-row article {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -35,23 +35,19 @@
       </div>
     </section>
 
-    <div class="shell section guide-layout">
-      <aside>
-        <nav class="guide-index" aria-label="On this page">
-          <h2>Project notes</h2>
-          <a href="#sources">Research sources</a>
-          <a href="#media">Media credits</a>
-          <a href="#design">Design and development</a>
-          <a href="#accessibility">Accessibility</a>
-          <a href="#evaluation">Evaluation plan</a>
-          <a href="#demonstration">Classroom demonstration</a>
-          <a href="#privacy">Privacy</a>
-        </nav>
-      </aside>
-      <div>
-        <details class="content-fold">
-          <summary><h2>Research sources</h2></summary>
-          <section class="project-section" id="sources">
+    <div class="section-workspace shell" data-section-workspace>
+      <nav class="section-navigation" aria-label="About the Hub sections">
+        <a href="#sources">Research sources</a>
+        <a href="#media">Media credits</a>
+        <a href="#design">Design and development</a>
+        <a href="#accessibility">Accessibility</a>
+        <a href="#evaluation">Evaluation plan</a>
+        <a href="#demonstration">Classroom demonstration</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <div class="section-panels">
+        <section class="project-section" id="sources" data-section-panel>
+          <h2>Research sources</h2>
           <p>The directory, calendar, and guides link to the organizations responsible for each service. Confirm deadlines, hours, eligibility, and closures with the listed provider before making plans.</p>
           <dl class="source-list">
             <div>
@@ -87,46 +83,37 @@
               <dd>Change-of-address and voter information used in the resident guides.</dd>
             </div>
           </dl>
-          </section>
-        </details>
-
-        <details class="content-fold">
-          <summary><h2>Media credits</h2></summary>
-          <section class="project-section" id="media">
-        <div class="photo-grid">
-          <figure id="picture-d1" class="photo-slot">
-            <figcaption>
-              <strong>Picture D1</strong>
-              <span>A Concord Township welcome sign or public landmark in its surroundings.</span>
-            </figcaption>
-          </figure>
-          <figure id="picture-d2" class="photo-slot">
-            <figcaption>
-              <strong>Picture D2</strong>
-              <span>A local history detail, such as a millstone or historic marker.</span>
-            </figcaption>
-          </figure>
-        </div>
+        </section>
+        <section class="project-section" id="media" data-section-panel>
+          <h2>Media credits</h2>
+          <div class="photo-grid">
+            <figure id="picture-d1" class="photo-slot">
+              <figcaption>
+                <strong>Picture D1</strong>
+                <span>A Concord Township welcome sign or public landmark in its surroundings.</span>
+              </figcaption>
+            </figure>
+            <figure id="picture-d2" class="photo-slot">
+              <figcaption>
+                <strong>Picture D2</strong>
+                <span>A local history detail, such as a millstone or historic marker.</span>
+              </figcaption>
+            </figure>
+          </div>
           <p>The numbered photo slots list the Concord locations and activities planned for each page. Photo captions will identify the location and credit the photographer as images are added.</p>
           <p>The prototype bundles <a href="https://fontsource.org/fonts/archivo">Archivo</a> and <a href="https://fontsource.org/fonts/manrope">Manrope</a> from Fontsource. Their SIL Open Font License notices are included in the <code>assets</code> folder.</p>
-          </section>
-        </details>
-
-        <details class="content-fold">
-          <summary><h2>Design and development</h2></summary>
-          <section class="project-section" id="design">
+        </section>
+        <section class="project-section" id="design" data-section-panel>
+          <h2>Design and development</h2>
           <h3>Start with a resident’s task</h3>
           <p>The home page puts meetings and events near the top so residents can find schedules quickly. The resource directory handles quick searches, and the guides explain how to get started when a task has several steps.</p>
           <h3>Repeat the parts that guide people</h3>
           <p>Every page uses the same navigation, type hierarchy, and focus treatment. The home page leads with local identity, while interior pages use a quieter layout so visitors can scan for a service or follow a checklist.</p>
           <h3>Keep the prototype portable</h3>
           <p>Semantic HTML and shared styles provide the page structure. Browser JavaScript handles filtering and saved resources. The site runs on a static web server with no account or database, which supports a local demonstration when conference Wi-Fi is unreliable.</p>
-          </section>
-        </details>
-
-        <details class="content-fold">
-          <summary><h2>Accessibility</h2></summary>
-          <section class="project-section" id="accessibility">
+        </section>
+        <section class="project-section" id="accessibility" data-section-panel>
+          <h2>Accessibility</h2>
           <p>Open <a href="settings.html">Display settings</a> to adjust the site in this browser. Use the reset control to return to the defaults.</p>
           <dl class="source-list">
             <div>
@@ -146,12 +133,9 @@
               <dd>Choose Reduce motion in Display settings or use Follow device to respect your system preference. Reduced motion disables the banner scroll effect and automatic video playback. Banner autoplay lets you opt into video playback while scroll effects continue to follow your device.</dd>
             </div>
           </dl>
-          </section>
-        </details>
-
-        <details class="content-fold">
-          <summary><h2>Evaluation plan</h2></summary>
-          <section class="project-section" id="evaluation">
+        </section>
+        <section class="project-section" id="evaluation" data-section-panel>
+          <h2>Evaluation plan</h2>
           <p>Browser checks cover page layout, keyboard controls, saved display settings, and personal event creation. Participant and field testing are separate from these prototype checks.</p>
           <h3>Targets for participant and field testing</h3>
           <p>A pilot can use the same three tasks on a desktop, tablet, and phone. Find food support, find the official public meeting calendar, and save a resource to revisit.</p>
@@ -173,24 +157,42 @@
               <dd>Target zero serious or critical automated accessibility findings, then verify visible focus, keyboard operation, zoom, readable text contrast, and reduced-motion behavior manually. <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></dd>
             </div>
           </dl>
-          </section>
-        </details>
-
-        <details class="content-fold">
-          <summary><h2>Classroom demonstration</h2></summary>
-          <section class="project-section" id="demonstration">
-          <p>Open Resident Services, search for food support, and reopen a saved result. In Community Calendar, find the source for a public meeting and add a sample personal reminder to a date. Change the text size in Display settings and repeat a task at a phone width or using only the keyboard.</p>
+        </section>
+        <section class="project-section" id="demonstration" data-section-panel>
+          <h2>Classroom demonstration</h2>
           <p>For a local demonstration, start the development server before class. The pages and their search, filters, and saved list work offline. Official provider pages require an internet connection.</p>
-          </section>
-        </details>
-
-        <details class="content-fold">
-          <summary><h2>Privacy</h2></summary>
-          <section class="project-section" id="privacy">
+          <fieldset class="demo-checklist">
+            <legend>Rehearsal checklist</legend>
+            <ul>
+              <li>
+                <input type="checkbox" id="demo-resource">
+                <div>
+                  <label for="demo-resource">Find food assistance, save a result, then reopen it from your saved list.</label>
+                  <a href="resources.html#browse-directory">Open the resource directory</a>
+                </div>
+              </li>
+              <li>
+                <input type="checkbox" id="demo-calendar">
+                <div>
+                  <label for="demo-calendar">Find a public meeting’s source and add a sample personal event on a date you choose.</label>
+                  <a href="events.html">Open the Community Calendar</a>
+                </div>
+              </li>
+              <li>
+                <input type="checkbox" id="demo-display">
+                <div>
+                  <label for="demo-display">Increase the text size and repeat one task at a phone width or using only the keyboard.</label>
+                  <a href="settings.html">Open Display settings</a>
+                </div>
+              </li>
+            </ul>
+          </fieldset>
+        </section>
+        <section class="project-section" id="privacy" data-section-panel>
+          <h2>Privacy</h2>
           <p>Saved resources, personal calendar events, and display preferences are stored in the current browser. Clear this site’s stored data to remove them, or use Resident Services, Community Calendar, and Display settings to manage them individually. Search terms and filters may appear in the address bar and browser history. Avoid entering personal information into search.</p>
           <p>External providers manage their own websites and privacy practices.</p>
-          </section>
-        </details>
+        </section>
       </div>
     </div>
   </main>

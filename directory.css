@@ -39,16 +39,19 @@
 
 .directory-shortcuts a:hover { text-decoration-thickness: 2px; }
 
-.directory-topics ul {
+.service-jumps { margin-block: 1.3rem 1.5rem; }
+.service-jumps ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem clamp(.75rem, 2.5vw, 2rem);
+  gap: 0 clamp(.75rem, 2vw, 1.25rem);
   list-style: none;
   margin: 0;
-  padding: .55rem 0 0;
+  padding: .25rem .9rem;
+  background: var(--white);
+  border-block: 1px solid var(--line);
 }
 
-.directory-topics a,
+.service-jumps a,
 .service-link {
   display: inline-flex;
   align-items: center;
@@ -59,17 +62,17 @@
   font-weight: 750;
 }
 
-.service-group {
+.service-group-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(9rem, 1fr);
   align-items: start;
-  gap: clamp(1.25rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--line);
-  scroll-margin-block-start: 1rem;
+  gap: clamp(.75rem, 2.5vw, 1.75rem);
 }
 
 .service-group-heading h2 { font-size: clamp(2rem, 3.5vw, 2.85rem); }
 .service-group-heading p { margin: .7rem 0 0; max-width: 50ch; color: var(--muted); }
+.service-group-heading .photo-slot { margin: 0; }
+.service-group-heading > .directory-link { justify-self: start; }
 
 .service-entries {
   display: grid;
@@ -97,29 +100,14 @@
 .service-detail figure img { height: auto; }
 .service-detail figcaption { margin-top: .3rem; color: var(--muted); font-size: .85rem; }
 
-.directory-layout,
 .calendar-layout {
   display: grid;
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
-}
-
-.directory-layout {
-  grid-template-columns: minmax(14.5rem, .75fr) minmax(0, 2fr);
-  grid-template-areas: "filters results" "help results";
-  grid-template-rows: min-content 1fr;
-  row-gap: 1.6rem;
-  padding-top: clamp(2rem, 4.3vw, 3.5rem);
-  scroll-margin-block-start: 1.5rem;
-}
-
-.calendar-layout {
   grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
 }
 
-.directory-layout:has(.directory-filters[hidden]) { grid-template-areas: "help results"; }
-.directory-content { grid-area: results; min-width: 0; }
-.directory-layout .directory-aside { grid-area: help; }
+.directory-layout .directory-aside { margin-block-start: 1.6rem; }
 
 .directory-filters,
 .directory-aside {
@@ -129,9 +117,11 @@
 }
 
 .directory-filters {
-  grid-area: filters;
   display: grid;
-  gap: 1.15rem;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: .55rem 1.1rem;
+  margin-block-end: 1.4rem;
 }
 
 .directory-filters[hidden],
@@ -188,7 +178,6 @@
 .directory-reset {
   justify-self: start;
   min-height: 2.75rem;
-  margin-top: -.8rem;
   padding: .35rem 0;
   border: 0;
   background: transparent;
@@ -228,6 +217,7 @@
 }
 
 .directory-results-header h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.directory-results-header > div > p { margin: .55rem 0 0; color: var(--muted); }
 .directory-status { margin: 0; color: var(--muted); font-size: .875rem; }
 .directory-empty { margin: 0; padding: 1.25rem; border: 1px solid var(--line); background: var(--white); }
 
@@ -359,17 +349,14 @@
 .calendar-notes details { border-top: 1px solid var(--line); }
 .calendar-notes summary { padding-block: .8rem; color: var(--ink); font-weight: 700; cursor: pointer; }
 
-@media (max-width: 60rem) {
-  .service-group { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 48rem) {
+  .service-group-heading,
+  .service-entries,
+  .calendar-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 48rem) {
-  .service-entries { grid-template-columns: minmax(0, 1fr); }
-  .directory-layout,
-  .calendar-layout { grid-template-columns: minmax(0, 1fr); }
-  .directory-layout { grid-template-areas: "filters" "results" "help"; grid-template-rows: auto; }
-  .directory-layout:has(.directory-filters[hidden]) { grid-template-areas: "results" "help"; }
-  .directory-filters { gap: .8rem; }
+@media (max-width: 33rem) {
+  .directory-filters { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 26rem) {
