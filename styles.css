@@ -70,7 +70,7 @@ p { margin: 0 0 1rem; }
 .menu-toggle:hover { background: var(--wash); }
 
 .home-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--forest); color: var(--white); }
-.hero-depth { position: absolute; inset: -1rem 0; z-index: -3; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgb(255 255 255 / .12) calc(12.5% - 1px) 12.5%); }
+.hero-depth { position: absolute; inset: -1rem 0; z-index: -3; background: repeating-linear-gradient(102deg, transparent 0 calc(12.5% - 1px), rgb(255 255 255 / .12) calc(12.5% - 1px) 12.5%); }
 .hero-video { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: -2; }
 .home-hero:has(.hero-video:not([hidden]))::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 0 0 / .87), rgb(0 0 0 / .70) 50%, rgb(0 0 0 / .18)); pointer-events: none; }
 .hero-inner { min-height: clamp(24rem, 58svh, 37rem); position: relative; display: flex; align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
@@ -135,10 +135,21 @@ p { margin: 0 0 1rem; }
 .resident-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; }
 
 .page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--wash);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   padding-block: clamp(1.8rem, 3.5vw, 3.4rem);
+}
+.page-depth {
+  position: absolute;
+  inset: -25% -6% -25% 44%;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(140deg, transparent 0 2.9rem, color-mix(in srgb, var(--forest) 19%, transparent) 2.9rem calc(2.9rem + 1px));
+  mask-image: linear-gradient(to right, transparent, #000 65%);
 }
 .page-hero .eyebrow { color: var(--brick); }
 .page-hero h1 { font-size: clamp(2.55rem, calc(1.15rem + 4vw), 5.25rem); font-weight: 845; }
@@ -165,7 +176,7 @@ p { margin: 0 0 1rem; }
 .photo-slot-filled { padding: 0; border-style: solid; justify-content: start; min-height: 0; }
 .photo-slot-filled figcaption { padding: .7rem 1rem; }
 .photo-slot-filled figcaption strong { display: none; }
-.photo-preview { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.photo-preview { display: block; width: 100%; overflow: hidden; padding: 0; border: 0; background: none; }
 .photo-preview img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .photo-slot-wide .photo-preview img { aspect-ratio: 16 / 7; }
 .photo-preview:focus-visible { outline-offset: -4px; }
@@ -178,15 +189,40 @@ p { margin: 0 0 1rem; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .home-hero { view-timeline-name: --township-banner; }
-    :root:not([data-motion="reduce"]) :is(.hero-video, .hero-depth) {
-      animation: banner-depth linear both;
+    :is(.home-hero, .page-hero) { view-timeline-name: --township-banner; }
+    .photo-slot-filled { view-timeline-name: --township-photo; }
+
+    :root:not([data-motion="reduce"]) :is(.hero-depth, .page-depth) {
+      animation: background-drift linear both;
       animation-timeline: --township-banner;
       animation-range: exit 0% exit 100%;
     }
-    @keyframes banner-depth {
+
+    :root:not([data-motion="reduce"]) .hero-video {
+      animation: video-drift linear both;
+      animation-timeline: --township-banner;
+      animation-range: exit 0% exit 100%;
+    }
+
+    :root:not([data-motion="reduce"]) .photo-preview img {
+      animation: photo-drift linear both;
+      animation-timeline: --township-photo;
+      animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes background-drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(14%); }
+    }
+
+    @keyframes video-drift {
       from { transform: translateY(0) scale(1); }
-      to { transform: translateY(9%) scale(1.2); }
+      to { transform: translateY(8%) scale(1.18); }
+    }
+
+    @keyframes photo-drift {
+      from { transform: translateY(-4%) scale(1.12); }
+      to { transform: translateY(4%) scale(1.12); }
     }
   }
 }

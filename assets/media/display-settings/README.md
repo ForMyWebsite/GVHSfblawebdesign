@@ -1,6 +1,6 @@
 # Display Settings media
 
-Use these exact filenames:
+Use this filename for the photo.
 
 - `e1.jpg` — A tree-lined public trail with both sun and shade for comparing themes.
 

@@ -69,6 +69,16 @@ const photoFolders = {
   d: 'about',
   e: 'display-settings',
 };
+const photoExtensions = {
+  a1: 'png',
+  a2: 'jpeg',
+  a3: 'png',
+  b1: 'webp',
+  b2: 'jpeg',
+  b3: 'webp',
+  c1: 'jpeg',
+  c2: 'jpeg',
+};
 const photoSlots = document.querySelectorAll('.photo-slot[id^="picture-"]');
 let photoDialog;
 
@@ -94,6 +104,16 @@ function loadPhoto(slot) {
   const caption = slot.querySelector('figcaption span')?.textContent.trim();
   if (!folder || !caption) return;
 
+  const extensions = new Set([photoExtensions[id] || 'jpg', 'jpg']);
+  const uppercaseId = id.toUpperCase();
+  const filenames = [...extensions].flatMap(extension => [
+    id + '.' + extension,
+    uppercaseId + '.' + extension,
+    id + '.' + extension.toUpperCase(),
+    uppercaseId + '.' + extension.toUpperCase(),
+  ]);
+  const folderPath = 'assets/media/' + folder + '/';
+  let nextFilename = 0;
   const photo = new Image();
   photo.alt = '';
   photo.decoding = 'async';
@@ -111,7 +131,15 @@ function loadPhoto(slot) {
     }
     slot.classList.add('photo-slot-filled');
   }, { once: true });
-  photo.src = 'assets/media/' + folder + '/' + id + '.jpg';
+  function tryNextPhoto() {
+    if (nextFilename < filenames.length) {
+      photo.src = folderPath + filenames[nextFilename];
+      nextFilename += 1;
+    }
+  }
+
+  photo.addEventListener('error', tryNextPhoto);
+  tryNextPhoto();
 }
 
 if ('IntersectionObserver' in window) {
