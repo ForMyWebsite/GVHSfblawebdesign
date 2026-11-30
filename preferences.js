@@ -4,7 +4,7 @@
     palette: ['woodland', 'harbor', 'terracotta'],
     contrast: ['standard', 'high', 'monochrome'],
     textSize: ['standard', 'large', 'extra-large'],
-    motion: ['device', 'reduce'],
+    motion: ['device', 'autoplay', 'reduce'],
   };
   const defaults = { palette: 'woodland', contrast: 'standard', textSize: 'standard', motion: 'device' };
   const settings = { ...defaults };

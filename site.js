@@ -42,61 +42,68 @@ document.addEventListener('click', event => {
 });
 
 const video = document.querySelector('.hero-video');
-const videoToggle = document.querySelector('.video-toggle');
-if (video && videoToggle) {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const reduceMotion = () => motion.matches || document.documentElement.dataset.motion === 'reduce';
-  const pauseIcon = '<path d="M9 5v14M15 5v14"/>';
-  const playIcon = '<path d="M9 5v14l11-7Z"/>';
-  const syncControl = () => {
-    videoToggle.setAttribute('aria-label', video.paused ? 'Play banner video' : 'Pause banner video');
-    videoToggle.querySelector('svg').innerHTML = video.paused ? playIcon : pauseIcon;
-  };
+const pauseButton = document.querySelector('.video-toggle');
+if (video && pauseButton) {
+  const deviceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const preference = document.documentElement.dataset.motion;
+  const shouldAutoplay = () => preference === 'autoplay'
+    || (preference !== 'reduce' && !deviceMotion.matches);
+  let pausedByVisitor = false;
+  let unavailable = false;
 
   const status = document.createElement('p');
   status.className = 'video-status';
   status.setAttribute('role', 'status');
   status.hidden = true;
-  videoToggle.before(status);
+  pauseButton.before(status);
 
   function showStatus(message) {
     status.textContent = message;
     status.hidden = !message;
   }
 
-  function play() {
-    video.play().catch(error => {
+  async function startVideo() {
+    if (!shouldAutoplay() || pausedByVisitor || unavailable) return;
+    video.autoplay = true;
+    try {
+      await video.play();
+    } catch (error) {
       if (error.name === 'NotAllowedError') {
-        showStatus('Your browser blocked autoplay. Select Play to start the banner.');
+        showStatus('Your browser blocked the banner from starting automatically.');
       }
-      syncControl();
-    });
+    }
   }
 
+  pauseButton.setAttribute('aria-label', 'Pause banner video');
+  pauseButton.querySelector('svg').innerHTML = '<path d="M9 5v14M15 5v14"/>';
+  pauseButton.hidden = true;
   video.addEventListener('playing', () => {
     showStatus('');
-    syncControl();
+    pauseButton.hidden = false;
   });
-  video.addEventListener('pause', syncControl);
+  video.addEventListener('pause', () => { pauseButton.hidden = true; });
   video.addEventListener('error', () => {
+    unavailable = true;
     video.hidden = true;
-    videoToggle.hidden = true;
+    pauseButton.hidden = true;
     showStatus('Banner unavailable. Check that assets/home-banner.mp4 exists and plays in your browser.');
   });
-  videoToggle.addEventListener('click', () => {
-    if (video.paused) play();
-    else {
-      video.autoplay = false;
-      video.pause();
-    }
+
+  pauseButton.addEventListener('click', () => {
+    pausedByVisitor = true;
+    video.autoplay = false;
+    video.pause();
+    showStatus('Banner paused for this visit.');
+    status.tabIndex = -1;
+    status.focus({ preventScroll: true });
   });
 
   function applyMotion() {
-    video.autoplay = !reduceMotion();
-    if (video.autoplay) play();
+    if (shouldAutoplay()) startVideo();
     else {
+      video.autoplay = false;
       video.pause();
-      showStatus('Reduced motion is on. Select Play to watch the banner.');
+      showStatus('Banner motion is off. To enable autoplay, use Display settings.');
     }
   }
 
@@ -104,10 +111,12 @@ if (video && videoToggle) {
   video.muted = true;
   video.playsInline = true;
   video.hidden = false;
-  videoToggle.hidden = false;
-  video.autoplay = !reduceMotion();
+  video.autoplay = shouldAutoplay();
   video.preload = video.autoplay ? 'auto' : 'metadata';
   if (!video.hasAttribute('src')) video.src = video.dataset.video;
   applyMotion();
-  motion.addEventListener('change', applyMotion);
+  deviceMotion.addEventListener('change', applyMotion);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && video.paused) startVideo();
+  });
 }
