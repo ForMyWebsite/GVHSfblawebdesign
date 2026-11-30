@@ -16,6 +16,7 @@ if (eventCalendar) {
     row,
     date: row.querySelector('time').dateTime,
     topic: row.dataset.eventTopic,
+    title: row.querySelector('h4').textContent,
   })).sort((first, second) => first.date.localeCompare(second.date));
 
   const monthFormatter = new Intl.DateTimeFormat('en-US', {
@@ -78,7 +79,7 @@ if (eventCalendar) {
   }
 
   function selectDay(day) {
-    selectedDay = selectedDay === day ? '' : day;
+    selectedDay = day;
     for (const button of days.querySelectorAll('button[data-day]')) {
       button.setAttribute('aria-pressed', String(button.dataset.day === selectedDay));
     }
@@ -101,16 +102,33 @@ if (eventCalendar) {
         const day = week * 7 + weekday - offset + 1;
         if (day >= 1 && day <= last) {
           const date = month + '-' + String(day).padStart(2, '0');
-          const count = matching.filter(event => event.date === date).length;
-          const dayLabel = document.createElement(count ? 'button' : 'time');
+          const dayEvents = matching.filter(event => event.date === date);
+          const dayLabel = document.createElement(dayEvents.length ? 'button' : 'time');
           dayLabel.className = 'month-day';
           dayLabel.textContent = day;
           if (date === today) dayLabel.setAttribute('aria-current', 'date');
-          if (count) {
+          if (dayEvents.length) {
             dayLabel.type = 'button';
             dayLabel.dataset.day = date;
-            dayLabel.setAttribute('aria-label', dateFormatter.format(calendarDate(date)) + ', ' + count + (count === 1 ? ' listing' : ' listings'));
+            dayLabel.setAttribute('aria-controls', 'calendar-agenda');
+            dayLabel.setAttribute('aria-label', [
+              dateFormatter.format(calendarDate(date)),
+              dayEvents.length + (dayEvents.length === 1 ? ' listing' : ' listings'),
+              ...dayEvents.map(event => event.title),
+            ].join('. '));
             dayLabel.setAttribute('aria-pressed', String(selectedDay === date));
+
+            for (const event of dayEvents) {
+              const title = document.createElement('span');
+              title.className = 'month-event-name';
+              title.textContent = event.title;
+              dayLabel.append(title);
+            }
+
+            const count = document.createElement('span');
+            count.className = 'month-event-count';
+            count.textContent = dayEvents.length;
+            dayLabel.append(count);
           } else {
             dayLabel.dateTime = date;
           }
@@ -157,11 +175,14 @@ if (eventCalendar) {
   topic.addEventListener('change', () => setCalendar(month));
   days.addEventListener('click', event => {
     const button = event.target.closest('button[data-day]');
-    if (button) selectDay(button.dataset.day);
+    if (button) {
+      selectDay(button.dataset.day);
+      listTitle.focus();
+    }
   });
   clearDate.addEventListener('click', () => {
     const activeDay = days.querySelector('[aria-pressed="true"]');
-    selectDay(selectedDay);
+    selectDay('');
     activeDay?.focus();
   });
   window.addEventListener('hashchange', () => {

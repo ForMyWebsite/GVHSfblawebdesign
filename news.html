@@ -6,6 +6,7 @@
   <meta name="description" content="Follow Concord Township updates about open space, the proposed 2027 budget, and the 2025 township audit.">
   <title>Township updates | Concord Together</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="guides.css">
   <script src="site.js" defer></script>
@@ -16,11 +17,14 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-        <label class="sr-only" for="site-search">Find a community resource</label>
-        <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-        <button type="submit">Search <span class="sr-only">resources</span></button>
-      </form>
+      <div class="header-tools">
+        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
+          <label class="sr-only" for="site-search">Find a community resource</label>
+          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
+          <button type="submit">Search <span class="sr-only">resources</span></button>
+        </form>
+        <a class="display-link" href="settings.html">Display settings</a>
+      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
         <details name="primary-navigation">
           <summary>Government</summary>
@@ -73,6 +77,9 @@
         <h1>Township updates</h1>
         <p class="lede">Follow recent township announcements and find the records behind each story.</p>
       </div>
+      <div class="page-photo">
+        <img src="assets/concord-government.webp" width="1160" height="224" alt="Township campus seen from above">
+      </div>
     </section>
 
     <div class="shell section guide-layout">
@@ -97,6 +104,10 @@
         <section class="project-section" id="budget">
           <p class="eyebrow">Township finances</p>
           <h2>2027 proposed budget</h2>
+          <figure class="news-photo">
+            <img src="assets/concord-township-building.webp" width="296" height="152" loading="lazy" alt="Stone township building viewed from the lawn">
+            <figcaption>Township building on the proposed budget cover</figcaption>
+          </figure>
           <p>The township highlighted its proposed 2027 budget. Use the finance records to locate the proposal and check for an adopted version. Review any scheduled public meeting before making plans to attend or comment.</p>
           <p><a href="https://www.townshipofconcord.com/news_detail_T11_R229.php">Read the township’s budget announcement</a> · <a href="government.html#finance">Find township financial reports</a></p>
         </section>
@@ -124,6 +135,7 @@
         <a href="events.html">Events</a>
         <a href="guides.html">Resident guides</a>
         <a href="news.html" aria-current="page">Township updates</a>
+        <a href="settings.html">Display settings</a>
         <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">

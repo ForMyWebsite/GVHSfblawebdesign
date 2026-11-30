@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adjust color theme, text size, and motion on Concord Together.">
+  <title>Display settings | Concord Together</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="preferences.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+      <div class="header-tools">
+        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
+          <label class="sr-only" for="site-search">Find a community resource</label>
+          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
+          <button type="submit">Search <span class="sr-only">resources</span></button>
+        </form>
+        <a class="display-link" href="settings.html" aria-current="page">Display settings</a>
+      </div>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <details name="primary-navigation">
+          <summary>Government</summary>
+          <ul class="nav-panel">
+            <li><a href="government.html">Government overview</a></li>
+            <li><a href="government.html#council">Council and public meetings</a></li>
+            <li><a href="government.html#boards">Boards and commissions</a></li>
+            <li><a href="government.html#records">Public records</a></li>
+            <li><a href="government.html#finance">Budgets and audits</a></li>
+            <li><a href="government.html#elections">Elections</a></li>
+          </ul>
+        </details>
+        <details name="primary-navigation">
+          <summary>Resident Information</summary>
+          <ul class="nav-panel">
+            <li><a href="resources.html">Resource directory</a></li>
+            <li><a href="events.html">Community calendar</a></li>
+            <li><a href="news.html">Township updates</a></li>
+            <li><a href="resources.html?category=parks">Parks and trails</a></li>
+            <li><a href="resources.html?category=education">Library and schools</a></li>
+            <li><a href="resources.html?category=community">Arts, history, and youth</a></li>
+          </ul>
+        </details>
+        <details name="primary-navigation">
+          <summary>Doing Business</summary>
+          <ul class="nav-panel">
+            <li><a href="business.html">Business and permits overview</a></li>
+            <li><a href="business.html#permits">Permits and zoning</a></li>
+            <li><a href="business.html#starting">Starting a business</a></li>
+            <li><a href="business.html#signs">Signs and changes to a property</a></li>
+          </ul>
+        </details>
+        <details name="primary-navigation">
+          <summary>How Do I</summary>
+          <ul class="nav-panel">
+            <li><a href="guides.html">Resident guides</a></li>
+            <li><a href="guides.html#new-residents">Get settled after a move</a></li>
+            <li><a href="resources.html?q=trash+pickup">Find trash and recycling information</a></li>
+            <li><a href="guides.html#help">Find help nearby</a></li>
+            <li><a href="guides.html#sewer">Find sewer bill instructions</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-hero settings-hero">
+      <div class="shell">
+        <h1>Display settings</h1>
+        <p class="lede">Adjust how Concord Together looks and moves. Your choices apply across the site in this browser.</p>
+      </div>
+      <div class="page-photo">
+        <img src="assets/concord-landscape.webp" width="1440" height="242" alt="Aerial view of fields and trees in Concord Township">
+      </div>
+    </section>
+
+    <section class="section shell settings-layout" aria-label="Display preferences">
+      <noscript><p>Enable JavaScript to use these site controls. You can still adjust text size, contrast, and motion in your browser or device settings.</p></noscript>
+      <form data-display-settings hidden>
+        <fieldset class="preference" aria-describedby="theme-help">
+          <legend>Color theme</legend>
+          <p id="theme-help">Increase contrast or use a grayscale interface to make it easier to distinguish links and controls.</p>
+          <div class="preference-options">
+            <label><input type="radio" name="theme" value="standard" checked> Standard</label>
+            <label><input type="radio" name="theme" value="contrast"> High contrast</label>
+            <label><input type="radio" name="theme" value="monochrome"> Monochrome</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="preference" aria-describedby="size-help">
+          <legend>Text size</legend>
+          <p id="size-help">Increase the size of text and controls while keeping the layout responsive.</p>
+          <div class="preference-options">
+            <label><input type="radio" name="textSize" value="standard" checked> Standard</label>
+            <label><input type="radio" name="textSize" value="large"> Large</label>
+            <label><input type="radio" name="textSize" value="extra-large"> Extra large</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="preference" aria-describedby="motion-help">
+          <legend>Motion</legend>
+          <p id="motion-help">Reduce motion to turn off automatic banner playback and scroll effects. You can still play the video manually.</p>
+          <div class="preference-options">
+            <label><input type="radio" name="motion" value="device" checked> Follow device</label>
+            <label><input type="radio" name="motion" value="reduce"> Reduce motion</label>
+          </div>
+        </fieldset>
+
+        <button class="button" type="reset">Restore defaults</button>
+        <p class="settings-status" data-settings-status role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
+        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="business.html">Doing business</a>
+        <a href="government.html">Government</a>
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="events.html">Events</a>
+        <a href="guides.html">Resident guides</a>
+        <a href="news.html">Township updates</a>
+        <a href="settings.html" aria-current="page">Display settings</a>
+        <a href="about.html">Sources &amp; project notes</a>
+      </nav>
+      <div class="footer-official">
+        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="tel:+16104598911">Township office · 610-459-8911</a>
+        <small>Independent student prototype</small>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

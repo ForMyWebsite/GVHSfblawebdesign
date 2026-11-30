@@ -42,6 +42,7 @@ const video = document.querySelector('.hero-video');
 const videoToggle = document.querySelector('.video-toggle');
 if (video && videoToggle) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceMotion = motion.matches || document.documentElement.dataset.motion === 'reduce';
   const pauseIcon = '<path d="M9 5v14M15 5v14"/>';
   const playIcon = '<path d="M9 5v14l11-7Z"/>';
   const syncControl = () => {
@@ -64,5 +65,5 @@ if (video && videoToggle) {
   motion.addEventListener('change', event => { if (event.matches) video.pause(); });
 
   videoToggle.hidden = false;
-  if (!motion.matches && !navigator.connection?.saveData) play();
+  if (!reduceMotion && !navigator.connection?.saveData) play();
 }

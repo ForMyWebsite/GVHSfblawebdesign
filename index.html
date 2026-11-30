@@ -7,6 +7,7 @@
   <title>Concord Together | Concord Township Community Guide</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
@@ -16,11 +17,14 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-        <label class="sr-only" for="site-search">Find a community resource</label>
-        <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-        <button type="submit">Search <span class="sr-only">resources</span></button>
-      </form>
+      <div class="header-tools">
+        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
+          <label class="sr-only" for="site-search">Find a community resource</label>
+          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
+          <button type="submit">Search <span class="sr-only">resources</span></button>
+        </form>
+        <a class="display-link" href="settings.html">Display settings</a>
+      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
         <details name="primary-navigation">
           <summary>Government</summary>
@@ -68,6 +72,7 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="home-title">
+      <img class="hero-poster" src="assets/concord-poster.webp" width="1280" height="494" alt="" fetchpriority="high">
       <video class="hero-video" muted loop playsinline preload="none" poster="assets/concord-poster.webp" data-video="assets/concord-aerial.mp4" aria-hidden="true"></video>
       <div class="shell hero-inner">
         <div class="hero-copy">
@@ -181,6 +186,7 @@
         <a href="events.html">Events</a>
         <a href="guides.html">Resident guides</a>
         <a href="news.html">Township updates</a>
+        <a href="settings.html">Display settings</a>
         <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">

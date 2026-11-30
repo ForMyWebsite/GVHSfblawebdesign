@@ -6,6 +6,7 @@
   <meta name="description" content="Find local services, libraries, parks, transit, and other resources for Concord Township, Delaware County.">
   <title>Resource directory | Concord Together</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="directory.css">
   <script defer src="site.js"></script>
@@ -17,11 +18,14 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-        <label class="sr-only" for="site-search">Find a community resource</label>
-        <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-        <button type="submit">Search <span class="sr-only">resources</span></button>
-      </form>
+      <div class="header-tools">
+        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
+          <label class="sr-only" for="site-search">Find a community resource</label>
+          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
+          <button type="submit">Search <span class="sr-only">resources</span></button>
+        </form>
+        <a class="display-link" href="settings.html">Display settings</a>
+      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
         <details name="primary-navigation">
           <summary>Government</summary>
@@ -74,6 +78,9 @@
         <p class="eyebrow">Concord Township, Pennsylvania</p>
         <h1>Resource directory</h1>
         <p class="lede">Find township services, nearby places to visit, and local help. Each listing points to the organization that provides the service.</p>
+      </div>
+      <div class="page-photo">
+        <img src="assets/concord-landscape.webp" width="1440" height="242" alt="Aerial view of Concord Township neighborhoods and open land">
       </div>
     </section>
 
@@ -341,6 +348,7 @@
         <a href="events.html">Events</a>
         <a href="guides.html">Resident guides</a>
         <a href="news.html">Township updates</a>
+        <a href="settings.html">Display settings</a>
         <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">

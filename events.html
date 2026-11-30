@@ -6,6 +6,7 @@
   <meta name="description" content="Browse dated Concord Township events and find organizer calendars for meetings, library programs, outdoor activities, and school events.">
   <title>Community calendar | Concord Together</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="directory.css">
   <link rel="stylesheet" href="events.css">
@@ -19,11 +20,14 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-        <label class="sr-only" for="site-search">Find a community resource</label>
-        <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-        <button type="submit">Search <span class="sr-only">resources</span></button>
-      </form>
+      <div class="header-tools">
+        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
+          <label class="sr-only" for="site-search">Find a community resource</label>
+          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
+          <button type="submit">Search <span class="sr-only">resources</span></button>
+        </form>
+        <a class="display-link" href="settings.html">Display settings</a>
+      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
         <details name="primary-navigation">
           <summary>Government</summary>
@@ -76,13 +80,16 @@
         <h1>Community calendar</h1>
         <p class="lede">Find public meetings, library programs, recreation, and school events in and around Concord.</p>
       </div>
+      <div class="page-photo">
+        <img src="assets/concord-poster.webp" width="1280" height="494" alt="Aerial view of the stone township building and surrounding grounds">
+      </div>
     </section>
 
     <section class="section shell dated-calendar" id="upcoming" data-event-calendar aria-labelledby="dated-heading">
       <div class="dated-calendar-intro">
         <div>
-          <h2 id="dated-heading">Township event listings</h2>
-          <p>Dates from the township calendar captured on November 29, 2026. Check with the township for times, locations, and changes.</p>
+          <h2 id="dated-heading">Township event calendar</h2>
+          <p>These listings appeared on the Concord Township calendar on November 29, 2026. Confirm times, locations, and changes with the township.</p>
         </div>
         <a class="button button-primary" href="https://www.townshipofconcord.com/">Visit the Township site</a>
       </div>
@@ -108,16 +115,16 @@
             </thead>
             <tbody data-calendar-days></tbody>
           </table>
-          <p class="month-picker-hint">Select a marked date to see its listings.</p>
+          <p class="month-picker-hint">Select a marked date to go to its agenda.</p>
           <div class="month-picker-footer">
             <button type="button" data-current-month>This month</button>
             <button type="button" data-published-month hidden>Show captured listings</button>
           </div>
         </div>
 
-        <div>
+        <section class="calendar-agenda" id="calendar-agenda" aria-labelledby="agenda-title">
           <div class="dated-list-header">
-            <h3 data-dated-title>December 2026 listings</h3>
+            <h3 id="agenda-title" data-dated-title tabindex="-1">December 2026 agenda</h3>
             <div class="dated-list-filter" data-dated-filter hidden>
               <label for="dated-topic">Event type</label>
               <select id="dated-topic" data-dated-topic>
@@ -130,36 +137,60 @@
           </div>
           <div class="dated-list-summary">
             <p data-dated-status role="status"></p>
-            <button type="button" class="dated-clear" data-clear-date hidden>Show full month</button>
+            <button type="button" class="dated-clear" data-clear-date hidden>Return to full month</button>
           </div>
           <ul class="dated-list" data-dated-list>
             <li class="dated-event" id="council-public-meeting" data-event-topic="public-meetings" tabindex="-1">
               <time datetime="2026-12-01"><span>Dec</span><strong>1</strong><span class="sr-only">, 2026</span></time>
-              <div><p class="resource-tag">Public meeting</p><h4>Council Public Meeting</h4></div>
+              <div>
+                <p class="resource-tag">Public meeting</p>
+                <h4>Council Public Meeting</h4>
+                <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+              </div>
             </li>
             <li class="dated-event" id="noise-ordinance-hearing" data-event-topic="public-meetings" tabindex="-1">
               <time datetime="2026-12-02"><span>Dec</span><strong>2</strong><span class="sr-only">, 2026</span></time>
-              <div><p class="resource-tag">Public hearing</p><h4>Noise Ordinance Public Hearing</h4></div>
+              <div>
+                <p class="resource-tag">Public hearing</p>
+                <h4>Noise Ordinance Public Hearing</h4>
+                <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+              </div>
             </li>
             <li class="dated-event" id="hanukkah" data-event-topic="observances" tabindex="-1">
               <time datetime="2026-12-04"><span>Dec</span><strong>4</strong><span class="sr-only">, 2026</span></time>
-              <div><p class="resource-tag">Observance</p><h4>Hanukkah begins</h4></div>
+              <div>
+                <p class="resource-tag">Observance</p>
+                <h4>Hanukkah begins</h4>
+                <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+              </div>
             </li>
             <li class="dated-event" id="concord-holiday-celebration" data-event-topic="community" tabindex="-1">
               <time datetime="2026-12-04"><span>Dec</span><strong>4</strong><span class="sr-only">, 2026</span></time>
-              <div><p class="resource-tag">Community activity</p><h4>Concord Celebrates the Holidays &amp; Santa Visits</h4></div>
+              <div>
+                <p class="resource-tag">Community activity</p>
+                <h4>Concord Celebrates the Holidays &amp; Santa Visits</h4>
+                <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+              </div>
             </li>
             <li class="dated-event" id="miss-brooke-music" data-event-topic="community" tabindex="-1">
               <time datetime="2026-12-05"><span>Dec</span><strong>5</strong><span class="sr-only">, 2026</span></time>
-              <div><p class="resource-tag">Community activity</p><h4>Miss Brooke Music Holiday Class</h4></div>
+              <div>
+                <p class="resource-tag">Community activity</p>
+                <h4>Miss Brooke Music Holiday Class</h4>
+                <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+              </div>
             </li>
             <li class="dated-event" id="conditional-use-hearing" data-event-topic="public-meetings" tabindex="-1">
               <time datetime="2026-12-08"><span>Dec</span><strong>8</strong><span class="sr-only">, 2026</span></time>
-              <div><p class="resource-tag">Continued public hearing</p><h4>Conditional Use Public Hearing for Concord Acquisition, LLC</h4></div>
+              <div>
+                <p class="resource-tag">Continued public hearing</p>
+                <h4>Conditional Use Public Hearing for Concord Acquisition, LLC</h4>
+                <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+              </div>
             </li>
           </ul>
           <p class="dated-empty" data-dated-empty hidden></p>
-        </div>
+        </section>
       </div>
     </section>
 
@@ -284,6 +315,7 @@
         <a href="events.html" aria-current="page">Events</a>
         <a href="guides.html">Resident guides</a>
         <a href="news.html">Township updates</a>
+        <a href="settings.html">Display settings</a>
         <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">

@@ -6,6 +6,7 @@
   <meta name="description" content="Find the primary sources, design decisions, and evaluation plan for Concord Together, an independent community resource website prototype.">
   <title>Sources &amp; project notes | Concord Together</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="guides.css">
   <script src="site.js" defer></script>
@@ -16,11 +17,14 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-        <label class="sr-only" for="site-search">Find a community resource</label>
-        <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-        <button type="submit">Search <span class="sr-only">resources</span></button>
-      </form>
+      <div class="header-tools">
+        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
+          <label class="sr-only" for="site-search">Find a community resource</label>
+          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
+          <button type="submit">Search <span class="sr-only">resources</span></button>
+        </form>
+        <a class="display-link" href="settings.html">Display settings</a>
+      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
         <details name="primary-navigation">
           <summary>Government</summary>
@@ -70,8 +74,11 @@
     <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Sources &amp; project notes</p>
-        <h1>Behind Concord Together.</h1>
+        <h1>Sources and project notes</h1>
         <p class="lede">An independent FBLA Website Design prototype for residents of Concord Township in Delaware County, Pennsylvania. The organizations linked here publish the official service details.</p>
+      </div>
+      <div class="page-photo">
+        <img src="assets/concord-government.webp" width="1160" height="224" alt="Aerial view of the township campus">
       </div>
     </section>
 
@@ -82,7 +89,9 @@
           <a href="#sources">Research sources</a>
           <a href="#media">Media credits</a>
           <a href="#design">Design and development</a>
+          <a href="#accessibility">Accessibility</a>
           <a href="#evaluation">Evaluation plan</a>
+          <a href="#demonstration">Classroom demonstration</a>
           <a href="#privacy">Privacy</a>
         </nav>
       </aside>
@@ -128,7 +137,7 @@
 
         <section class="project-section" id="media">
           <h2>Media credits</h2>
-          <p>The banner animates a cropped aerial still of the township campus from the first seconds of the November 29, 2026 screen recording. The homepage fields and the Government page photo also come from that recording. Original imagery appears on the <a href="https://www.townshipofconcord.com/">Concord Township website</a>.</p>
+          <p>The banner animates a cropped aerial still of the township campus from the first seconds of the November 29, 2026 screen recording. The fields, campus, and commercial corridor photos come from that recording. The street-level building photo on Township updates comes from the proposed 2027 budget cover shown on the official homepage. Original imagery appears on the <a href="https://www.townshipofconcord.com/">Concord Township website</a>.</p>
           <p>The prototype bundles <a href="https://fontsource.org/fonts/fraunces">Fraunces</a> and <a href="https://fontsource.org/fonts/manrope">Manrope</a> from Fontsource. Their SIL Open Font License notices are included in the <code>assets</code> folder.</p>
         </section>
 
@@ -142,9 +151,34 @@
           <p>Semantic HTML and shared styles provide the page structure. Browser JavaScript handles filtering and saved resources. The site runs on a static web server with no account or database, which supports a local demonstration when conference Wi-Fi is unreliable.</p>
         </section>
 
+        <section class="project-section" id="accessibility">
+          <h2>Accessibility</h2>
+          <p>Open <a href="settings.html">Display settings</a> to adjust the site in this browser. Use the reset control to return to the defaults.</p>
+          <dl class="source-list">
+            <div>
+              <dt>Color theme</dt>
+              <dd>Choose High contrast for stronger separation between text and backgrounds, or Monochrome for a grayscale palette.</dd>
+            </div>
+            <div>
+              <dt>Text size</dt>
+              <dd>Choose Large or Extra large for more readable text. You can also use your browser’s zoom.</dd>
+            </div>
+            <div>
+              <dt>Keyboard and focus</dt>
+              <dd>Press Tab to find the skip link, then press Enter to jump to the main content. A visible outline shows which menu, link, or control has keyboard focus.</dd>
+            </div>
+            <div>
+              <dt>Motion</dt>
+              <dd>Choose Reduce motion in Display settings or use Follow device to respect your system preference. With reduced motion active, the home banner opens on a still frame. Use the play and pause button to control the silent video.</dd>
+            </div>
+          </dl>
+        </section>
+
         <section class="project-section" id="evaluation">
           <h2>Evaluation plan</h2>
-          <p>These are targets for testing and improvement. A pilot can use the same three tasks on a desktop, tablet, and phone: find food support, find the official public meeting calendar, and save a resource to revisit.</p>
+          <p>Baseline browser checks loaded all eight pages in Chromium at viewport widths of 320, 390, 834, and 1,440 pixels without horizontal overflow or failed local requests. At 390 and 1,440 pixels, axe reported zero violations for the selected WCAG A and AA rules.</p>
+          <h3>Targets for participant and field testing</h3>
+          <p>A pilot can use the same three tasks on a desktop, tablet, and phone. Find food support, find the official public meeting calendar, and save a resource to revisit.</p>
           <dl class="metric-list">
             <div>
               <dt>Unassisted task completion rate</dt>
@@ -165,9 +199,15 @@
           </dl>
         </section>
 
+        <section class="project-section" id="demonstration">
+          <h2>Classroom demonstration</h2>
+          <p>Start on the homepage. Search for food support, save a result, then reopen it from the saved list. Move to the calendar and locate the source for a public meeting. Change the text size in Display settings and repeat a task at a phone width or using only the keyboard.</p>
+          <p>For a local demonstration, start the development server before class. The pages and their search, filters, and saved list work offline. Official provider pages require an internet connection.</p>
+        </section>
+
         <section class="project-section" id="privacy">
           <h2>Privacy</h2>
-          <p>Saved resources are stored in the current browser. Clear this site’s stored data or remove an item in the directory to delete it from the saved list. Search terms and filters may appear in the address bar and browser history. Avoid entering personal information into search.</p>
+          <p>Saved resources and display preferences are stored in the current browser. Clear this site’s stored data to remove them, or use the directory and Display settings to manage them individually. Search terms and filters may appear in the address bar and browser history. Avoid entering personal information into search.</p>
           <p>External providers manage their own websites and privacy practices.</p>
         </section>
       </div>
@@ -187,6 +227,7 @@
         <a href="events.html">Events</a>
         <a href="guides.html">Resident guides</a>
         <a href="news.html">Township updates</a>
+        <a href="settings.html">Display settings</a>
         <a href="about.html" aria-current="page">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">

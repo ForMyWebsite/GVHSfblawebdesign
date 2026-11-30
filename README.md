@@ -21,11 +21,12 @@ The same command runs the site locally from the repository folder. Open `http://
 | --- | --- |
 | **Home** | Puts township meetings and community calendars near the top, with direct paths to common services and the moving checklist. |
 | **Resources** | Search or filter by category, follow a provider link, or save useful resources to the current browser. |
-| **Events** | Browse a dated month calendar and filter upcoming listings recorded from the township homepage. Follow organizer links for changes and dates beyond the snapshot. |
+| **Events** | Browse a month grid and select a marked day to open its agenda. Filter by event type and use organizer links to verify times, locations, and changes. |
 | **Township updates** | Find the township’s open space, budget, and audit announcements and the public records behind them. |
 | **Government** | Connects residents with council meetings, boards, public records, and elections. |
 | **Doing Business** | Helps businesses find verified contacts for permits, zoning, and registration. |
 | **Resident guides** | Walks through moving, finding help, visiting parks, and participating in local government. |
+| **Display settings** | Change the color theme, text size, or motion from any page. Choices are stored in the current browser and can be reset. |
 | **Sources & project notes** | Documents content sources, media, project rationale, privacy, and evaluation targets. |
 
 ## Design rationale
@@ -43,7 +44,7 @@ The reference is the supplied *2026–2027 Website Design Competitive Events Gui
 | --- | --- |
 | Planning, development, and implementation | Review the design decisions above and the design and development notes in the site. Walk through a task from its home-page entry point to the provider. |
 | Features and community relevance | Search the resident directory, save a resource, choose an organizer calendar, and walk through a resident guide. |
-| Visual design and accessibility | Inspect responsive layouts, heading order, keyboard focus, the skip link, and the homepage motion controls. |
+| Visual design and accessibility | Inspect responsive layouts, heading order, keyboard focus, the skip link, and the theme, text size, and motion controls. |
 | Content quality and sources | Compare guidance with linked providers and review the credits on the project notes page. |
 | Cross-platform support | Repeat a task using desktop, tablet, and phone layouts. See the browser and viewport checks below. |
 | Interactivity and consistency | Search, filter, save, reload, and clear the search. Check that page navigation, footers, and focus behavior are consistent across the site. |
@@ -62,13 +63,13 @@ Collect evidence about the test conditions, including date, browser, viewport, a
 
 ## Prototype verification
 
-All eight pages loaded in Chromium at 1440 × 1000, 834 × 1112, 390 × 844, and 320 × 720 without horizontal overflow or failed local requests. To verify the interaction flows, the checks submitted the homepage search, filtered the directory and calendar by topic and date, navigated the event archive, saved and reopened a resource, and used the mobile menu and keyboard skip link. The hero was tested for muted autoplay, manual play and pause, and the still frame under reduced motion. The homepage and Government banner were also checked for scroll-driven depth and its reduced-motion fallback. With JavaScript disabled, navigation and directory listings remained readable.
+All nine pages were checked in Chromium at 1440, 1210, 834, 390, and 320 pixels wide. Checks covered photo loading, text enlargement, saved display preferences, month navigation, event counts, and the fallback without JavaScript. The scroll effect was checked across the site, along with reduced motion and manual banner playback.
 
-Automated axe checks at 1440 and 390 pixels wide reported zero violations for the selected WCAG A and AA rules on all eight pages. These checks used viewport emulation in one browser. The evaluation targets above call for testing on physical devices and collecting field data after deployment.
+Automated axe checks at 1440 and 390 pixels wide covered the selected WCAG A and AA rules. The evaluation targets above call for testing on physical devices and collecting field data after deployment.
 
 ## Banner media
 
-The banner and landscape photos come from the township website as shown in the supplied November 29, 2026 screen recording. The banner animates a cropped aerial still and plays silently. The original recording stays outside the repository. Scroll-driven image movement is available in supporting browsers and disabled when reduced motion is requested. See the [media credits](about.html#media).
+The banner and local photos come from the township website as shown in the earlier November 29, 2026 screen recording. Every page includes a photograph of Concord. The banner animates a cropped aerial still and plays silently. The original recording stays outside the repository. Scroll-driven image movement is available in supporting browsers and disabled when the device or Display settings requests reduced motion. See the [media credits](about.html#media).
 
 ## Calendar and news sources
 
