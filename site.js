@@ -42,20 +42,19 @@ document.addEventListener('click', event => {
 });
 
 const video = document.querySelector('.hero-video');
-const pauseButton = document.querySelector('.video-toggle');
-if (video && pauseButton) {
+const videoFeedback = document.querySelector('.hero-media');
+if (video && videoFeedback) {
   const deviceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const preference = document.documentElement.dataset.motion;
   const shouldAutoplay = () => preference === 'autoplay'
     || (preference !== 'reduce' && !deviceMotion.matches);
-  let pausedByVisitor = false;
   let unavailable = false;
 
   const status = document.createElement('p');
   status.className = 'video-status';
   status.setAttribute('role', 'status');
   status.hidden = true;
-  pauseButton.before(status);
+  videoFeedback.append(status);
 
   function showStatus(message) {
     status.textContent = message;
@@ -63,7 +62,7 @@ if (video && pauseButton) {
   }
 
   async function startVideo() {
-    if (!shouldAutoplay() || pausedByVisitor || unavailable) return;
+    if (!shouldAutoplay() || unavailable) return;
     video.autoplay = true;
     try {
       await video.play();
@@ -74,28 +73,11 @@ if (video && pauseButton) {
     }
   }
 
-  pauseButton.setAttribute('aria-label', 'Pause banner video');
-  pauseButton.querySelector('svg').innerHTML = '<path d="M9 5v14M15 5v14"/>';
-  pauseButton.hidden = true;
-  video.addEventListener('playing', () => {
-    showStatus('');
-    pauseButton.hidden = false;
-  });
-  video.addEventListener('pause', () => { pauseButton.hidden = true; });
+  video.addEventListener('playing', () => showStatus(''));
   video.addEventListener('error', () => {
     unavailable = true;
     video.hidden = true;
-    pauseButton.hidden = true;
     showStatus('Banner unavailable. Check that assets/home-banner.mp4 exists and plays in your browser.');
-  });
-
-  pauseButton.addEventListener('click', () => {
-    pausedByVisitor = true;
-    video.autoplay = false;
-    video.pause();
-    showStatus('Banner paused for this visit.');
-    status.tabIndex = -1;
-    status.focus({ preventScroll: true });
   });
 
   function applyMotion() {
