@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find local services, libraries, parks, transit, and other resources for Concord Township, Delaware County.">
-  <title>Resource directory | Concord Together</title>
+  <title>Resident Services | Concord Together</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
@@ -18,69 +18,22 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <div class="header-tools">
-        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-          <label class="sr-only" for="site-search">Find a community resource</label>
-          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-          <button type="submit">Search <span class="sr-only">resources</span></button>
-        </form>
-        <a class="display-link" href="settings.html">Display settings</a>
-      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <details name="primary-navigation">
-          <summary>Government</summary>
-          <ul class="nav-panel">
-            <li><a href="government.html">Government overview</a></li>
-            <li><a href="government.html#council">Council and public meetings</a></li>
-            <li><a href="government.html#boards">Boards and commissions</a></li>
-            <li><a href="government.html#records">Public records</a></li>
-            <li><a href="government.html#finance">Budgets and audits</a></li>
-            <li><a href="government.html#elections">Elections</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation" class="nav-current">
-          <summary>Resident Information</summary>
-          <ul class="nav-panel">
-            <li><a href="resources.html" aria-current="page">Resource directory</a></li>
-            <li><a href="events.html">Community calendar</a></li>
-            <li><a href="news.html">Township updates</a></li>
-            <li><a href="resources.html?category=parks">Parks and trails</a></li>
-            <li><a href="resources.html?category=education">Library and schools</a></li>
-            <li><a href="resources.html?category=community">Arts, history, and youth</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>Doing Business</summary>
-          <ul class="nav-panel">
-            <li><a href="business.html">Business and permits overview</a></li>
-            <li><a href="business.html#permits">Permits and zoning</a></li>
-            <li><a href="business.html#starting">Starting a business</a></li>
-            <li><a href="business.html#signs">Signs and changes to a property</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>How Do I</summary>
-          <ul class="nav-panel">
-            <li><a href="guides.html">Resident guides</a></li>
-            <li><a href="guides.html#new-residents">Get settled after a move</a></li>
-            <li><a href="resources.html?q=trash+pickup">Find trash and recycling information</a></li>
-            <li><a href="guides.html#help">Find help nearby</a></li>
-            <li><a href="guides.html#sewer">Find sewer bill instructions</a></li>
-          </ul>
-        </details>
+        <a href="index.html">Home</a>
+        <a href="resources.html" aria-current="page">Resident Services</a>
+        <a href="events.html">Community Calendar</a>
+        <a href="about.html">About the Hub</a>
       </nav>
+      <a class="display-link" href="settings.html">Display settings</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="shell">
-        <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Resources</span></nav>
+        <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Resident Services</span></nav>
         <p class="eyebrow">Concord Township, Pennsylvania</p>
-        <h1>Resource directory</h1>
-        <p class="lede">Find township services, nearby places to visit, and local help. Each listing points to the organization that provides the service.</p>
-      </div>
-      <div class="page-photo">
-        <img src="assets/concord-landscape.webp" width="1440" height="242" alt="Aerial view of Concord Township neighborhoods and open land">
+        <h1>Resident Services</h1>
+        <p class="lede">Find local services, practical guides, township updates, and official information for residents and businesses.</p>
       </div>
     </section>
 
@@ -93,6 +46,16 @@
         <li><a href="resources.html?category=community#browse-directory">Arts, history, and youth</a></li>
       </ul>
     </section>
+
+    <nav class="shell directory-topics" aria-label="On this page">
+      <ul>
+        <li><a href="#browse-directory">Browse the directory</a></li>
+        <li><a href="#resident-guides">Resident guides</a></li>
+        <li><a href="#government">Government</a></li>
+        <li><a href="#business">Doing business</a></li>
+        <li><a href="#township-updates">Township updates</a></li>
+      </ul>
+    </nav>
 
     <section class="section shell directory-layout" id="browse-directory" data-directory aria-labelledby="directory-heading">
       <form class="directory-filters" aria-label="Filter resources" data-filters hidden>
@@ -333,28 +296,232 @@
         <a class="directory-link" href="https://www.pa211.org/">Visit PA 211 <span aria-hidden="true">↗</span></a>
       </aside>
     </section>
+
+    <div class="shell">
+      <div class="photo-grid">
+        <figure id="picture-b1" class="photo-slot photo-slot-wide">
+          <figcaption>
+            <strong>Picture B1</strong>
+            <span>The public entrance to the Township office, including the sign and approach.</span>
+          </figcaption>
+        </figure>
+        <figure id="picture-b2" class="photo-slot">
+          <figcaption>
+            <strong>Picture B2</strong>
+            <span>Rachel Kohl Community Library exterior with its entrance visible.</span>
+          </figcaption>
+        </figure>
+        <figure id="picture-b3" class="photo-slot">
+          <figcaption>
+            <strong>Picture B3</strong>
+            <span>A Concord park trailhead with its map or entrance sign.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="section shell service-group" id="resident-guides" aria-labelledby="resident-guides-heading">
+      <div class="service-group-heading">
+        <h2 id="resident-guides-heading">Resident guides</h2>
+        <p>Practical steps for moving, paying a sewer bill, reporting a problem, and finding help.</p>
+      </div>
+      <div class="service-entries">
+        <section class="service-detail" id="new-residents">
+          <h3>Moving to Concord</h3>
+          <ol>
+            <li>Confirm the municipality for your street address with <a href="https://www.townshipofconcord.com/">Concord Township</a>.</li>
+            <li>Ask your property manager or township office about collection days and recycling. The <a href="https://www.delcoswa.org/">Delaware County Solid Waste Authority</a> covers hazardous waste.</li>
+            <li>Confirm the school assignment and registration documents with <a href="https://www.garnetvalley.org/">Garnet Valley School District</a>.</li>
+            <li>Set up mail forwarding through the <a href="https://www.usps.com/manage/forward.htm">U.S. Postal Service</a> and update important senders.</li>
+          </ol>
+          <a class="service-link" href="resources.html?category=services#browse-directory">Browse township services <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </section>
+        <section class="service-detail" id="sewer">
+          <h3>Paying a sewer bill</h3>
+          <p>Check the service address, account reference, balance, and due date on your bill. Choose <strong>Pay Sewer Bill</strong> on the Township site and keep your confirmation. For account questions, call <a href="tel:+16104598911">610-459-8911</a>.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/how_do_i/index.php">Find Pay Sewer Bill on the Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="report">
+          <h3>Reporting a problem</h3>
+          <p>Call <a href="tel:911">911</a> in an emergency. For other issues, choose <strong>Report</strong> on the Township site. Include the location, nearest cross street or landmark, and when and what you saw.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/how_do_i/index.php">Find Township reporting contacts <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="connect">
+          <h3>Connecting with the township</h3>
+          <p>Look for <strong>Receive Township Notifications</strong> on the official homepage. Use <strong>Connect &amp; Engage</strong> to get involved, <strong>Apply For</strong> to find applications, and <strong>Info A–Z</strong> or <strong>Contact</strong> to find a service or office.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/how_do_i/index.php">Open the Township’s How Do I page <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="help">
+          <h3>Finding help nearby</h3>
+          <ol>
+            <li>Call <a href="tel:211">211</a> or search <a href="https://www.pa211.org/">PA 211</a> by ZIP code for referrals for food, housing, or utility assistance. Ask about eligibility and appointments.</li>
+            <li>Use <a href="https://www.delcolibraries.org/">Delaware County Libraries</a> to find public computers, nearby branches, and hours.</li>
+            <li>Confirm your appointment and check <a href="https://www.septa.org/">SEPTA</a> routes and alerts before leaving.</li>
+          </ol>
+          <a class="service-link" href="resources.html?category=support#browse-directory">Browse community support <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </section>
+        <section class="service-detail" id="outdoors">
+          <h3>Planning a park visit</h3>
+          <p>Check the park entrance, hours, and closures with <a href="https://www.townshipofconcord.com/">Concord Township</a> or <a href="https://www.delcopa.gov/">Delaware County</a>. Ask the park operator about trail surfaces, accessible parking, and restrooms. For an activity, check the organizer’s listing for price and registration. <a href="events.html">Community Calendar</a></p>
+          <a class="service-link" href="resources.html?category=parks#browse-directory">Browse parks and recreation <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </section>
+        <section class="service-detail" id="civic">
+          <h3>Taking part in local government</h3>
+          <p>Use the <a href="https://www.townshipofconcord.com/government/index.php">Township’s Government page</a> to find the council or board responsible for your issue. Confirm the time, place, and public comment instructions in the current agenda. For voting, check <a href="https://www.vote.pa.gov/">Pennsylvania voter services</a>.</p>
+          <a class="service-link" href="resources.html#council">Find Council agendas, minutes, and livestreams <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </section>
+      </div>
+    </section>
+
+    <section class="section shell service-group" id="government" aria-labelledby="government-heading">
+      <div class="service-group-heading">
+        <h2 id="government-heading">Government</h2>
+        <p>Find council agendas and livestreams, financial reports, Township Code, and public records.</p>
+      </div>
+      <div class="service-entries">
+        <section class="service-detail" id="council">
+          <h3>Township Council</h3>
+          <p>Concord Township has operated under a Home Rule Charter since January 2017. Seven council members serve four-year terms and are elected at large, so each represents the whole township.</p>
+          <ol>
+            <li><strong>Before the meeting.</strong> Check the official calendar and current agenda for the location, items up for discussion, and public comment instructions. Contact the Township if you need an accommodation.</li>
+            <li><strong>When the meeting begins.</strong> Open <a href="https://www.townshipofconcord.com/government/concord_meetings_live!/index.php">Concord Meetings Live!</a> on the Township site to find its livestream.</li>
+            <li><strong>After the meeting.</strong> Use the Township’s <a href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Agendas &amp; Minutes</a> section to find the approved minutes and confirm the outcome of a vote.</li>
+          </ol>
+          <a class="service-link" href="events.html">Find public meeting calendars <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </section>
+        <section class="service-detail" id="boards">
+          <h3>Boards and committees</h3>
+          <p>Open <strong>Boards &amp; Committees</strong> on the Township site to find the group that handles your topic. For a development proposal or a zoning hearing, note the property address and meeting date before asking staff where to find the relevant public notice and materials.</p>
+          <p>If you want to serve on a township board or committee, ask the Township which seats are open and how to apply.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/government/index.php">Open the Township’s Government page <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="records">
+          <h3>Public records</h3>
+          <p>Start with published agendas, minutes, and ordinances on the <a href="https://www.townshipofconcord.com/government/index.php">Township’s Government page</a>. For a record you cannot find, open <strong>Right to Know/Open Records</strong> for the Township’s contact and submission instructions.</p>
+          <p>Describe the existing record you want as specifically as you can. Include a date range, project name, or meeting date if it helps identify the document. Pennsylvania’s Office of Open Records explains the Right-to-Know Law and provides forms and guidance.</p>
+          <a class="service-link" href="https://www.openrecords.pa.gov/">Pennsylvania Office of Open Records <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="finance">
+          <h3>Budgets and audits</h3>
+          <p>Use <strong>Financial Reports</strong> on the Township site to find published documents. A proposed budget describes the Township’s planned spending and revenue. An audit reports on the finances of a period that has already ended. Check the document title, year, and adoption status before comparing figures.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/government/index.php">Find Township financial reports <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="code">
+          <h3>Charter and Township Code</h3>
+          <p>Use the Home Rule Charter for information on how the Township is governed. For rules about a specific issue, look in the Township Code. The <a href="https://www.townshipofconcord.com/government/index.php">Government page</a> also leads to ordinances and resolutions. If an item appeared on a meeting agenda, check the adopted text and effective date before relying on it.</p>
+          <a class="service-link" href="https://ecode360.com/CO1622/home">Search the Concord Township Code <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="departments">
+          <h3>Departments and staff</h3>
+          <p>Use <strong>Departments</strong> or <strong>Township Staff</strong> in the Government menu if you know the office you need. If you are unsure, call the Township office at <a href="tel:+16104598911">610-459-8911</a> and describe the service, property, or question.</p>
+          <p>Regular office hours are Monday through Friday, 8:30 a.m. to 4:30 p.m. Check the Township site for holiday closures before visiting.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/government/index.php">Find staff contacts on the Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="elections">
+          <h3>Elections and voting</h3>
+          <p>Delaware County Elections publishes local election information. Use Pennsylvania’s voter services portal to check your registration, look up your polling place, and review mail ballot information.</p>
+          <p><a href="https://www.vote.pa.gov/">Pennsylvania voter services</a></p>
+          <a class="service-link" href="https://www.delcopa.gov/vote/">Delaware County Elections <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+      </div>
+    </section>
+
+    <section class="section shell service-group" id="business" aria-labelledby="business-heading">
+      <div class="service-group-heading">
+        <h2 id="business-heading">Doing business</h2>
+        <p>Use official Township and state resources for permits, registration, contracts, and property changes.</p>
+      </div>
+      <div class="service-entries">
+        <section class="service-detail" id="business-permits">
+          <h3>Location and permits</h3>
+          <p>Start with the proposed street address and a short description of what the business will do. Check with the township before committing to a space or changing how an existing property is used.</p>
+          <ol>
+            <li><strong>Check the site.</strong> Look under <strong>Maps &amp; Planning Documents</strong> and confirm the proposed address and zoning with the Township.</li>
+            <li><strong>Describe the use.</strong> Explain what you sell or provide, who will visit the space, and any changes you plan to make.</li>
+            <li><strong>Find the applications.</strong> Look under <strong>Obtaining Permits</strong> and <strong>Forms, Applications &amp; Fee Schedules</strong>. Confirm which approvals, fees, and inspections apply and the order to submit them.</li>
+          </ol>
+          <a class="service-link" href="https://www.townshipofconcord.com/doing_business/building___codes___zoning___planning/index.php">Township building, zoning, and planning <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="starting">
+          <h3>Starting a business</h3>
+          <p>Pennsylvania’s business portal explains how to plan, register, and operate a business. Use its guidance to identify state registrations and licenses that apply to your business type.</p>
+          <p>Keep a separate list of local approvals for your specific location. For federal employer identification number information, use the <a href="https://www.irs.gov/businesses/small-businesses-self-employed/employer-id-numbers">Internal Revenue Service</a>.</p>
+          <a class="service-link" href="https://business.pa.gov/">Pennsylvania Business One-Stop Shop <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="signs">
+          <h3>Signs and property changes</h3>
+          <p>Before ordering a sign or starting work, share the proposed dimensions, location, and a simple sketch with the township. For changes to a building or its use, ask what drawings or other documents staff need to review.</p>
+          <p>Check <strong>Building &amp; Codes / Zoning / Planning</strong> for forms and property requirements. If a site could have historic restrictions, look under <strong>Historic Resources</strong> and confirm with the Township. Ask when work may begin and which inspections to schedule before opening.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/doing_business/index.php">Find forms and contacts on the Township’s Doing Business page <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="taxes">
+          <h3>Business taxes</h3>
+          <p>Start with <strong>Business Tax Information</strong> on the Township site. Have your business location and business activity ready so the Township can direct you to the relevant forms, filing instructions, and tax contact. Confirm state requirements separately through <a href="https://business.pa.gov/">Pennsylvania’s business portal</a>.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/doing_business/index.php">Find Concord’s business tax information <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="bids">
+          <h3>Contractors and bid opportunities</h3>
+          <p>For construction work in the Township, check <strong>Contractor Registration</strong> on the <a href="https://www.townshipofconcord.com/doing_business/index.php">Doing Business page</a> and ask whether registration applies to your trade and project. For Township contracts, read the individual bid notice and any updates for the submission deadline and required documents.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/doing_business/bid_opportunities.php">Township bid opportunities <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="property">
+          <h3>Property maintenance and stormwater</h3>
+          <p>Look under <strong>Property Safety &amp; Maintenance</strong> for the Township’s property guidance. If a project changes drainage, grading, or paved surfaces, check the <strong>Stormwater</strong> information and ask the Township what review is needed before work starts.</p>
+          <a class="service-link" href="https://www.townshipofconcord.com/doing_business/index.php">Find property and stormwater guidance <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        </section>
+        <section class="service-detail" id="contacts">
+          <h3>Who to contact</h3>
+          <p>Call the Township office at <a href="tel:+16104598911">610-459-8911</a> with property-specific zoning, signs, and construction questions. For food-related businesses, ask the <a href="https://www.delcopa.gov/health/">Delaware County Health Department</a> which authority handles licensing and inspections at the proposed address.</p>
+          <p>The <a href="https://www.pasbdc.org/">Pennsylvania Small Business Development Centers</a> can help with business planning and point you to an office serving your area.</p>
+          <a class="service-link" href="resources.html?category=services#browse-directory">Browse township services <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </section>
+      </div>
+    </section>
+
+    <section class="section shell service-group" id="township-updates" aria-labelledby="township-updates-heading">
+      <div class="service-group-heading">
+        <h2 id="township-updates-heading">Township updates</h2>
+        <p>These headlines were featured on the Township site on November 29, 2026. Follow its current announcements for new information.</p>
+        <a class="directory-link" href="https://www.townshipofconcord.com/">Official Township site <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="service-entries">
+        <section class="service-detail" id="open-space">
+          <p class="eyebrow">Land &amp; recreation</p>
+          <h3>Open space purchase</h3>
+          <p>The township featured an announcement about an open space purchase. Read the official announcement and related council records for the location, terms, and next steps. Check with the township before planning a visit to any newly acquired property.</p>
+          <p><a href="https://www.townshipofconcord.com/news_detail_T11_R230.php">Read the township announcement</a> · <a href="resources.html#council">Find council agendas and minutes</a></p>
+        </section>
+        <section class="service-detail" id="budget">
+          <p class="eyebrow">Township finances</p>
+          <h3>2027 proposed budget</h3>
+          <p>The township highlighted its proposed 2027 budget. Use the finance records to locate the proposal and check for an adopted version. Review any scheduled public meeting before making plans to attend or comment.</p>
+          <p><a href="https://www.townshipofconcord.com/news_detail_T11_R229.php">Read the township’s budget announcement</a> · <a href="resources.html#finance">Find township financial reports</a></p>
+        </section>
+        <section class="service-detail" id="audit">
+          <p class="eyebrow">Public records</p>
+          <h3>2025 township audit update</h3>
+          <p>The township posted an update on its 2025 audit. Find the audit in the township’s financial reports and check council agendas for related discussion. The fiscal year in the title identifies the period covered by the audit.</p>
+          <p><a href="resources.html#finance">Find township financial reports</a> · <a href="resources.html#records">Learn how to request a public record</a></p>
+        </section>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div>
         <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
-        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+        <p>Independent student prototype for Concord Township, Delaware County, Pennsylvania.</p>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="business.html">Doing business</a>
-        <a href="government.html">Government</a>
         <a href="index.html">Home</a>
-        <a href="resources.html" aria-current="page">Resources</a>
-        <a href="events.html">Events</a>
-        <a href="guides.html">Resident guides</a>
-        <a href="news.html">Township updates</a>
+        <a href="resources.html" aria-current="page">Resident Services</a>
+        <a href="events.html">Community Calendar</a>
+        <a href="about.html">About the Hub</a>
         <a href="settings.html">Display settings</a>
-        <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">
-        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="https://www.townshipofconcord.com/">Official Township site</a>
         <a href="tel:+16104598911">Township office · 610-459-8911</a>
-        <small>Independent student prototype</small>
       </div>
     </div>
   </footer>

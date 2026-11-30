@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse dated Concord Township events and find organizer calendars for meetings, library programs, outdoor activities, and school events.">
-  <title>Community calendar | Concord Together</title>
+  <title>Community Calendar | Concord Together</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
@@ -20,68 +20,21 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <div class="header-tools">
-        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-          <label class="sr-only" for="site-search">Find a community resource</label>
-          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-          <button type="submit">Search <span class="sr-only">resources</span></button>
-        </form>
-        <a class="display-link" href="settings.html">Display settings</a>
-      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <details name="primary-navigation">
-          <summary>Government</summary>
-          <ul class="nav-panel">
-            <li><a href="government.html">Government overview</a></li>
-            <li><a href="government.html#council">Council and public meetings</a></li>
-            <li><a href="government.html#boards">Boards and commissions</a></li>
-            <li><a href="government.html#records">Public records</a></li>
-            <li><a href="government.html#finance">Budgets and audits</a></li>
-            <li><a href="government.html#elections">Elections</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation" class="nav-current">
-          <summary>Resident Information</summary>
-          <ul class="nav-panel">
-            <li><a href="resources.html">Resource directory</a></li>
-            <li><a href="events.html" aria-current="page">Community calendar</a></li>
-            <li><a href="news.html">Township updates</a></li>
-            <li><a href="resources.html?category=parks">Parks and trails</a></li>
-            <li><a href="resources.html?category=education">Library and schools</a></li>
-            <li><a href="resources.html?category=community">Arts, history, and youth</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>Doing Business</summary>
-          <ul class="nav-panel">
-            <li><a href="business.html">Business and permits overview</a></li>
-            <li><a href="business.html#permits">Permits and zoning</a></li>
-            <li><a href="business.html#starting">Starting a business</a></li>
-            <li><a href="business.html#signs">Signs and changes to a property</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>How Do I</summary>
-          <ul class="nav-panel">
-            <li><a href="guides.html">Resident guides</a></li>
-            <li><a href="guides.html#new-residents">Get settled after a move</a></li>
-            <li><a href="resources.html?q=trash+pickup">Find trash and recycling information</a></li>
-            <li><a href="guides.html#help">Find help nearby</a></li>
-            <li><a href="guides.html#sewer">Find sewer bill instructions</a></li>
-          </ul>
-        </details>
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resident Services</a>
+        <a href="events.html" aria-current="page">Community Calendar</a>
+        <a href="about.html">About the Hub</a>
       </nav>
+      <a class="display-link" href="settings.html">Display settings</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="page-hero events-hero">
       <div class="shell">
         <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Calendar</span></nav>
-        <h1>Community calendar</h1>
+        <h1>Community Calendar</h1>
         <p class="lede">Find public meetings, library programs, recreation, and school events in and around Concord.</p>
-      </div>
-      <div class="page-photo">
-        <img src="assets/concord-poster.webp" width="1280" height="494" alt="Aerial view of the stone township building and surrounding grounds">
       </div>
     </section>
 
@@ -115,7 +68,7 @@
             </thead>
             <tbody data-calendar-days></tbody>
           </table>
-          <p class="month-picker-hint">Select a marked date to go to its agenda.</p>
+          <p class="month-picker-hint">Select any date to see its agenda or add a personal event.</p>
           <div class="month-picker-footer">
             <button type="button" data-current-month>This month</button>
             <button type="button" data-published-month hidden>Show captured listings</button>
@@ -126,9 +79,9 @@
           <div class="dated-list-header">
             <h3 id="agenda-title" data-dated-title tabindex="-1">December 2026 agenda</h3>
             <div class="dated-list-filter" data-dated-filter hidden>
-              <label for="dated-topic">Event type</label>
+              <label for="dated-topic">Township event type</label>
               <select id="dated-topic" data-dated-topic>
-                <option value="">All events</option>
+                <option value="">All township events</option>
                 <option value="public-meetings">Public meetings</option>
                 <option value="community">Community activities</option>
                 <option value="observances">Observances</option>
@@ -139,6 +92,23 @@
             <p data-dated-status role="status"></p>
             <button type="button" class="dated-clear" data-clear-date hidden>Return to full month</button>
           </div>
+          <form class="personal-event-form" data-personal-form aria-labelledby="personal-form-title" hidden>
+            <h4 id="personal-form-title">Add a personal event</h4>
+            <p>Personal events stay in this browser.</p>
+            <div class="personal-event-fields">
+              <label for="personal-title">Event name
+                <input id="personal-title" name="title" type="text" maxlength="80" required>
+              </label>
+              <label for="personal-time">Time (Eastern, optional)
+                <input id="personal-time" name="time" type="time">
+              </label>
+              <label for="personal-details">Location or details (optional)
+                <input id="personal-details" name="details" type="text" maxlength="160">
+              </label>
+              <button type="submit" class="button button-primary">Add event</button>
+            </div>
+          </form>
+          <p class="personal-event-status" data-personal-status role="status"></p>
           <ul class="dated-list" data-dated-list>
             <li class="dated-event" id="council-public-meeting" data-event-topic="public-meetings" tabindex="-1">
               <time datetime="2026-12-01"><span>Dec</span><strong>1</strong><span class="sr-only">, 2026</span></time>
@@ -190,9 +160,46 @@
             </li>
           </ul>
           <p class="dated-empty" data-dated-empty hidden></p>
+          <section class="personal-agenda" data-personal-agenda aria-labelledby="personal-agenda-title" hidden>
+            <h4 id="personal-agenda-title">Personal events</h4>
+            <ul class="dated-list" data-personal-list></ul>
+          </section>
+          <template data-personal-template>
+            <li class="personal-event">
+              <div>
+                <h5 data-personal-title></h5>
+                <time data-personal-date></time>
+                <p class="personal-event-details" data-personal-details hidden></p>
+              </div>
+              <button type="button" class="button" data-remove-personal>Remove</button>
+            </li>
+          </template>
         </section>
       </div>
     </section>
+
+    <div class="shell">
+      <div class="photo-grid">
+        <figure id="picture-c1" class="photo-slot photo-slot-wide">
+          <figcaption>
+            <strong>Picture C1</strong>
+            <span>A wide view of a Concord community event, showing the venue and activity.</span>
+          </figcaption>
+        </figure>
+        <figure id="picture-c2" class="photo-slot">
+          <figcaption>
+            <strong>Picture C2</strong>
+            <span>The Township Council meeting room from the public seating area.</span>
+          </figcaption>
+        </figure>
+        <figure id="picture-c3" class="photo-slot">
+          <figcaption>
+            <strong>Picture C3</strong>
+            <span>A room set up for a library or arts program before it starts.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
 
     <section class="calendar-sources" id="event-sources" aria-labelledby="calendar-heading">
       <div class="section shell calendar-directory" data-directory>
@@ -305,23 +312,18 @@
     <div class="shell footer-inner">
       <div>
         <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
-        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+        <p>Independent student prototype for Concord Township, Delaware County, Pennsylvania.</p>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="business.html">Doing business</a>
-        <a href="government.html">Government</a>
         <a href="index.html">Home</a>
-        <a href="resources.html">Resources</a>
-        <a href="events.html" aria-current="page">Events</a>
-        <a href="guides.html">Resident guides</a>
-        <a href="news.html">Township updates</a>
+        <a href="resources.html">Resident Services</a>
+        <a href="events.html" aria-current="page">Community Calendar</a>
+        <a href="about.html">About the Hub</a>
         <a href="settings.html">Display settings</a>
-        <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">
-        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="https://www.townshipofconcord.com/">Official Township site</a>
         <a href="tel:+16104598911">Township office · 610-459-8911</a>
-        <small>Independent student prototype</small>
       </div>
     </div>
   </footer>

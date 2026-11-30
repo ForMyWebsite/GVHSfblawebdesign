@@ -1,6 +1,6 @@
 # Concord Together
 
-Concord Together is an independent community resource website prototype for Concord Township, Delaware County, Pennsylvania. It gives residents a way to search for services, find current event calendars, and work through common tasks such as moving to the township. The site links to the organizations responsible for each service.
+Concord Together is an independent community resource website prototype for Concord Township, Delaware County, Pennsylvania. It gives residents a way to find services, plan around township events, and work through tasks such as moving to the township. The site links to the organizations responsible for each service.
 
 ## Run in GitHub Codespaces
 
@@ -19,22 +19,18 @@ The same command runs the site locally from the repository folder. Open `http://
 
 | Page | Purpose |
 | --- | --- |
-| **Home** | Puts township meetings and community calendars near the top, with direct paths to common services and the moving checklist. |
-| **Resources** | Search or filter by category, follow a provider link, or save useful resources to the current browser. |
-| **Events** | Browse a month grid and select a marked day to open its agenda. Filter by event type and use organizer links to verify times, locations, and changes. |
-| **Township updates** | Find the township’s open space, budget, and audit announcements and the public records behind them. |
-| **Government** | Connects residents with council meetings, boards, public records, and elections. |
-| **Doing Business** | Helps businesses find verified contacts for permits, zoning, and registration. |
-| **Resident guides** | Walks through moving, finding help, visiting parks, and participating in local government. |
-| **Display settings** | Change the color theme, text size, or motion from any page. Choices are stored in the current browser and can be reset. |
-| **Sources & project notes** | Documents content sources, media, project rationale, privacy, and evaluation targets. |
+| **Home** | Find the calendar, resident services, township updates, and local places. |
+| **Resident Services** | Search and save resources, or jump to resident guides, government, business, and township updates on one page. |
+| **Community Calendar** | Browse the monthly township listings, choose a date, and add or remove personal events stored in this browser. |
+| **About the Hub** | Review research sources, accessibility controls, and FBLA project evidence. |
+| **Display settings** | Change the site palette, contrast, text size, and motion from any page. Settings are stored in the current browser. |
 
 ## Design rationale
 
-- A resident can start with a specific search, a subject category, or a multi-step guide. Those entry points cover different levels of familiarity with the township and its services.
-- A shared header, footer, typography, and keyboard focus treatment orient visitors across pages. Earth tones and serif headlines connect the civic subject to a local, park-oriented sense of place. High-contrast body text supports scanning and reading.
-- Directory results give a short explanation before the official link. Calendars link to organizers so visitors can check current dates, locations, registration requirements, and closures at the source.
-- Static files and browser storage allow the core interactions to work on a local server. Official links depend on connectivity.
+- The navigation focuses on the four main pages. Resident Services groups municipal information and practical guides by task.
+- Bold Archivo headings, Manrope body text, shared focus styles, and repeating content landmarks create a consistent hierarchy. Photo slots sit within related content, separate from the page titles.
+- The month grid distinguishes verified township listings from personal entries. A visitor can add an event without publishing it to a shared calendar.
+- The static site supports offline practice. The calendar, filters, saved resources, and display settings use the browser. Official provider links require an internet connection.
 
 ## FBLA rubric evidence
 
@@ -43,8 +39,8 @@ The reference is the supplied *2026–2027 Website Design Competitive Events Gui
 | Website criterion | Evidence to review |
 | --- | --- |
 | Planning, development, and implementation | Review the design decisions above and the design and development notes in the site. Walk through a task from its home-page entry point to the provider. |
-| Features and community relevance | Search the resident directory, save a resource, choose an organizer calendar, and walk through a resident guide. |
-| Visual design and accessibility | Inspect responsive layouts, heading order, keyboard focus, the skip link, and the theme, text size, and motion controls. |
+| Features and community relevance | Search and save a resource, find a public meeting, add a personal calendar event, and use a resident guide. |
+| Visual design and accessibility | Inspect responsive layouts, heading order, keyboard focus, the skip link, and the palette, contrast, text size, and motion controls. |
 | Content quality and sources | Compare guidance with linked providers and review the credits on the project notes page. |
 | Cross-platform support | Repeat a task using desktop, tablet, and phone layouts. See the browser and viewport checks below. |
 | Interactivity and consistency | Search, filter, save, reload, and clear the search. Check that page navigation, footers, and focus behavior are consistent across the site. |
@@ -63,13 +59,13 @@ Collect evidence about the test conditions, including date, browser, viewport, a
 
 ## Prototype verification
 
-All nine pages were checked in Chromium at 1440, 1210, 834, 390, and 320 pixels wide. Checks covered photo loading, text enlargement, saved display preferences, month navigation, event counts, and the fallback without JavaScript. The scroll effect was checked across the site, along with reduced motion and manual banner playback.
+Chromium checks at 320, 390, 834, 1100, and 1440 pixels covered all five pages, saved display preferences, and adding and removing events. Selected automated accessibility rules passed at 390 and 1440 pixels. The static township listings were verified with JavaScript disabled. A temporary test clip verified banner playback and reduced motion. Physical device, participant, and field testing remain evaluation targets.
 
-Automated axe checks at 1440 and 390 pixels wide covered the selected WCAG A and AA rules. The evaluation targets above call for testing on physical devices and collecting field data after deployment.
+## Photo and video handoff
 
-## Banner media
+The [photo list](PHOTO-LIST.md) gives each slot an ID and location or subject. Send new photos as separate files with the matching ID.
 
-The banner and local photos come from the township website as shown in the earlier November 29, 2026 screen recording. Every page includes a photograph of Concord. The banner animates a cropped aerial still and plays silently. The original recording stays outside the repository. Scroll-driven image movement is available in supporting browsers and disabled when the device or Display settings requests reduced motion. See the [media credits](about.html#media).
+The homepage banner displays the page title and service links while the exact clip is pending. To add the clip after transfer, place it at `assets/home-banner.mp4` and remove the `hidden` attribute from the video element in `index.html`. Video is muted by default and its decorative scroll movement follows the device and site motion preferences. The initial color background also works without video.
 
 ## Calendar and news sources
 

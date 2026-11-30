@@ -1,11 +1,12 @@
 (() => {
   const storageKey = 'concord-display';
   const options = {
-    theme: ['standard', 'contrast', 'monochrome'],
+    palette: ['woodland', 'harbor', 'terracotta'],
+    contrast: ['standard', 'high', 'monochrome'],
     textSize: ['standard', 'large', 'extra-large'],
     motion: ['device', 'reduce'],
   };
-  const defaults = { theme: 'standard', textSize: 'standard', motion: 'device' };
+  const defaults = { palette: 'woodland', contrast: 'standard', textSize: 'standard', motion: 'device' };
   const settings = { ...defaults };
 
   function apply() {
@@ -16,6 +17,8 @@
 
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved?.theme === 'contrast') settings.contrast = 'high';
+    if (saved?.theme === 'monochrome') settings.contrast = 'monochrome';
     for (const name of Object.keys(options)) {
       if (options[name].includes(saved?.[name])) settings[name] = saved[name];
     }

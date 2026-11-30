@@ -39,6 +39,64 @@
 
 .directory-shortcuts a:hover { text-decoration-thickness: 2px; }
 
+.directory-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem clamp(.75rem, 2.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: .55rem 0 0;
+}
+
+.directory-topics a,
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  color: var(--forest);
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.service-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-block-start: 1rem;
+}
+
+.service-group-heading h2 { font-size: clamp(2rem, 3.5vw, 2.85rem); }
+.service-group-heading p { margin: .7rem 0 0; max-width: 50ch; color: var(--muted); }
+
+.service-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.55rem clamp(1.15rem, 3vw, 2.3rem);
+}
+
+.service-detail {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-block-start: 2.5rem;
+}
+
+.service-detail:target { border-top-color: var(--brick); }
+.service-detail h3 { margin-bottom: .65rem; }
+.service-detail p,
+.service-detail li { color: var(--muted); }
+.service-detail p { margin-bottom: .65rem; }
+.service-detail .eyebrow { color: var(--moss); }
+.service-detail ol { margin: .7rem 0; padding-inline-start: 1.35rem; }
+.service-detail li + li { margin-top: .35rem; }
+.service-detail p a,
+.service-detail li a { color: var(--forest); }
+.service-detail figure { margin: .75rem 0; }
+.service-detail figure img { height: auto; }
+.service-detail figcaption { margin-top: .3rem; color: var(--muted); font-size: .85rem; }
+
 .directory-layout,
 .calendar-layout {
   display: grid;
@@ -150,7 +208,7 @@
 .directory-aside h2,
 .directory-results-header h2,
 .resource-row h3 {
-  font-family: var(--serif);
+  font-family: var(--heading);
   font-weight: 550;
   letter-spacing: -.025em;
   line-height: 1.15;
@@ -301,7 +359,12 @@
 .calendar-notes details { border-top: 1px solid var(--line); }
 .calendar-notes summary { padding-block: .8rem; color: var(--ink); font-weight: 700; cursor: pointer; }
 
+@media (max-width: 60rem) {
+  .service-group { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 48rem) {
+  .service-entries { grid-template-columns: minmax(0, 1fr); }
   .directory-layout,
   .calendar-layout { grid-template-columns: minmax(0, 1fr); }
   .directory-layout { grid-template-areas: "filters" "results" "help"; grid-template-rows: auto; }

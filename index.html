@@ -6,7 +6,7 @@
   <meta name="description" content="Find local services, parks, events, and practical resident guides in Concord Township, Pennsylvania.">
   <title>Concord Together | Concord Township Community Guide</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
@@ -17,71 +17,30 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <div class="header-tools">
-        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-          <label class="sr-only" for="site-search">Find a community resource</label>
-          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-          <button type="submit">Search <span class="sr-only">resources</span></button>
-        </form>
-        <a class="display-link" href="settings.html">Display settings</a>
-      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <details name="primary-navigation">
-          <summary>Government</summary>
-          <ul class="nav-panel">
-            <li><a href="government.html">Government overview</a></li>
-            <li><a href="government.html#council">Council and public meetings</a></li>
-            <li><a href="government.html#boards">Boards and commissions</a></li>
-            <li><a href="government.html#records">Public records</a></li>
-            <li><a href="government.html#finance">Budgets and audits</a></li>
-            <li><a href="government.html#elections">Elections</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>Resident Information</summary>
-          <ul class="nav-panel">
-            <li><a href="resources.html">Resource directory</a></li>
-            <li><a href="events.html">Community calendar</a></li>
-            <li><a href="news.html">Township updates</a></li>
-            <li><a href="resources.html?category=parks">Parks and trails</a></li>
-            <li><a href="resources.html?category=education">Library and schools</a></li>
-            <li><a href="resources.html?category=community">Arts, history, and youth</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>Doing Business</summary>
-          <ul class="nav-panel">
-            <li><a href="business.html">Business and permits overview</a></li>
-            <li><a href="business.html#permits">Permits and zoning</a></li>
-            <li><a href="business.html#starting">Starting a business</a></li>
-            <li><a href="business.html#signs">Signs and changes to a property</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>How Do I</summary>
-          <ul class="nav-panel">
-            <li><a href="guides.html">Resident guides</a></li>
-            <li><a href="guides.html#new-residents">Get settled after a move</a></li>
-            <li><a href="resources.html?q=trash+pickup">Find trash and recycling information</a></li>
-            <li><a href="guides.html#help">Find help nearby</a></li>
-            <li><a href="guides.html#sewer">Find sewer bill instructions</a></li>
-          </ul>
-        </details>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="resources.html">Resident Services</a>
+        <a href="events.html">Community Calendar</a>
+        <a href="about.html">About the Hub</a>
       </nav>
+      <a class="display-link" href="settings.html">Display settings</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="home-title">
-      <img class="hero-poster" src="assets/concord-poster.webp" width="1280" height="494" alt="" fetchpriority="high">
-      <video class="hero-video" muted loop playsinline preload="none" poster="assets/concord-poster.webp" data-video="assets/concord-aerial.mp4" aria-hidden="true"></video>
+      <div class="hero-depth" aria-hidden="true"></div>
+      <video class="hero-video" muted loop playsinline preload="none" data-video="assets/home-banner.mp4" aria-hidden="true" hidden></video>
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-place">Delaware County, Pennsylvania</p>
           <h1 id="home-title">Concord Township</h1>
-          <p class="hero-description">Find a local service, see what’s coming up, or take part in township government.</p>
+          <p class="hero-description">Find township services, explore local places, and plan what’s next.</p>
+          <div class="hero-actions">
+            <a class="button hero-action-primary" href="resources.html">Find a service</a>
+            <a class="button hero-action-secondary" href="events.html">Open the calendar</a>
+          </div>
         </div>
         <div class="hero-media">
-          <a class="media-label" href="about.html#media">Aerial view &amp; credits</a>
           <button type="button" class="video-toggle" aria-label="Play banner video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7Z"/></svg></button>
         </div>
       </div>
@@ -93,7 +52,7 @@
         <a href="resources.html?q=trash+pickup">Trash &amp; recycling</a>
         <a href="events.html?category=civic">Public meetings</a>
         <a href="resources.html?category=parks">Parks &amp; trails</a>
-        <a href="guides.html#new-residents">New resident checklist</a>
+        <a href="resources.html#new-residents">New resident checklist</a>
       </div>
     </nav>
 
@@ -104,7 +63,7 @@
         <p>Find dates for public meetings, holiday events, and local programs. Choose a day on the calendar or browse the upcoming list.</p>
         <a class="button button-primary" href="events.html#upcoming">See upcoming events</a>
         <ul class="calendar-quick-links">
-          <li><a href="government.html#council">How to attend a council meeting</a></li>
+          <li><a href="resources.html#council">How to attend a council meeting</a></li>
           <li><a href="events.html#event-sources">Township and organizer calendars</a></li>
         </ul>
       </section>
@@ -112,31 +71,49 @@
       <section class="home-news" aria-labelledby="news-title">
         <div class="bulletin-heading">
           <h2 id="news-title">Township updates</h2>
-          <a class="text-link" href="news.html">All updates</a>
+          <a class="text-link" href="resources.html#township-updates">All updates</a>
         </div>
         <ul class="bulletin-list">
-          <li><a href="news.html#open-space"><span>Land &amp; recreation</span><strong>Open space purchase</strong><p>Where to find details about the property and follow council action.</p></a></li>
-          <li><a href="news.html#budget"><span>Township finances</span><strong>2027 proposed budget</strong><p>Find the proposal and see how to follow budget discussion.</p></a></li>
-          <li><a href="news.html#audit"><span>Public records</span><strong>2025 township audit update</strong><p>Find the report and related meeting records.</p></a></li>
+          <li><a href="resources.html#open-space"><span>Land &amp; recreation</span><strong>Open space purchase</strong><p>Where to find details about the property and follow council action.</p></a></li>
+          <li><a href="resources.html#budget"><span>Township finances</span><strong>2027 proposed budget</strong><p>Find the proposal and see how to follow budget discussion.</p></a></li>
+          <li><a href="resources.html#audit"><span>Public records</span><strong>2025 township audit update</strong><p>Find the report and related meeting records.</p></a></li>
         </ul>
       </section>
     </div>
 
-    <section class="home-places" aria-labelledby="places-title">
-      <div class="parallax-image">
-        <img src="assets/concord-landscape.webp" width="1440" height="242" loading="lazy" alt="Aerial view of Concord Township with fields, trees, and homes">
-      </div>
-      <div class="shell place-copy">
-        <div>
-          <p class="eyebrow">Around Concord</p>
-          <h2 id="places-title">Parks, history &amp; the arts</h2>
-        </div>
-        <div>
-          <p>Visit Newlin Grist Mill, find public programs at Darlington Arts Center, or explore the township’s parks and trails.</p>
-          <div class="place-links">
-            <a class="text-link" href="resources.html?category=parks">Parks and trails</a>
-            <a class="text-link" href="resources.html?category=community">Arts and history</a>
+    <section class="section home-places" aria-labelledby="places-title">
+      <div class="shell">
+        <div class="place-copy">
+          <div>
+            <h2 id="places-title">Outdoors in Concord</h2>
           </div>
+          <div>
+            <p>Visit Newlin Grist Mill, explore the township’s trails, or look for a community program close to home.</p>
+            <div class="place-links">
+              <a class="text-link" href="resources.html?category=parks">Parks and trails</a>
+              <a class="text-link" href="resources.html?category=community">Arts and history</a>
+            </div>
+          </div>
+        </div>
+        <div class="photo-grid">
+          <figure id="picture-a1" class="photo-slot photo-slot-wide">
+            <figcaption>
+              <strong>Picture A1</strong>
+              <span>A wide Concord Township park or open-space view with fields and a tree line.</span>
+            </figcaption>
+          </figure>
+          <figure id="picture-a2" class="photo-slot">
+            <figcaption>
+              <strong>Picture A2</strong>
+              <span>Newlin Grist Mill exterior with the stone building and waterwheel.</span>
+            </figcaption>
+          </figure>
+          <figure id="picture-a3" class="photo-slot">
+            <figcaption>
+              <strong>Picture A3</strong>
+              <span>A township recreation field from the public path or stands.</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -167,8 +144,8 @@
         <p class="section-intro">Use the moving checklist to confirm your address, arrange collection, locate your schools, and update your mail.</p>
       </div>
       <div class="resident-actions">
-        <a class="button button-primary" href="guides.html#new-residents">Start the moving checklist</a>
-        <a class="text-link" href="guides.html">Browse all resident guides</a>
+        <a class="button button-primary" href="resources.html#new-residents">Start the moving checklist</a>
+        <a class="text-link" href="resources.html#resident-guides">Browse all resident guides</a>
       </div>
     </section>
   </main>
@@ -176,23 +153,18 @@
     <div class="shell footer-inner">
       <div>
         <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
-        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+        <p>Independent student prototype for Concord Township, Delaware County, Pennsylvania.</p>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="business.html">Doing business</a>
-        <a href="government.html">Government</a>
         <a href="index.html" aria-current="page">Home</a>
-        <a href="resources.html">Resources</a>
-        <a href="events.html">Events</a>
-        <a href="guides.html">Resident guides</a>
-        <a href="news.html">Township updates</a>
+        <a href="resources.html">Resident Services</a>
+        <a href="events.html">Community Calendar</a>
+        <a href="about.html">About the Hub</a>
         <a href="settings.html">Display settings</a>
-        <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">
-        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="https://www.townshipofconcord.com/">Official Township site</a>
         <a href="tel:+16104598911">Township office · 610-459-8911</a>
-        <small>Independent student prototype</small>
       </div>
     </div>
   </footer>

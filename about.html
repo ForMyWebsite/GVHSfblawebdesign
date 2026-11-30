@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Find the primary sources, design decisions, and evaluation plan for Concord Together, an independent community resource website prototype.">
-  <title>Sources &amp; project notes | Concord Together</title>
+  <title>About the Hub | Concord Together</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script src="preferences.js"></script>
   <link rel="stylesheet" href="styles.css">
@@ -17,68 +17,21 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
-      <div class="header-tools">
-        <form class="header-search" role="search" aria-label="Site search" action="resources.html">
-          <label class="sr-only" for="site-search">Find a community resource</label>
-          <input id="site-search" name="q" type="search" maxlength="100" placeholder="Find a resource">
-          <button type="submit">Search <span class="sr-only">resources</span></button>
-        </form>
-        <a class="display-link" href="settings.html">Display settings</a>
-      </div>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        <details name="primary-navigation">
-          <summary>Government</summary>
-          <ul class="nav-panel">
-            <li><a href="government.html">Government overview</a></li>
-            <li><a href="government.html#council">Council and public meetings</a></li>
-            <li><a href="government.html#boards">Boards and commissions</a></li>
-            <li><a href="government.html#records">Public records</a></li>
-            <li><a href="government.html#finance">Budgets and audits</a></li>
-            <li><a href="government.html#elections">Elections</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>Resident Information</summary>
-          <ul class="nav-panel">
-            <li><a href="resources.html">Resource directory</a></li>
-            <li><a href="events.html">Community calendar</a></li>
-            <li><a href="news.html">Township updates</a></li>
-            <li><a href="resources.html?category=parks">Parks and trails</a></li>
-            <li><a href="resources.html?category=education">Library and schools</a></li>
-            <li><a href="resources.html?category=community">Arts, history, and youth</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>Doing Business</summary>
-          <ul class="nav-panel">
-            <li><a href="business.html">Business and permits overview</a></li>
-            <li><a href="business.html#permits">Permits and zoning</a></li>
-            <li><a href="business.html#starting">Starting a business</a></li>
-            <li><a href="business.html#signs">Signs and changes to a property</a></li>
-          </ul>
-        </details>
-        <details name="primary-navigation">
-          <summary>How Do I</summary>
-          <ul class="nav-panel">
-            <li><a href="guides.html">Resident guides</a></li>
-            <li><a href="guides.html#new-residents">Get settled after a move</a></li>
-            <li><a href="resources.html?q=trash+pickup">Find trash and recycling information</a></li>
-            <li><a href="guides.html#help">Find help nearby</a></li>
-            <li><a href="guides.html#sewer">Find sewer bill instructions</a></li>
-          </ul>
-        </details>
+        <a href="index.html">Home</a>
+        <a href="resources.html">Resident Services</a>
+        <a href="events.html">Community Calendar</a>
+        <a href="about.html" aria-current="page">About the Hub</a>
       </nav>
+      <a class="display-link" href="settings.html">Display settings</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Sources &amp; project notes</p>
-        <h1>Sources and project notes</h1>
+        <h1>About the Hub</h1>
         <p class="lede">An independent FBLA Website Design prototype for residents of Concord Township in Delaware County, Pennsylvania. The organizations linked here publish the official service details.</p>
-      </div>
-      <div class="page-photo">
-        <img src="assets/concord-government.webp" width="1160" height="224" alt="Aerial view of the township campus">
       </div>
     </section>
 
@@ -135,10 +88,25 @@
           </dl>
         </section>
 
+        <div class="photo-grid">
+          <figure id="picture-d1" class="photo-slot">
+            <figcaption>
+              <strong>Picture D1</strong>
+              <span>A Concord Township welcome sign or public landmark in its surroundings.</span>
+            </figcaption>
+          </figure>
+          <figure id="picture-d2" class="photo-slot">
+            <figcaption>
+              <strong>Picture D2</strong>
+              <span>A local history detail, such as a millstone or historic marker.</span>
+            </figcaption>
+          </figure>
+        </div>
+
         <section class="project-section" id="media">
           <h2>Media credits</h2>
-          <p>The banner animates a cropped aerial still of the township campus from the first seconds of the November 29, 2026 screen recording. The fields, campus, and commercial corridor photos come from that recording. The street-level building photo on Township updates comes from the proposed 2027 budget cover shown on the official homepage. Original imagery appears on the <a href="https://www.townshipofconcord.com/">Concord Township website</a>.</p>
-          <p>The prototype bundles <a href="https://fontsource.org/fonts/fraunces">Fraunces</a> and <a href="https://fontsource.org/fonts/manrope">Manrope</a> from Fontsource. Their SIL Open Font License notices are included in the <code>assets</code> folder.</p>
+          <p>The numbered photo slots list the Concord locations and activities planned for each page. Photo captions will identify the location and credit the photographer as images are added.</p>
+          <p>The prototype bundles <a href="https://fontsource.org/fonts/archivo">Archivo</a> and <a href="https://fontsource.org/fonts/manrope">Manrope</a> from Fontsource. Their SIL Open Font License notices are included in the <code>assets</code> folder.</p>
         </section>
 
         <section class="project-section" id="design">
@@ -156,8 +124,8 @@
           <p>Open <a href="settings.html">Display settings</a> to adjust the site in this browser. Use the reset control to return to the defaults.</p>
           <dl class="source-list">
             <div>
-              <dt>Color theme</dt>
-              <dd>Choose High contrast for stronger separation between text and backgrounds, or Monochrome for a grayscale palette.</dd>
+              <dt>Color palette and contrast</dt>
+              <dd>Choose Woodland, Harbor blue, or Terracotta. Use High contrast with your chosen palette, or switch to Monochrome for a grayscale interface.</dd>
             </div>
             <div>
               <dt>Text size</dt>
@@ -169,14 +137,14 @@
             </div>
             <div>
               <dt>Motion</dt>
-              <dd>Choose Reduce motion in Display settings or use Follow device to respect your system preference. With reduced motion active, the home banner opens on a still frame. Use the play and pause button to control the silent video.</dd>
+              <dd>Choose Reduce motion in Display settings or use Follow device to respect your system preference. Reduced motion disables the banner scroll effect and automatic video playback.</dd>
             </div>
           </dl>
         </section>
 
         <section class="project-section" id="evaluation">
           <h2>Evaluation plan</h2>
-          <p>Baseline browser checks loaded all eight pages in Chromium at viewport widths of 320, 390, 834, and 1,440 pixels without horizontal overflow or failed local requests. At 390 and 1,440 pixels, axe reported zero violations for the selected WCAG A and AA rules.</p>
+          <p>Browser checks cover page layout, keyboard controls, saved display settings, and personal event creation. Participant and field testing are separate from these prototype checks.</p>
           <h3>Targets for participant and field testing</h3>
           <p>A pilot can use the same three tasks on a desktop, tablet, and phone. Find food support, find the official public meeting calendar, and save a resource to revisit.</p>
           <dl class="metric-list">
@@ -201,13 +169,13 @@
 
         <section class="project-section" id="demonstration">
           <h2>Classroom demonstration</h2>
-          <p>Start on the homepage. Search for food support, save a result, then reopen it from the saved list. Move to the calendar and locate the source for a public meeting. Change the text size in Display settings and repeat a task at a phone width or using only the keyboard.</p>
+          <p>Open Resident Services, search for food support, and reopen a saved result. In Community Calendar, find the source for a public meeting and add a sample personal reminder to a date. Change the text size in Display settings and repeat a task at a phone width or using only the keyboard.</p>
           <p>For a local demonstration, start the development server before class. The pages and their search, filters, and saved list work offline. Official provider pages require an internet connection.</p>
         </section>
 
         <section class="project-section" id="privacy">
           <h2>Privacy</h2>
-          <p>Saved resources and display preferences are stored in the current browser. Clear this site’s stored data to remove them, or use the directory and Display settings to manage them individually. Search terms and filters may appear in the address bar and browser history. Avoid entering personal information into search.</p>
+          <p>Saved resources, personal calendar events, and display preferences are stored in the current browser. Clear this site’s stored data to remove them, or use Resident Services, Community Calendar, and Display settings to manage them individually. Search terms and filters may appear in the address bar and browser history. Avoid entering personal information into search.</p>
           <p>External providers manage their own websites and privacy practices.</p>
         </section>
       </div>
@@ -217,23 +185,18 @@
     <div class="shell footer-inner">
       <div>
         <a class="brand" href="index.html"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Concord <strong>Together</strong></span></a>
-        <p>A community resource prototype for Concord Township, Delaware County, Pennsylvania.</p>
+        <p>Independent student prototype for Concord Township, Delaware County, Pennsylvania.</p>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="business.html">Doing business</a>
-        <a href="government.html">Government</a>
         <a href="index.html">Home</a>
-        <a href="resources.html">Resources</a>
-        <a href="events.html">Events</a>
-        <a href="guides.html">Resident guides</a>
-        <a href="news.html">Township updates</a>
+        <a href="resources.html">Resident Services</a>
+        <a href="events.html">Community Calendar</a>
+        <a href="about.html" aria-current="page">About the Hub</a>
         <a href="settings.html">Display settings</a>
-        <a href="about.html" aria-current="page">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">
-        <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="https://www.townshipofconcord.com/">Official Township site</a>
         <a href="tel:+16104598911">Township office · 610-459-8911</a>
-        <small>Independent student prototype</small>
       </div>
     </div>
   </footer>

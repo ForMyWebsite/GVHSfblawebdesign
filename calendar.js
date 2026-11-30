@@ -12,6 +12,16 @@ if (eventCalendar) {
   const previousMonth = eventCalendar.querySelector('[data-previous-month]');
   const nextMonth = eventCalendar.querySelector('[data-next-month]');
   const publishedMonth = eventCalendar.querySelector('[data-published-month]');
+  const personalForm = eventCalendar.querySelector('[data-personal-form]');
+  const personalTitle = personalForm.elements.namedItem('title');
+  const personalTime = personalForm.elements.namedItem('time');
+  const personalDetails = personalForm.elements.namedItem('details');
+  const personalStatus = eventCalendar.querySelector('[data-personal-status]');
+  const personalAgenda = eventCalendar.querySelector('[data-personal-agenda]');
+  const personalList = eventCalendar.querySelector('[data-personal-list]');
+  const personalTemplate = eventCalendar.querySelector('[data-personal-template]');
+  const personalStoragePrefix = 'concord-together-personal-event:';
+  const personalEvents = new Map();
   const events = [...eventCalendar.querySelector('[data-dated-list]').children].map(row => ({
     row,
     date: row.querySelector('time').dateTime,
@@ -24,6 +34,9 @@ if (eventCalendar) {
   });
   const dateFormatter = new Intl.DateTimeFormat('en-US', {
     weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC',
+  });
+  const timeFormatter = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric', minute: '2-digit', timeZone: 'UTC',
   });
   const todayParts = new Intl.DateTimeFormat('en-US', {
     year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'America/New_York',
@@ -51,6 +64,64 @@ if (eventCalendar) {
     return new Date(key + 'T00:00:00Z');
   }
 
+  function readPersonalEvent(value) {
+    try {
+      const saved = JSON.parse(value);
+      if (typeof saved?.title !== 'string' || !saved.title.trim() || saved.title.length > 80) return null;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(saved.date) || saved.date < '1900-01-01') return null;
+      if (calendarDate(saved.date).toISOString().slice(0, 10) !== saved.date) return null;
+      if (typeof saved.time !== 'string' || (saved.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(saved.time))) return null;
+      const details = saved.details ?? '';
+      if (typeof details !== 'string' || details.length > 160) return null;
+      return { date: saved.date, title: saved.title.trim(), time: saved.time, details: details.trim() };
+    } catch {
+      return null;
+    }
+  }
+
+  function loadPersonalEvents() {
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith(personalStoragePrefix)) continue;
+        const event = readPersonalEvent(localStorage.getItem(key));
+        if (event) personalEvents.set(key, event);
+      }
+    } catch {
+      personalStatus.textContent = 'Browser storage is unavailable.';
+    }
+  }
+
+  function personalMonthEvents() {
+    return [...personalEvents.entries()]
+      .filter(([, event]) => event.date.startsWith(month))
+      .sort(([, first], [, second]) => first.date.localeCompare(second.date) || first.time.localeCompare(second.time));
+  }
+
+  function updatePersonalList() {
+    const rows = document.createDocumentFragment();
+    const matching = personalMonthEvents().filter(([, event]) => !selectedDay || event.date === selectedDay);
+    for (const [key, event] of matching) {
+      const row = personalTemplate.content.cloneNode(true);
+      row.querySelector('[data-personal-title]').textContent = event.title;
+      const date = row.querySelector('[data-personal-date]');
+      date.dateTime = event.date;
+      date.textContent = dateFormatter.format(calendarDate(event.date));
+      if (event.time) {
+        date.dateTime += 'T' + event.time;
+        date.textContent += ' at ' + timeFormatter.format(new Date('1970-01-01T' + event.time + ':00Z')) + ' Eastern';
+      }
+      const details = row.querySelector('[data-personal-details]');
+      details.textContent = event.details;
+      details.hidden = !event.details;
+      const remove = row.querySelector('[data-remove-personal]');
+      remove.dataset.removePersonal = key;
+      remove.setAttribute('aria-label', 'Remove ' + event.title);
+      rows.append(row);
+    }
+    personalAgenda.hidden = matching.length === 0;
+    personalList.replaceChildren(rows);
+  }
+
   function monthEvents() {
     return events.filter(event => event.date.startsWith(month) && (!topic.value || event.topic === topic.value));
   }
@@ -69,17 +140,20 @@ if (eventCalendar) {
     else if (upcoming) listTitle.textContent = 'Upcoming in ' + monthTitle;
     else listTitle.textContent = monthTitle + (archived ? ' archive' : ' listings');
     listStatus.textContent = matching.length
-      ? matching.length + (archived ? ' past ' : ' ') + listingLabel
-      : 'No listings';
+      ? matching.length + (archived ? ' past township ' : ' township ') + listingLabel
+      : 'No township listings';
     clearDate.hidden = !selectedDay;
     empty.hidden = matching.length > 0;
     empty.textContent = topic.value
       ? 'No captured listings match this event type in ' + monthTitle + '.'
-      : 'No captured listings for ' + monthTitle + '. Check the organizer calendars below for current dates.';
+      : 'Check the organizer calendars below for current dates.';
+    personalForm.hidden = !selectedDay;
+    updatePersonalList();
   }
 
   function selectDay(day) {
     selectedDay = day;
+    personalStatus.textContent = '';
     for (const button of days.querySelectorAll('button[data-day]')) {
       button.setAttribute('aria-pressed', String(button.dataset.day === selectedDay));
     }
@@ -92,7 +166,10 @@ if (eventCalendar) {
     const monthIndex = start.getUTCMonth();
     const last = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
     const offset = start.getUTCDay();
-    const matching = monthEvents();
+    const matching = [
+      ...monthEvents(),
+      ...personalMonthEvents().map(([, event]) => ({ ...event, personal: true })),
+    ];
     const weeks = document.createDocumentFragment();
 
     for (let week = 0; week < Math.ceil((offset + last) / 7); week += 1) {
@@ -103,34 +180,40 @@ if (eventCalendar) {
         if (day >= 1 && day <= last) {
           const date = month + '-' + String(day).padStart(2, '0');
           const dayEvents = matching.filter(event => event.date === date);
-          const dayLabel = document.createElement(dayEvents.length ? 'button' : 'time');
+          const dayLabel = document.createElement('button');
           dayLabel.className = 'month-day';
+          dayLabel.type = 'button';
+          dayLabel.dataset.day = date;
           dayLabel.textContent = day;
+          dayLabel.setAttribute('aria-controls', 'calendar-agenda');
+          dayLabel.setAttribute('aria-pressed', String(selectedDay === date));
           if (date === today) dayLabel.setAttribute('aria-current', 'date');
-          if (dayEvents.length) {
-            dayLabel.type = 'button';
-            dayLabel.dataset.day = date;
-            dayLabel.setAttribute('aria-controls', 'calendar-agenda');
-            dayLabel.setAttribute('aria-label', [
-              dateFormatter.format(calendarDate(date)),
-              dayEvents.length + (dayEvents.length === 1 ? ' listing' : ' listings'),
-              ...dayEvents.map(event => event.title),
-            ].join('. '));
-            dayLabel.setAttribute('aria-pressed', String(selectedDay === date));
+          const visibleEvents = dayEvents.slice(0, 2);
+          dayLabel.setAttribute('aria-label', [
+            dateFormatter.format(calendarDate(date)),
+            dayEvents.length + (dayEvents.length === 1 ? ' event' : ' events'),
+            ...visibleEvents.map(event => event.personal ? 'Personal event ' + event.title : event.title),
+          ].join('. '));
 
-            for (const event of dayEvents) {
+          if (dayEvents.length) {
+            dayLabel.classList.add('month-has-events');
+            for (const event of visibleEvents) {
               const title = document.createElement('span');
               title.className = 'month-event-name';
               title.textContent = event.title;
               dayLabel.append(title);
             }
 
+            if (dayEvents.length > visibleEvents.length) {
+              const more = document.createElement('span');
+              more.className = 'month-event-overflow';
+              more.textContent = '+' + (dayEvents.length - visibleEvents.length) + ' more';
+              dayLabel.append(more);
+            }
             const count = document.createElement('span');
             count.className = 'month-event-count';
-            count.textContent = dayEvents.length;
+            count.textContent = dayEvents.length > 9 ? '9+' : dayEvents.length;
             dayLabel.append(count);
-          } else {
-            dayLabel.dateTime = date;
           }
           cell.append(dayLabel);
         }
@@ -150,6 +233,7 @@ if (eventCalendar) {
   function setCalendar(newMonth) {
     month = newMonth;
     selectedDay = '';
+    personalStatus.textContent = '';
     const url = new URL(location.href);
     url.searchParams.set('month', month);
     if (topic.value) url.searchParams.set('event-topic', topic.value);
@@ -158,6 +242,82 @@ if (eventCalendar) {
     if (location.protocol !== 'file:') history.replaceState(null, '', url);
     renderMonth();
   }
+
+  function refreshPersonalEvents() {
+    const focusedDay = document.activeElement?.dataset?.day;
+    const focusedRemove = document.activeElement?.dataset?.removePersonal;
+    renderMonth();
+    if (focusedDay) {
+      days.querySelector('[data-day="' + focusedDay + '"]')?.focus({ preventScroll: true });
+    }
+    if (focusedRemove) {
+      const removeButtons = [...personalList.querySelectorAll('[data-remove-personal]')];
+      const sameButton = removeButtons.find(button => button.dataset.removePersonal === focusedRemove);
+      (sameButton || removeButtons[0] || listTitle).focus({ preventScroll: true });
+    }
+  }
+
+  personalTitle.addEventListener('input', () => personalTitle.setCustomValidity(''));
+  personalForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!selectedDay) return;
+    const title = personalTitle.value.trim();
+    if (!title) {
+      personalTitle.setCustomValidity('Enter an event name.');
+      personalTitle.reportValidity();
+      return;
+    }
+
+    const entry = { date: selectedDay, title, time: personalTime.value, details: personalDetails.value.trim() };
+    const serialized = JSON.stringify(entry);
+    if (!readPersonalEvent(serialized)) {
+      personalStatus.textContent = 'Check the event name, time, and details, then try again.';
+      return;
+    }
+
+    const key = personalStoragePrefix + crypto.getRandomValues(new Uint32Array(4)).join('-');
+    try {
+      localStorage.setItem(key, serialized);
+    } catch {
+      personalStatus.textContent = 'This browser could not save the event. Your entry is still in the form.';
+      return;
+    }
+
+    personalEvents.set(key, entry);
+    personalForm.reset();
+    renderMonth();
+    personalStatus.textContent = 'Personal event saved in this browser.';
+    personalTitle.focus();
+  });
+
+  personalList.addEventListener('click', event => {
+    const button = event.target.closest('[data-remove-personal]');
+    if (!button) return;
+    const key = button.dataset.removePersonal;
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      personalStatus.textContent = 'This browser could not remove the event. Try again.';
+      return;
+    }
+
+    personalEvents.delete(key);
+    refreshPersonalEvents();
+    personalStatus.textContent = 'Personal event removed.';
+  });
+
+  window.addEventListener('storage', event => {
+    if (event.storageArea !== localStorage) return;
+    if (event.key === null) {
+      personalEvents.clear();
+    } else {
+      if (!event.key.startsWith(personalStoragePrefix)) return;
+      const entry = readPersonalEvent(event.newValue);
+      if (entry) personalEvents.set(event.key, entry);
+      else personalEvents.delete(event.key);
+    }
+    refreshPersonalEvents();
+  });
 
   function shiftMonth(offset) {
     const date = calendarDate(month + '-01');
@@ -197,6 +357,7 @@ if (eventCalendar) {
   });
 
   publishedMonth.textContent = 'Show ' + monthFormatter.format(calendarDate(newestPublishedMonth + '-01'));
+  loadPersonalEvents();
   picker.hidden = false;
   eventCalendar.querySelector('[data-dated-filter]').hidden = false;
   renderMonth();

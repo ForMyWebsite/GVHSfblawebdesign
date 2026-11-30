@@ -13,7 +13,7 @@
 
 .guide-index h2 {
   margin: 0 0 1rem;
-  font: 600 1.3rem/1.2 var(--serif);
+  font: 600 1.3rem/1.2 var(--heading);
 }
 
 .guide-index a {
@@ -43,7 +43,7 @@
 .resident-guide h2,
 .project-section h2 {
   margin: 0 0 .75rem;
-  font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--serif);
+  font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--heading);
   letter-spacing: -.03em;
 }
 
