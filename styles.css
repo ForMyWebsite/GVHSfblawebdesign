@@ -86,19 +86,6 @@ p { margin: 0 0 1rem; }
 .hero-actions :focus-visible, .hero-media :focus-visible, .site-footer :focus-visible { outline-color: var(--bright); }
 .hero-media { position: absolute; right: 0; bottom: 1rem; }
 
-.home-shortcuts { border-bottom: 1px solid var(--line); background: var(--wash); }
-.home-shortcuts .shell {
-  min-height: 4rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .35rem clamp(1rem, 2.5vw, 2.25rem);
-  padding-block: .85rem;
-  font-size: .87rem;
-}
-.home-shortcuts span { color: var(--muted); font-weight: 800; }
-.home-shortcuts a { display: inline-block; padding-block: .35rem; font-weight: 750; }
-
 .home-bulletin {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
@@ -227,7 +214,6 @@ p { margin: 0 0 1rem; }
 
 @media (max-width: 700px) {
   .hero-inner { min-height: 22rem; }
-  .home-shortcuts span { flex-basis: 100%; }
   .home-bulletin, .place-copy, .services-layout, .home-guide, .footer-inner { grid-template-columns: 1fr; }
   .footer-inner nav a { min-height: 44px; }
 }

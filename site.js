@@ -16,9 +16,9 @@ header.addEventListener('keydown', event => {
   }
 });
 
-const homeShortcuts = document.querySelector('.home-shortcuts');
-if (homeShortcuts) {
-  homeShortcuts.insertAdjacentHTML('afterend', `
+const homeBulletin = document.querySelector('.home-bulletin');
+if (homeBulletin) {
+  homeBulletin.insertAdjacentHTML('beforebegin', `
     <form class="quick-search shell" role="search" action="resources.html">
       <label for="home-service-search">Search local services</label>
       <input id="home-service-search" name="q" type="search" placeholder="Try library or trash pickup" required>
