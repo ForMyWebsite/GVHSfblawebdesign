@@ -53,39 +53,61 @@ if (video && videoToggle) {
     videoToggle.querySelector('svg').innerHTML = video.paused ? playIcon : pauseIcon;
   };
 
-  const play = () => {
-    video.defaultMuted = true;
-    video.muted = true;
-    if (!video.hasAttribute('src')) video.src = video.dataset.video;
-    video.play().catch(syncControl);
-  };
+  const status = document.createElement('p');
+  status.className = 'video-status';
+  status.setAttribute('role', 'status');
+  status.hidden = true;
+  videoToggle.before(status);
 
-  video.addEventListener('playing', syncControl);
+  function showStatus(message) {
+    status.textContent = message;
+    status.hidden = !message;
+  }
+
+  function play() {
+    video.play().catch(error => {
+      if (error.name === 'NotAllowedError') {
+        showStatus('Your browser blocked autoplay. Select Play to start the banner.');
+      }
+      syncControl();
+    });
+  }
+
+  video.addEventListener('playing', () => {
+    showStatus('');
+    syncControl();
+  });
   video.addEventListener('pause', syncControl);
   video.addEventListener('error', () => {
-    video.style.visibility = 'hidden';
+    video.hidden = true;
     videoToggle.hidden = true;
+    showStatus('Banner unavailable. Check that assets/home-banner.mp4 exists and plays in your browser.');
   });
-  videoToggle.addEventListener('click', () => video.paused ? play() : video.pause());
-  motion.addEventListener('change', event => {
-    if (event.matches) {
+  videoToggle.addEventListener('click', () => {
+    if (video.paused) play();
+    else {
       video.autoplay = false;
       video.pause();
     }
   });
 
-  const start = () => {
-    video.hidden = false;
-    videoToggle.hidden = false;
+  function applyMotion() {
     video.autoplay = !reduceMotion();
     if (video.autoplay) play();
-  };
-
-  if (video.hidden) {
-    fetch(video.dataset.video, { method: 'HEAD' })
-      .then(response => { if (response.ok) start(); })
-      .catch(() => {});
-  } else {
-    start();
+    else {
+      video.pause();
+      showStatus('Reduced motion is on. Select Play to watch the banner.');
+    }
   }
+
+  video.defaultMuted = true;
+  video.muted = true;
+  video.playsInline = true;
+  video.hidden = false;
+  videoToggle.hidden = false;
+  video.autoplay = !reduceMotion();
+  video.preload = video.autoplay ? 'auto' : 'metadata';
+  if (!video.hasAttribute('src')) video.src = video.dataset.video;
+  applyMotion();
+  motion.addEventListener('change', applyMotion);
 }
