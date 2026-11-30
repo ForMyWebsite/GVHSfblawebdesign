@@ -9,6 +9,36 @@
 
 .subpage-breadcrumb a { color: inherit; text-underline-offset: .2em; }
 
+.directory-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem 2rem;
+  padding-block: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.directory-shortcuts h2 { font-size: 1.35rem; }
+.directory-shortcuts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.directory-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--forest);
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.directory-shortcuts a:hover { text-decoration-thickness: 2px; }
+
 .directory-layout,
 .calendar-layout {
   display: grid;
@@ -21,6 +51,8 @@
   grid-template-areas: "filters results" "help results";
   grid-template-rows: min-content 1fr;
   row-gap: 1.6rem;
+  padding-top: clamp(2rem, 4.3vw, 3.5rem);
+  scroll-margin-block-start: 1.5rem;
 }
 
 .calendar-layout {
@@ -278,6 +310,7 @@
 }
 
 @media (max-width: 26rem) {
+  .directory-shortcuts ul { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0 1rem; }
   .resource-row article { padding-inline-end: 0; }
   .resource-save { position: static; display: block; margin-top: .2rem; }
 }

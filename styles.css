@@ -13,12 +13,12 @@
 }
 
 :root {
-  --paper: #f6f3e9;
+  --paper: #f7f6f0;
   --ink: #172d24;
   --forest: #172f25;
   --moss: #405a45;
   --accent: #e8be70;
-  --brick: #814136;
+  --brick: #864433;
   --line: #d5d6c8;
   --muted: #4c5b50;
   --white: #fffdf6;
@@ -101,13 +101,13 @@ p { margin: 0 0 1rem; }
 .menu-toggle { display: none; justify-self: end; min-height: 44px; padding: .58rem .8rem; border-color: #a8af9d; background: transparent; color: var(--ink); }
 .menu-toggle:hover { background: #ebeddf; }
 
-.home-hero { position: relative; isolation: isolate; background: #253f31 url("assets/concord-poster.webp") center 48% / cover; color: var(--white); }
+.home-hero { position: relative; isolation: isolate; overflow: hidden; background: #253f31 url("assets/concord-poster.webp") center 48% / cover; color: var(--white); }
 .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; position: absolute; inset: 0; z-index: -2; }
-.home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(12,26,19,.9), rgba(12,26,19,.77) 18%, rgba(12,26,19,.2) 48%, transparent 77%); }
-.hero-inner { min-height: clamp(31rem, 73svh, 47rem); position: relative; display: flex; align-items: end; padding-block: 4rem 4.7rem; }
+.home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(12,26,19,.9), rgba(12,26,19,.78) 18%, rgba(12,26,19,.13) 52%, transparent 76%); }
+.hero-inner { min-height: clamp(27rem, 68svh, 43rem); position: relative; display: flex; align-items: end; padding-block: 4rem 4.7rem; }
 .hero-copy { max-width: 55rem; }
 .hero-place { color: #ffdda0; margin-bottom: .6rem; }
-.home-hero h1 { font-size: clamp(2.65rem, 6.2vw, 5.9rem); font-weight: 550; letter-spacing: -.05em; }
+.home-hero h1 { font-size: clamp(2.65rem, 5.9vw, 5.45rem); font-weight: 550; letter-spacing: -.05em; }
 .hero-description { max-width: 36rem; margin-block: .75rem 0; font-size: clamp(1rem, 1.5vw, 1.13rem); color: #fff9ec; }
 .video-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .hero-media { position: absolute; right: 0; bottom: 1.35rem; display: flex; align-items: center; gap: .65rem; }
@@ -132,23 +132,48 @@ p { margin: 0 0 1rem; }
 .home-shortcuts span { color: var(--muted); font-weight: 800; }
 .home-shortcuts a { display: inline-block; padding-block: .35rem; font-weight: 750; }
 
-.home-calendar, .services-layout, .home-guide {
+.home-bulletin {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6.5rem);
+  padding-block: clamp(2.5rem, 6vw, 5.25rem);
+}
+.home-calendar {
+  background: #e9ecdf;
+  border-top: 3px solid var(--moss);
+  padding: clamp(1.4rem, 4vw, 3.4rem);
+}
+.home-calendar > p:not(.eyebrow) { margin-block: .9rem 1.35rem; color: var(--muted); }
+.calendar-quick-links { margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.calendar-quick-links a { display: inline-flex; align-items: center; min-height: 35px; font-size: .85rem; font-weight: 750; }
+.bulletin-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.1rem; }
+.bulletin-heading h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+.bulletin-list { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--line); }
+.bulletin-list li { border-top: 1px solid var(--line); }
+.bulletin-list a { display: block; padding: .85rem 0 .95rem; text-decoration: none; }
+.bulletin-list a:hover strong, .bulletin-list a:focus-visible strong { text-decoration: underline; }
+.bulletin-list span { display: block; color: var(--brick); font-size: .79rem; font-weight: 800; }
+.bulletin-list strong { display: block; font: 650 1.26rem/1.25 var(--serif); margin-block: .18rem; }
+.bulletin-list p { margin: 0; color: var(--muted); font-size: .87rem; }
+
+.services-layout, .home-guide {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 7vw, 7rem);
 }
 .section-intro { color: var(--muted); max-width: 34rem; margin-block: 1rem 1.25rem; }
-.calendar-links {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--moss);
-  padding: clamp(1.25rem, 2.6vw, 2rem);
-}
-.calendar-links h3 { margin-bottom: .75rem; }
-.calendar-links ul, .service-list { margin: 0; padding: 0; list-style: none; }
-.calendar-links li + li { border-top: 1px solid var(--line); }
-.calendar-links a { display: flex; align-items: center; min-height: 44px; font-weight: 750; }
+.news-source { border-inline-start: 3px solid var(--moss); padding: .75rem 1rem; background: #e9ecdf; margin-bottom: 1.75rem; }
+
+.home-places { background: var(--forest); color: var(--white); }
+.parallax-image { height: clamp(10rem, 22vw, 18rem); overflow: hidden; }
+.parallax-image img { width: 100%; height: 100%; object-fit: cover; }
+.place-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); padding-block: clamp(1.65rem, 4vw, 3rem); gap: 1.25rem clamp(1rem, 4vw, 4rem); }
+.place-copy .eyebrow { color: #ffdc97; margin-bottom: .45rem; }
+.place-copy p:not(.eyebrow) { max-width: 32rem; color: #f2eddf; margin-bottom: .6rem; }
+.place-links { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; }
+.place-copy :focus-visible { outline-color: #ffdb95; }
 
 .home-services { border-block: 1px solid var(--line); background: #ebeddf; }
 .service-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 1.4rem; }
@@ -161,7 +186,39 @@ p { margin: 0 0 1rem; }
 .home-guide .section-intro { margin-bottom: 0; }
 .resident-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; }
 
-.page-hero { background: var(--forest); color: var(--white); padding-block: clamp(2.9rem, 6.2vw, 5.75rem); }
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--forest);
+  color: var(--white);
+  padding-block: clamp(2.9rem, 6.2vw, 5.75rem);
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 35%;
+  background: linear-gradient(90deg, var(--forest), transparent 75%), var(--page-photo, url("assets/concord-landscape.webp")) center / cover;
+  opacity: .28;
+}
+
+.government-hero { --page-photo: url("assets/concord-government.webp"); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-hero, .page-hero, .parallax-image { view-timeline-name: --township-banner; }
+    .hero-video, .page-hero::before, .parallax-image img {
+      animation: banner-depth linear both;
+      animation-timeline: --township-banner;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes banner-depth {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(10%) scale(1.21); }
+    }
+  }
+}
 .page-hero .eyebrow { color: #ffdc97; }
 .page-hero h1 { font-size: clamp(3rem, 6vw, 5.9rem); }
 .page-hero .lede { margin-top: 1.15rem; margin-bottom: 0; color: #f5ead4; }
@@ -193,9 +250,10 @@ p { margin: 0 0 1rem; }
   .header-inner { grid-template-columns: 1fr auto; }
   .header-search { grid-column: 1 / -1; grid-row: 2; }
   .site-nav { grid-row: 3; }
-  .hero-inner { min-height: clamp(25rem, 61svh, 34rem); padding-block: 3rem 5.4rem; }
+  .hero-inner { min-height: clamp(23rem, 60svh, 33rem); padding-block: 3rem 5.4rem; }
   .home-shortcuts span { flex-basis: 100%; }
-  .home-calendar, .services-layout, .home-guide, .footer-inner { grid-template-columns: 1fr; }
+  .page-hero::before { inset-inline-start: 12%; }
+  .home-bulletin, .place-copy, .services-layout, .home-guide, .footer-inner { grid-template-columns: 1fr; }
   .hero-media { gap: .35rem; }
   .hero-media a, .media-label { font-size: .67rem; }
   .footer-inner nav a { min-height: 44px; }

@@ -1,9 +1,9 @@
 {
   "name": "Concord Together",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
-  "forwardPorts": [3000],
+  "forwardPorts": [8080],
   "portsAttributes": {
-    "3000": {
+    "8080": {
       "label": "Concord Together",
       "onAutoForward": "notify"
     }

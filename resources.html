@@ -30,6 +30,7 @@
             <li><a href="government.html#council">Council and public meetings</a></li>
             <li><a href="government.html#boards">Boards and commissions</a></li>
             <li><a href="government.html#records">Public records</a></li>
+            <li><a href="government.html#finance">Budgets and audits</a></li>
             <li><a href="government.html#elections">Elections</a></li>
           </ul>
         </details>
@@ -38,8 +39,10 @@
           <ul class="nav-panel">
             <li><a href="resources.html" aria-current="page">Resource directory</a></li>
             <li><a href="events.html">Community calendar</a></li>
+            <li><a href="news.html">Township updates</a></li>
             <li><a href="resources.html?category=parks">Parks and trails</a></li>
             <li><a href="resources.html?category=education">Library and schools</a></li>
+            <li><a href="resources.html?category=community">Arts, history, and youth</a></li>
           </ul>
         </details>
         <details name="primary-navigation">
@@ -58,6 +61,7 @@
             <li><a href="guides.html#new-residents">Get settled after a move</a></li>
             <li><a href="resources.html?q=trash+pickup">Find trash and recycling information</a></li>
             <li><a href="guides.html#help">Find help nearby</a></li>
+            <li><a href="guides.html#sewer">Find sewer bill instructions</a></li>
           </ul>
         </details>
       </nav>
@@ -69,15 +73,25 @@
         <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Resources</span></nav>
         <p class="eyebrow">Concord Township, Pennsylvania</p>
         <h1>Resource directory</h1>
-        <p class="lede">Find essentials for everyday life in Concord, from township services and trail information to transportation and household support.</p>
+        <p class="lede">Find township services, nearby places to visit, and local help. Each listing points to the organization that provides the service.</p>
       </div>
     </section>
 
-    <section class="section shell directory-layout" data-directory aria-labelledby="directory-heading">
+    <section class="shell directory-shortcuts" aria-labelledby="directory-shortcuts-heading">
+      <h2 id="directory-shortcuts-heading">Common tasks</h2>
+      <ul>
+        <li><a href="resources.html?q=sewer+bill#browse-directory">Pay a sewer bill</a></li>
+        <li><a href="resources.html?q=township+notifications#browse-directory">Get township notices</a></li>
+        <li><a href="resources.html?q=permit+forms#browse-directory">Find permit forms</a></li>
+        <li><a href="resources.html?category=community#browse-directory">Arts, history, and youth</a></li>
+      </ul>
+    </section>
+
+    <section class="section shell directory-layout" id="browse-directory" data-directory aria-labelledby="directory-heading">
       <form class="directory-filters" aria-label="Filter resources" data-filters hidden>
         <div class="directory-field">
           <label for="resource-search">Search resources</label>
-          <input type="search" id="resource-search" name="q" maxlength="150" placeholder="Try library or recycling">
+          <input type="search" id="resource-search" name="q" maxlength="150" placeholder="Try sewer bill or library">
         </div>
         <div class="directory-field">
           <label for="resource-category">Category</label>
@@ -88,6 +102,7 @@
             <option value="parks">Parks and recreation</option>
             <option value="safety">Health and safety</option>
             <option value="education">Schools and libraries</option>
+            <option value="community">Arts, history, and youth</option>
             <option value="transportation">Transportation</option>
           </select>
         </div>
@@ -103,12 +118,39 @@
         <noscript><p>The complete directory is below. Enable JavaScript to filter entries or save resources on this device.</p></noscript>
         <p class="directory-empty" data-empty hidden>No resources match these filters. Clear the filters or try a different search.</p>
         <ul class="resource-list" data-results>
-          <li class="resource-row" data-category="services" data-keywords="municipal public works roads pothole snow brush leaf collection stormwater trash garbage pickup">
+          <li class="resource-row" data-category="services" data-keywords="municipal public works roads pothole snow brush leaf collection stormwater">
             <article id="township">
               <p class="resource-tag">Township services</p>
               <h3>Concord Township offices</h3>
-              <p>Find municipal contacts, public works information, local notices, and guidance on township services.</p>
-              <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township <span aria-hidden="true">↗</span></a>
+              <p>Call <a href="tel:+16104598911">610-459-8911</a> for township departments and general questions. The township lists regular office hours as Monday through Friday, 8:30 a.m. to 4:30 p.m. Check for holiday hours before visiting.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/government/index.php">Concord Township Government <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="services" data-keywords="alert alerts notices subscribe closures updates sign up">
+            <article id="township-alerts">
+              <p class="resource-tag">Township services</p>
+              <h3>Township notifications</h3>
+              <p>To see which updates you can subscribe to, choose <strong>Receive Township Notifications</strong> from the shortcuts on the official township homepage.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Open the Township homepage <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="services" data-keywords="sewer utility bill bills payment water account how do i">
+            <article id="sewer-bill">
+              <p class="resource-tag">Township services</p>
+              <h3>Pay a sewer bill</h3>
+              <p>Open the Township website and choose <strong>How Do I</strong>, then <strong>Pay Sewer Bill</strong>. Have the account information from your bill handy.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Start at the official Township site <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="services" data-keywords="municipal issue service request maintenance pothole stormwater road traffic concern">
+            <article id="report-issue">
+              <p class="resource-tag">Township services</p>
+              <h3>Report a township issue</h3>
+              <p>For a nonemergency concern, use <strong>How Do I</strong> and select <strong>Report</strong> on the Township website. Note the location and when you noticed the issue so staff can follow up.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Open the Township’s site to report an issue <span aria-hidden="true">↗</span></a>
               <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
             </article>
           </li>
@@ -116,8 +158,17 @@
             <article id="permits">
               <p class="resource-tag">Township services</p>
               <h3>Building and zoning</h3>
-              <p>Before starting a home project, check the township site for permit instructions, forms, and the correct office to contact.</p>
-              <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township <span aria-hidden="true">↗</span></a>
+              <p>Before starting a home project, check <strong>Obtaining Permits</strong> and <strong>Forms, Applications &amp; Fee Schedules</strong> on the Township’s Doing Business page. Ask the Township which requirements apply to your address.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/doing_business/index.php">Township forms and permit instructions <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="services" data-keywords="trash garbage pickup recycling waste hauler collection bulk furniture curbside schedule">
+            <article id="trash-pickup">
+              <p class="resource-tag">Township services</p>
+              <h3>Household trash pickup</h3>
+              <p>Ask the Township which collection arrangements apply to your address. Check with your collector for pickup days, accepted items, and holiday schedule changes.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township contact information <span aria-hidden="true">↗</span></a>
               <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
             </article>
           </li>
@@ -166,6 +217,15 @@
               <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
             </article>
           </li>
+          <li class="resource-row" data-category="parks" data-keywords="newlin grist mill milling historic history outdoors trails nature local attraction">
+            <article id="newlin-grist-mill">
+              <p class="resource-tag">Parks and recreation</p>
+              <h3>Newlin Grist Mill</h3>
+              <p>For a visit to the historic mill, check the operator’s site for tour information, trail conditions, and public programs.</p>
+              <a class="directory-link" href="https://newlingristmill.org/">Plan a visit with Newlin Grist Mill <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
           <li class="resource-row" data-category="parks" data-keywords="state park ridley creek hiking biking picnic fishing trails outdoors">
             <article id="ridley-creek">
               <p class="resource-tag">Parks and recreation</p>
@@ -196,8 +256,8 @@
           <li class="resource-row" data-category="education" data-keywords="library books reading ebooks computers print programs story time children rachel kohl">
             <article id="libraries">
               <p class="resource-tag">Schools and libraries</p>
-              <h3>Local libraries</h3>
-              <p>Use the county library network to find Rachel Kohl Community Library, search the catalog, and see digital services.</p>
+              <h3>Rachel Kohl Community Library</h3>
+              <p>Find Rachel Kohl Community Library through the county library network. Check branch hours, search the catalog, and look for upcoming library programs.</p>
               <a class="directory-link" href="https://www.delcolibraries.org/">Delaware County Libraries <span aria-hidden="true">↗</span></a>
               <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
             </article>
@@ -208,6 +268,33 @@
               <h3>Garnet Valley School District</h3>
               <p>Find student registration information, school contacts, academic calendars, and board information.</p>
               <a class="directory-link" href="https://www.garnetvalley.org/">Garnet Valley School District <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="community" data-keywords="brandywine byc sports athletics children teens club youth after school recreation">
+            <article id="brandywine-youth-club">
+              <p class="resource-tag">Arts, history, and youth</p>
+              <h3>Brandywine Youth Club</h3>
+              <p>Find youth sports and check registration dates and age groups with the club. The Township homepage lists Brandywine Youth Club under <strong>Areas of Interest</strong>.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Find Brandywine Youth Club on the Township site <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="community" data-keywords="darlington arts center local art culture music classes dance theater theatre visual workshops">
+            <article id="darlington-arts-center">
+              <p class="resource-tag">Arts, history, and youth</p>
+              <h3>Darlington Arts Center</h3>
+              <p>Look up current arts classes and programs. Follow the Darlington Arts Center link under <strong>Areas of Interest</strong> on the Township homepage for the center’s information.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Find Darlington Arts Center on the Township site <span aria-hidden="true">↗</span></a>
+              <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
+            </article>
+          </li>
+          <li class="resource-row" data-category="community" data-keywords="historic historical preservation heritage local history archives attractions">
+            <article id="historic-concord">
+              <p class="resource-tag">Arts, history, and youth</p>
+              <h3>Historic Concord</h3>
+              <p>Start with <strong>Historic Concord</strong> under <strong>Areas of Interest</strong> on the Township homepage to explore local history.</p>
+              <a class="directory-link" href="https://www.townshipofconcord.com/">Find Historic Concord on the Township site <span aria-hidden="true">↗</span></a>
               <button class="resource-save" type="button" aria-pressed="false" hidden><span aria-hidden="true" class="save-mark">✓</span>Save</button>
             </article>
           </li>
@@ -253,10 +340,12 @@
         <a href="resources.html" aria-current="page">Resources</a>
         <a href="events.html">Events</a>
         <a href="guides.html">Resident guides</a>
+        <a href="news.html">Township updates</a>
         <a href="about.html">Sources &amp; project notes</a>
       </nav>
       <div class="footer-official">
         <a href="https://www.townshipofconcord.com/">Official Township site <svg class="link-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <a href="tel:+16104598911">Township office · 610-459-8911</a>
         <small>Independent student prototype</small>
       </div>
     </div>

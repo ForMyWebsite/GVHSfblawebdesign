@@ -8,12 +8,12 @@ Concord Together is an independent community resource website prototype for Conc
 2. Open a terminal in the repository and run:
 
    ```sh
-   python3 -m http.server 3000 --bind 0.0.0.0
+   python3 -m http.server 8080 --bind 0.0.0.0
    ```
 
-3. In the **Ports** tab, open the forwarded port **3000** in a browser. Keep the terminal running while using the site. Press **Ctrl+C** to stop it.
+3. In the **Ports** tab, open port **8080** in a browser. If it is missing, choose **Forward a Port** and enter **8080**. Keep the terminal running while using the site. Press **Ctrl+C** to stop it.
 
-The same command runs the site locally from the repository folder. Open `http://localhost:3000` on the same device. Python 3 is the only server requirement.
+The same command runs the site locally from the repository folder. Open `http://localhost:8080` on the same device. Python 3 is the only server requirement.
 
 ## Pages and interactions
 
@@ -21,7 +21,8 @@ The same command runs the site locally from the repository folder. Open `http://
 | --- | --- |
 | **Home** | Puts township meetings and community calendars near the top, with direct paths to common services and the moving checklist. |
 | **Resources** | Search or filter by category, follow a provider link, or save useful resources to the current browser. |
-| **Events** | Leads with the official township site, then filters organizer calendars for meetings, schools, libraries, and recreation. |
+| **Events** | Browse a dated month calendar and filter upcoming listings recorded from the township homepage. Follow organizer links for changes and dates beyond the snapshot. |
+| **Township updates** | Find the township’s open space, budget, and audit announcements and the public records behind them. |
 | **Government** | Connects residents with council meetings, boards, public records, and elections. |
 | **Doing Business** | Helps businesses find verified contacts for permits, zoning, and registration. |
 | **Resident guides** | Walks through moving, finding help, visiting parks, and participating in local government. |
@@ -61,13 +62,17 @@ Collect evidence about the test conditions, including date, browser, viewport, a
 
 ## Prototype verification
 
-All seven pages loaded in Chromium at 1440 × 1000, 834 × 1112, 390 × 844, and 320 × 720 without horizontal overflow or failed local requests. To verify the interaction flows, the checks submitted the homepage search, filtered the directory and calendar, saved and reopened a resource, expanded a planning tip, and used the mobile menu and keyboard skip link. The hero was tested for muted autoplay, manual play and pause, and the still frame under reduced motion. With JavaScript disabled, navigation and directory listings remained readable.
+All eight pages loaded in Chromium at 1440 × 1000, 834 × 1112, 390 × 844, and 320 × 720 without horizontal overflow or failed local requests. To verify the interaction flows, the checks submitted the homepage search, filtered the directory and calendar by topic and date, navigated the event archive, saved and reopened a resource, and used the mobile menu and keyboard skip link. The hero was tested for muted autoplay, manual play and pause, and the still frame under reduced motion. The homepage and Government banner were also checked for scroll-driven depth and its reduced-motion fallback. With JavaScript disabled, navigation and directory listings remained readable.
 
-Automated axe checks at 1440 and 390 pixels wide reported zero violations for the selected WCAG A and AA rules on all seven pages. These checks used viewport emulation in one browser. The evaluation targets above call for testing on physical devices and collecting field data after deployment.
+Automated axe checks at 1440 and 390 pixels wide reported zero violations for the selected WCAG A and AA rules on all eight pages. These checks used viewport emulation in one browser. The evaluation targets above call for testing on physical devices and collecting field data after deployment.
 
 ## Banner media
 
-The animated banner and poster feature a generated regional landscape. See the [media credits](about.html#media) for its origin. To use authentic township footage, replace `assets/concord-aerial.mp4` and `assets/concord-poster.webp` after obtaining a copy suitable for reuse, then update the banner label and media credit. Use a silent or muted clip so the page opens quietly and check play, pause, and reduced-motion behavior afterward.
+The banner and landscape photos come from the township website as shown in the supplied November 29, 2026 screen recording. The banner animates a cropped aerial still and plays silently. The original recording stays outside the repository. Scroll-driven image movement is available in supporting browsers and disabled when reduced motion is requested. See the [media credits](about.html#media).
+
+## Calendar and news sources
+
+The November 29, 2026 township recording supplies the first six dated listings and three township headlines. Event times, locations, and changes come from the organizer. The calendar is a maintained snapshot, so review the official schedules before each demonstration and update the dated entries in `events.html` when verified details change.
 
 ## Offline demonstration
 

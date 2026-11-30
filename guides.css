@@ -124,6 +124,13 @@
   font-size: 1.08rem;
 }
 
+@media (min-width: 701px) and (min-height: 580px) {
+  .guide-layout > aside {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
 @media (max-width: 700px) {
   .guide-layout {
     grid-template-columns: minmax(0, 1fr);
