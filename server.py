@@ -57,6 +57,63 @@ EVENT_LISTINGS = (
      "conditional use application for Concord Acquisition, LLC. This room follows that application "
      "and any confirmed hearing updates. Venue, time, and application materials are not listed here."),
 )
+# Calendar observances and discussion dates are separate from verified listings
+# and organizer submissions. They do not supply an appointment time or venue.
+ADDITIONAL_ROOM_LISTINGS = (
+    ("hanukkah", "Hanukkah begins", "2026-12-04",
+     "Hanukkah begins on the evening of December 4. This calendar entry marks the start of the "
+     "eight-night Jewish observance. Use the room to share confirmed local programs or talk about "
+     "ways to observe the holiday.",
+     "observance", ""),
+    ("winter-reading-planning", "Winter reading visit planning", "2026-12-10",
+     "Discuss an independent winter reading visit to Rachel Kohl Community Library. Use Resident "
+     "Services to find the branch listing, then check hours and the catalog before traveling. "
+     "December 10 is an online discussion date for sharing visit ideas.",
+     "community-planning",
+     "Check the branch entrance, accessible parking, and available reading formats if needed."),
+    ("winter-trail-planning", "Winter trail walk planning", "2026-12-13",
+     "Compare routes for a winter visit to a Concord-area park or trail. Before visiting on your own, "
+     "check public opening hours, daylight, and trail or weather advisories. Use this online planning "
+     "date to share route ideas and current conditions.",
+     "community-planning",
+     "Look for public information about parking, accessible routes, trail surface, and restrooms."),
+    ("winter-donation-planning", "Winter donation drive planning", "2026-12-16",
+     "Discuss whether a neighborhood collection would help a local support organization. Check what "
+     "items an organization is currently accepting before arranging a drive. Use this planning room "
+     "to compare needs, potential partners, and drop-off requirements.",
+     "community-planning",
+     "For any future collection, plan a way to participate that does not require carrying heavy items."),
+    ("local-history-visit-planning", "Local history visit planning", "2026-12-19",
+     "Gather ideas for an independent local history outing, such as a visit to Newlin Grist Mill. "
+     "Use its current visitor information for indoor access, tours, and trail conditions. This "
+     "online discussion is a place to compare options before deciding on a visit.",
+     "community-planning",
+     "Verify terrain, building access, restrooms, and any route differences before a visit."),
+    ("winter-access-planning", "Winter access planning", "2026-12-22",
+     "Discuss what would make community activities easier to reach in winter. Topics can include "
+     "daylight, transit schedules, entrances, or step-free routes. The December 22 online "
+     "discussion gathers suggestions for future activities.",
+     "community-planning",
+     "Share general accessibility suggestions; keep personal access requests between you and the event host."),
+    ("christmas-day", "Christmas Day", "2026-12-25",
+     "This calendar entry marks Christmas Day on December 25. If you plan to visit a public "
+     "facility or use transit, check the service's holiday schedule before leaving.",
+     "observance", ""),
+    ("kwanzaa-begins", "Kwanzaa begins", "2026-12-26",
+     "Kwanzaa begins on December 26 and continues through January 1. Neighbors can use this "
+     "observance room to share learning resources and confirmed local programs.",
+     "observance", ""),
+    ("year-end-community-planning", "Year-end community planning", "2026-12-28",
+     "Share what worked in local activities this year and which improvements would matter next year. "
+     "Examples include easier ways to find programs, different start times, or clearer directions. "
+     "The December 28 date is for an online discussion.",
+     "community-planning",
+     "Include ideas for people who cannot attend at the same time or cannot get to the same venue."),
+    ("new-years-eve", "New Year's Eve", "2026-12-31",
+     "This calendar entry marks the end of the year on December 31. Check the organizer's own "
+     "listing for timing, transit, and admission before visiting any separately scheduled celebration.",
+     "observance", ""),
+)
 ROOM_GUIDES = {
     "council-public-meeting": (
         "The public Council meeting is listed for December 1. The available listing does not "
@@ -86,6 +143,56 @@ ROOM_GUIDES = {
         "The December 8 hearing continues the conditional use application for Concord Acquisition, LLC.",
         "What information about attending or following the continued hearing would help?",
         "This thread is for questions about the named application and confirmed hearing updates.",
+    ),
+    "hanukkah": (
+        "Hanukkah starts on the evening of December 4. Use this room to share confirmed public programs and learning resources.",
+        "What local learning resources about the holiday would you recommend?",
+        "If you know of a public program, share its date and an organizer source that others can check.",
+    ),
+    "winter-reading-planning": (
+        "This is a reading visit planning discussion. Check branch hours before making a library trip.",
+        "Which books would make a good winter reading list for different age groups?",
+        "What information would help you plan the visit: parking, accessible formats, or branch hours?",
+    ),
+    "winter-trail-planning": (
+        "Check current park rules and trail conditions before making an independent visit.",
+        "Which publicly accessible trails have a surface that works for a winter visit?",
+        "What would make a route easier to use, such as a shorter option or a nearby restroom?",
+    ),
+    "winter-donation-planning": (
+        "Check an organization's needs and preferred drop-off arrangements before collecting supplies.",
+        "Which local organization publishes a current list of the supplies it needs?",
+        "How could someone take part without having to transport a box of donated items?",
+    ),
+    "local-history-visit-planning": (
+        "Use current visitor information to check admission, hours, and tour availability.",
+        "What Concord landmark would you like a first-time visitor to learn about?",
+        "Which visitor details should a local-history guide make easiest to find?",
+    ),
+    "winter-access-planning": (
+        "Join the online discussion to share winter access ideas for future community activities.",
+        "Where are entrances, transit connections, or public routes hardest to understand in winter?",
+        "What change would make a winter activity easier to join when daylight is limited?",
+    ),
+    "christmas-day": (
+        "Christmas Day is December 25. Check individual holiday schedules rather than assuming a location is open.",
+        "If you have confirmed public hours for a community service, where can others verify them?",
+        "What information would help someone plan around a reduced holiday transit schedule?",
+    ),
+    "kwanzaa-begins": (
+        "Kwanzaa runs from December 26 to January 1. Look to an organizer's listing for details of any local ceremony.",
+        "What public learning resource would help a neighbor understand the observance?",
+        "Have you seen a confirmed public program? Share its organizer and details if they are available.",
+    ),
+    "year-end-community-planning": (
+        "Use this online discussion to suggest improvements for next year.",
+        "Which past activity was easiest to participate in, and what made it work?",
+        "Which change should come first next year: schedule information, directions, or more accessible formats?",
+    ),
+    "new-years-eve": (
+        "December 31 marks New Year's Eve. Confirm any celebration details with its organizer.",
+        "What details do you look for when checking an organizer's New Year's Eve listing?",
+        "If you find a confirmed activity, what transport or access information would help others plan a visit?",
     ),
 }
 DEFAULT_ROOM_GUIDE = (
@@ -204,11 +311,19 @@ class CommunityServer(ThreadingHTTPServer):
                 db.execute("ALTER TABLE messages ADD COLUMN affiliation TEXT NOT NULL DEFAULT ''")
             if "public" not in message_columns:
                 db.execute("ALTER TABLE messages ADD COLUMN public INTEGER NOT NULL DEFAULT 0")
+            seeded_at = timestamp()
+            entries = [
+                (slug, title, day, description, "township-listing", "")
+                for slug, title, day, description in EVENT_LISTINGS
+            ] + list(ADDITIONAL_ROOM_LISTINGS)
             db.executemany("""
-                INSERT INTO events (id, title, date, description, status, source, createdAt)
-                VALUES (?, ?, ?, ?, 'approved', 'township-listing', ?)
-                ON CONFLICT(id) DO UPDATE SET description = excluded.description WHERE events.source = 'township-listing'
-            """, ((slug, title, day, text, timestamp()) for slug, title, day, text in EVENT_LISTINGS))
+                INSERT INTO events (id, title, date, description, source, accessibility, createdAt, status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, 'approved')
+                ON CONFLICT(id) DO UPDATE SET
+                    description = excluded.description, accessibility = excluded.accessibility
+                WHERE events.source = excluded.source
+            """, ((*entry, seeded_at) for entry in entries))
+
         super().__init__(address, Handler)
 
     def connect(self):
@@ -540,6 +655,9 @@ class Handler(SimpleHTTPRequestHandler):
             result["memberCount"] = event["memberCount"] if "memberCount" in event.keys() else db.execute(
                 "SELECT COUNT(*) FROM members WHERE event = ?", (event["id"],)
             ).fetchone()[0]
+            # An illustrative room size is separate from saved membership and never creates member records.
+            digest = hashlib.sha256(event["id"].encode()).digest()
+            result["scenarioMemberCount"] = 31 + int.from_bytes(digest[:2], "big") % 51
         return result
 
     def submit_proposal(self, db, body):

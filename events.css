@@ -203,7 +203,18 @@
   scroll-margin-block: 1rem;
 }
 
-.dated-event:last-child { border-block-end: 1px solid var(--line); }
+[data-dated-list]:has(> .dated-event:not([hidden])) { border-block-end: 1px solid var(--line); }
+
+.dated-event > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dated-pending-badge {
+  align-self: flex-start;
+  flex: none;
+}
 
 .dated-event:target {
   background: var(--white);
@@ -257,41 +268,7 @@
   margin-block: .75rem 1rem;
 }
 
-.personal-event-form,
-.personal-agenda,
-.community-agenda,
-.proposal-agenda { margin-block: 1rem; }
-
-.community-agenda h4,
-.proposal-agenda h4 {
-  margin: 0 0 .45rem;
-  font: 700 1.2rem/1.2 var(--serif);
-}
-
-.agenda-room {
-  padding-block: .7rem;
-  border-block-start: 1px solid var(--line);
-}
-
-.agenda-room h5 {
-  margin: 0 0 .1rem;
-  font: 700 1.05rem/1.3 var(--serif);
-  overflow-wrap: anywhere;
-}
-
-.agenda-room time, .agenda-room p {
-  color: var(--muted);
-  font-size: .82rem;
-}
-
-.agenda-room p { margin: 0; overflow-wrap: anywhere; }
-
-.agenda-proposal {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: .65rem;
-}
+.personal-event-form, .personal-agenda { margin-block: 1rem; }
 
 .personal-event-form {
   padding: clamp(.75rem, 2vw, 1.1rem);

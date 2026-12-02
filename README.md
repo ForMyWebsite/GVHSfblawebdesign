@@ -26,7 +26,7 @@ export CONCORD_BOARD_KEY
 python3 server.py --port 8080
 ```
 
-In a separate browser profile, open the private Codespaces port address followed by `/events.html#review=YOUR_REVIEWER_KEY`. Use a URL-safe key made of letters, numbers, dashes, and underscores. The hub exchanges the key for reviewer access and clears it from the address bar. Keep that link private. Residents submit proposals from a calendar date or from Event rooms and see a labeled request on their own calendar while it is in review. Reviewers can ask questions or approve and publish an event. Residents can join published rooms with a display name to send their own messages. Room member counts reflect joined profiles.
+In a separate browser profile, open the private Codespaces port address followed by `/events.html#review=YOUR_REVIEWER_KEY`. Use a URL-safe key made of letters, numbers, dashes, and underscores. The hub exchanges the key for reviewer access and clears it from the address bar. Keep that link private. Residents submit proposals from a calendar date or from Event rooms and see a pending request in date order on their own agenda. Reviewers can ask questions or approve and publish an event. Residents can join published rooms with a display name to send their own messages. Rooms display a planning membership figure and a separate count of joined profiles.
 
 The queue and rooms are shared by browsers connected to this server. Proposals and the host contact information stay visible to the submitter and reviewers. The hub’s review queue is independent of municipal approvals.
 
@@ -84,7 +84,7 @@ Use `assets/media/home/home-banner.mp4` for the original clip. An existing `asse
 
 ## Calendar and news sources
 
-The November 29, 2026 township recording supplies the first six dated listings and three township headlines. Event times, locations, and changes come from the organizer. The recorded events are a dated snapshot. Add current information through the event room or update the dated entries when independently verified.
+The November 29, 2026 township recording supplies six dated listings and three township headlines. Later December entries include labeled observances and community planning ideas. The event rooms explain what each entry is and which details attendees still need to confirm. Add organizer updates through Announcements or update the calendar when new details are verified.
 
 ## Running offline
 

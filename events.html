@@ -186,28 +186,16 @@
                 </li>
               </ul>
               <p class="dated-empty" data-dated-empty hidden></p>
-              <section class="community-agenda" data-community-agenda aria-labelledby="community-agenda-title" hidden>
-                <h4 id="community-agenda-title">Community events</h4>
-                <ul class="dated-list" data-community-list></ul>
-              </section>
-              <template data-community-event-template>
-                <li class="agenda-room">
-                  <h5 data-agenda-room-title></h5>
-                  <time data-agenda-room-date></time>
-                  <p data-agenda-room-location hidden></p>
-                </li>
-              </template>
-              <section class="proposal-agenda" data-proposal-agenda aria-labelledby="proposal-agenda-title" hidden>
-                <h4 id="proposal-agenda-title">Your pending event requests</h4>
-                <ul class="dated-list" data-proposal-list></ul>
-              </section>
-              <template data-proposal-template>
-                <li class="agenda-room agenda-proposal">
+              <template data-dated-event-template>
+                <li class="dated-event">
+                  <time><span data-event-month></span><strong data-event-day></strong><span class="sr-only" data-event-year></span></time>
                   <div>
-                    <h5 data-agenda-proposal-title></h5>
-                    <time data-agenda-proposal-date></time>
+                    <p class="resource-tag" data-event-label></p>
+                    <h4 data-event-title></h4>
+                    <p class="dated-summary" data-event-description hidden></p>
+                    <p class="dated-source" data-event-details hidden></p>
                   </div>
-                  <span class="event-chip" data-agenda-proposal-status></span>
+                  <span class="event-chip dated-pending-badge" data-kind="pending" hidden>Pending</span>
                 </li>
               </template>
               <section class="personal-agenda" data-personal-agenda aria-labelledby="personal-agenda-title" hidden>

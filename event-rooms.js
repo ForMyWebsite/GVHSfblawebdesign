@@ -15,6 +15,19 @@
   const clockTime = new Intl.DateTimeFormat('en-US', {
     hour: 'numeric', minute: '2-digit', timeZone: 'UTC',
   });
+  const channels = {
+    announcement: { title: 'Announcements', description: 'Schedule changes, arrival details, and updates from the event team.' },
+    chat: { title: 'General chat', description: 'Ask about the event and talk with other attendees.' },
+  };
+  const relatedResources = {
+    'council-public-meeting': ['Government and public meetings', 'resources.html#government'],
+    'noise-ordinance-hearing': ['Government and public meetings', 'resources.html#government'],
+    'conditional-use-hearing': ['Government and public meetings', 'resources.html#government'],
+    'winter-reading-planning': ['Library resources', 'resources.html?category=education#browse-directory'],
+    'winter-trail-planning': ['Parks and trail resources', 'resources.html?category=parks#browse-directory'],
+    'winter-donation-planning': ['Local support organizations', 'resources.html?category=support#browse-directory'],
+    'local-history-visit-planning': ['Local parks and historic places', 'resources.html?category=parks#browse-directory'],
+  };
 
   let overview;
   let publishedRooms;
@@ -111,7 +124,13 @@
   }
 
   function statusLabel(event) {
-    if (event.source === 'township-listing') return 'Township listing';
+    const source = {
+      'township-listing': 'Township listing',
+      'organizer-listing': 'Organizer listing',
+      'community-planning': 'Planning idea',
+      observance: 'Observance',
+    }[event.source];
+    if (source) return source;
     return { pending: 'In review', approved: 'Approved', declined: 'Declined' }[event.status] || '';
   }
 
@@ -161,14 +180,15 @@
 
   async function loadOverview() {
     overview = await request('community');
-    const signature = JSON.stringify(overview.rooms.map(({ id, title, date, time }) => [id, title, date, time]));
+    const signature = JSON.stringify(overview.rooms.map(({ id, title, date, time, location, description, source }) =>
+      [id, title, date, time, location, description, source]));
     if (publishedRooms !== signature) {
       document.dispatchEvent(new CustomEvent('concord:community-rooms', { detail: overview.rooms }));
       publishedRooms = signature;
     }
-    const proposals = overview.proposals.filter(event => event.isOwn).map(({ id, title, date, time, status }) => ({
-      id, title, date, time, status,
-    }));
+    const proposals = overview.proposals.filter(event => event.isOwn).map(
+      ({ id, title, date, time, status, description, location }) => ({ id, title, date, time, status, description, location }),
+    );
     const proposalSignature = JSON.stringify(proposals);
     if (ownProposals !== proposalSignature) {
       document.dispatchEvent(new CustomEvent('concord:community-proposals', { detail: proposals }));
@@ -234,10 +254,8 @@
   function addFact(list, label, value) {
     if (!value) return;
     const item = element('div');
-    const detail = element('dd', '', value);
-    item.append(element('dt', '', label), detail);
+    item.append(element('dt', '', label), element('dd', '', value));
     list.append(item);
-    return detail;
   }
 
   function eventFacts(event, privateProposal) {
@@ -252,10 +270,28 @@
     if (privateProposal) addFact(facts, 'Private contact', event.contact);
     addFact(facts, 'Accessibility and attendance', event.accessibility);
     details.append(element('h4', '', 'Event details'), facts);
-    if (!privateProposal) {
-      addFact(facts, 'Room members', String(event.memberCount ?? 0)).className = 'room-member-count';
+    const related = relatedResources[event.id];
+    if (related) {
+      const link = element('a', 'text-link room-resource', related[0]);
+      link.href = related[1];
+      details.append(link);
     }
     return details;
+  }
+
+  function membership(event) {
+    const facts = element('div', 'room-membership');
+    if (event.scenarioMemberCount > 30) {
+      facts.append(element('span', 'room-planning-count', event.scenarioMemberCount + ' members · Planning count'));
+    }
+    const count = element('span', 'room-member-count');
+    updateMemberCount(count, event.memberCount);
+    facts.append(count);
+    return facts;
+  }
+
+  function updateMemberCount(element, count = 0) {
+    if (element) element.textContent = count + (count === 1 ? ' profile joined' : ' profiles joined');
   }
 
   function renderMessages(messages) {
@@ -275,6 +311,12 @@
     }
     for (const post of filtered) {
       const row = element('li', post.mine ? 'room-message room-message-mine' : 'room-message');
+      if (post.channel !== 'announcement') {
+        const initial = Array.from(post.author.trim())[0]?.toUpperCase() || '•';
+        const avatar = element('span', 'message-avatar', initial);
+        avatar.setAttribute('aria-hidden', 'true');
+        row.append(avatar);
+      }
       const bubble = element('div', 'message-bubble');
       const meta = element('div', 'message-meta');
       meta.append(element('strong', '', post.author));
@@ -297,12 +339,11 @@
     if (atEnd) list.scrollTop = list.scrollHeight;
   }
 
-  function renderDetail(route, data) {
+  function renderDetail(route, { event, messages }) {
     const isProposal = route.type === 'proposal';
     const sameConversation = current?.route.id === route.id && current.route.type === route.type && current.channel === thread;
     const draft = sameConversation ? screen.querySelector('[name="text"]')?.value : '';
-    current = { route, channel: thread, ...data };
-    const { event, messages } = data;
+    current = { route, channel: thread, event, messages };
 
     const back = element('a', 'room-back', isProposal ? '← All proposals' : '← All public rooms');
     back.href = '#event-rooms';
@@ -313,50 +354,59 @@
     title.id = route.type + '-' + route.id;
     title.tabIndex = -1;
     head.append(element('span', 'room-status', statusLabel(event)), title);
+    const titleTools = element('div', 'room-title-tools');
+    if (!isProposal) {
+      titleTools.append(membership(event));
+      if (!event.joined) titleTools.append(button('Join event room', 'join', true));
+      else titleTools.append(element('span', 'room-joined', 'Joined'));
+      head.append(titleTools);
+    }
 
     const description = element('section', 'room-overview');
     description.append(element('h4', '', 'About this event'), element('p', '', event.description));
 
     const columns = element('div', 'room-columns');
-    columns.append(eventFacts(event, isProposal));
     const conversation = element('section', 'room-conversation');
     conversation.setAttribute('aria-label', isProposal ? 'Private board conversation' : 'Event room conversation');
+    const roomHeader = element('header', 'room-conversation-heading');
     if (isProposal) {
-      conversation.append(element('h4', '', 'Board conversation'));
-      conversation.append(element('p', 'room-context', 'Visible to the submitter and board reviewers.'));
+      roomHeader.append(
+        element('h4', '', 'Board conversation'),
+        element('p', 'room-context', 'Visible to the submitter and board reviewers.'),
+      );
       const decisionActions = element('div', 'decision-actions');
       if (overview.session.isBoard && event.status === 'pending') {
         decisionActions.append(button('Approve and publish', 'approve', true), button('Decline proposal', 'decline'));
-        conversation.append(decisionActions);
+        roomHeader.append(decisionActions);
       }
       if (event.status === 'approved') {
         const published = element('a', 'text-link', 'Open published event room');
         published.href = '#room-' + event.id;
-        conversation.append(published);
+        roomHeader.append(published);
       }
-    } else {
-      const roomHeader = element('div', 'room-conversation-heading');
-      const introduction = element('div');
-      introduction.append(element('h4', '', 'Event conversation'));
-      if (!event.joined) {
-        introduction.append(element('p', 'room-context', 'Read announcements and public messages. Join the room to send a message.'));
-        roomHeader.append(introduction, button('Join event room', 'join', true));
-      } else roomHeader.append(introduction);
       conversation.append(roomHeader);
-      const channels = element('div', 'room-tabs room-channels');
-      channels.setAttribute('role', 'group');
-      channels.setAttribute('aria-label', 'Event room channels');
-      channels.append(
-        selectButton('Announcements', 'announcement', thread === 'announcement'),
-        selectButton('General chat', 'chat', thread === 'chat'),
+    } else {
+      const channelControls = element('div', 'room-channels');
+      channelControls.setAttribute('role', 'group');
+      channelControls.setAttribute('aria-label', 'Event room channels');
+      for (const [id, channel] of Object.entries(channels)) {
+        const control = selectButton(channel.title, id, thread === id);
+        control.setAttribute('aria-controls', 'room-channel-panel');
+        channelControls.append(control);
+      }
+      roomHeader.append(
+        element('h4', '', channels[thread].title),
+        element('p', 'room-context', channels[thread].description),
       );
-      conversation.append(channels);
+      conversation.append(channelControls, roomHeader);
     }
 
     const isAnnouncement = !isProposal && thread === 'announcement';
     const messagesList = element('ol', isAnnouncement ? 'room-messages room-announcements' : 'room-messages');
+    if (!isProposal) messagesList.id = 'room-channel-panel';
     messagesList.setAttribute('aria-live', 'polite');
     messagesList.setAttribute('aria-label', isProposal ? 'Board replies' : isAnnouncement ? 'Announcements' : 'General chat');
+    messagesList.tabIndex = 0;
     conversation.append(messagesList);
     if (isProposal || (event.joined && (!isAnnouncement || event.canAnnounce))) {
       if (!overview.session.hasProfile) {
@@ -387,9 +437,13 @@
         composer.append(textLabel, visibility, input, bottom);
         conversation.append(composer);
       }
+    } else if (!event.joined) {
+      conversation.append(element('p', 'room-read-only', 'You’re reading the public channel. Join the room to send messages in General chat.'));
+    } else if (isAnnouncement) {
+      conversation.append(element('p', 'room-read-only', 'The event host and reviewers can post updates here.'));
     }
 
-    columns.append(conversation);
+    columns.append(conversation, eventFacts(event, isProposal));
     screen.replaceChildren(back, head, description, columns);
     renderMessages(messages);
   }
@@ -408,6 +462,7 @@
     try {
       const data = await request(routePath(route));
       if (requested !== location.hash) return;
+      if (current?.route.id !== route.id) thread = 'announcement';
       renderDetail(route, data);
       document.getElementById(route.type + '-' + route.id)?.focus({ preventScroll: true });
     } catch (error) {
@@ -613,8 +668,7 @@
         else {
           current.messages = data.messages;
           current.event = data.event;
-          const count = screen.querySelector('.room-member-count');
-          if (count) count.textContent = String(data.event.memberCount ?? 0);
+          updateMemberCount(screen.querySelector('.room-member-count'), data.event.memberCount);
           renderMessages(data.messages);
         }
       } else {

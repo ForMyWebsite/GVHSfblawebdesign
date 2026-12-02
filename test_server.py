@@ -92,6 +92,8 @@ class CommunityTest(unittest.TestCase):
         self.request(self.board, proposal + "/decision", {"decision": "declined"}, status=409)
         approved = self.request(self.neighbor, room)
         self.assertNotIn("contact", approved["event"])
+        self.assertGreater(approved["event"]["scenarioMemberCount"], 30)
+        self.assertEqual(approved["event"]["memberCount"], 0)
         self.assertTrue(approved["messages"])
         self.assertTrue(all(message["isGuide"] and message["createdAt"] is None
                             for message in approved["messages"]))
@@ -107,6 +109,7 @@ class CommunityTest(unittest.TestCase):
         self.request(self.neighbor, room + "/messages", {"text": "New time", "channel": "announcement"}, status=403)
         joined = self.request(self.owner, room + "/join", {})["event"]
         self.assertEqual(joined["memberCount"], 2)
+        self.assertEqual(joined["scenarioMemberCount"], approved["event"]["scenarioMemberCount"])
         self.request(self.owner, room + "/messages", {
             "text": "Bring gloves.", "channel": "announcement", "visibility": "public",
         }, status=201)
@@ -147,11 +150,25 @@ class CommunityTest(unittest.TestCase):
         self.request(self.owner, proposal + "/messages", {"text": "Forbidden"},
                      status=403, headers={"Sec-Fetch-Site": "cross-site"})
         rooms = self.request(self.neighbor, "/api/community")["rooms"]
-        self.assertEqual({room["id"] for room in rooms}, {
+        self.assertEqual({room["id"] for room in rooms if room["source"] == "township-listing"}, {
             "council-public-meeting", "noise-ordinance-hearing", "concord-holiday-celebration",
             "miss-brooke-music", "conditional-use-hearing",
         })
-        self.assertTrue(all(room["source"] == "township-listing" and "contact" not in room for room in rooms))
+        self.assertTrue(all("contact" not in room and room["memberCount"] == 0 for room in rooms))
+        self.assertTrue(all(room["scenarioMemberCount"] > 30 for room in rooms))
+
+        later = [room for room in rooms if room["date"] > "2026-12-08"]
+        self.assertGreaterEqual(len(later), 8)
+        self.assertTrue(all(room["source"] in {"observance", "community-planning"} for room in later))
+        self.assertEqual(later[-1]["date"], "2026-12-31")
+        walk = self.request(self.neighbor, "/api/rooms/winter-trail-planning")
+        self.assertEqual(walk["event"]["source"], "community-planning")
+        self.assertFalse(walk["event"]["time"])
+        self.assertFalse(walk["event"]["location"])
+        self.assertIn("online planning", walk["event"]["description"])
+        self.assertTrue(all(message["isGuide"] and message["createdAt"] is None for message in walk["messages"]))
+        self.assertTrue(any("trail" in message["text"].lower() for message in walk["messages"]))
+
 
     def test_profile_required_and_persistent(self):
         visitor = build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))

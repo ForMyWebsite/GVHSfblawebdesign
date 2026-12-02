@@ -84,12 +84,41 @@
   overflow-wrap: anywhere;
 }
 .room-title .room-status { color: var(--bright); }
-.room-title h3 { margin-top: .4rem; }
+.room-title h3 {
+  margin: .35rem 0 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  line-height: 1.12;
+}
 .room-title :focus-visible { outline-color: var(--bright); }
+.room-title-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid color-mix(in srgb, var(--white) 38%, transparent);
+}
+.room-membership {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem 1rem;
+  font-size: .84rem;
+}
+.room-planning-count, .room-joined { font-weight: 750; }
+.room-member-count { color: var(--bright); }
+.room-title .button-primary {
+  background: var(--white);
+  color: var(--forest);
+}
+.room-title .button-primary:hover { background: var(--bright); }
 .room-columns {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
-  gap: clamp(1rem, 3vw, 2.2rem);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem);
+  gap: clamp(1rem, 2vw, 1.55rem);
 }
 .room-facts {
   align-self: start;
@@ -102,11 +131,10 @@
 .room-facts dl div { padding: .55rem 0; border-bottom: 1px solid var(--line); }
 .room-facts dt { font-size: .78rem; font-weight: 800; color: var(--muted); }
 .room-facts dd { margin: .16rem 0 0; font-size: .94rem; }
-.room-facts .room-member-count { font-weight: 750; }
+.room-resource { margin-top: .7rem; }
 .room-overview {
-  padding: .3rem 0 1.25rem;
-  margin: 0 0 1.25rem;
-  border-bottom: 1px solid var(--line);
+  padding: .35rem 0 0;
+  margin: 0 0 1.45rem;
 }
 .room-overview h4 { font: 780 1.3rem/1.25 var(--heading); margin: .25rem 0 .45rem; }
 .room-overview p {
@@ -117,35 +145,76 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.room-conversation { min-width: 0; }
-.room-conversation h4, .room-facts h4 { font: 780 1.08rem/1.25 var(--heading); margin: 0 0 .45rem; }
-.room-conversation-heading {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: start;
-  gap: .45rem 1rem;
-  margin-bottom: .7rem;
+.room-conversation {
+  min-width: 0;
+  display: grid;
+  border: 1px solid var(--line);
+  background: var(--white);
 }
+.room-facts h4 { font: 780 1.08rem/1.25 var(--heading); margin: 0 0 .45rem; }
+.room-channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .35rem;
+  padding: .5rem;
+  background: var(--forest);
+}
+.room-channels .button {
+  justify-content: center;
+  min-height: 3.15rem;
+  padding: .55rem .45rem;
+  border: 2px solid transparent;
+  border-radius: .18rem;
+  background: transparent;
+  color: var(--white);
+  font-size: clamp(.875rem, 1.3vw, 1.05rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.room-channels .button:hover { border-color: var(--bright); }
+.room-channels .button:focus-visible { outline-color: var(--bright); }
+.room-channels .button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.room-conversation-heading {
+  padding: .8rem clamp(.75rem, 2vw, 1.2rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.room-conversation-heading h4 { font: 780 clamp(1.2rem, 2vw, 1.48rem)/1.25 var(--heading); margin: 0 0 .25rem; }
 .room-conversation-heading .room-context { margin: 0; }
+.room-conversation-heading .text-link { display: inline-block; margin-top: .55rem; }
 .decision-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin: .9rem 0; }
 .room-messages {
   display: flex;
   flex-direction: column;
-  gap: .65rem;
-  max-height: 28rem;
+  gap: .8rem;
+  min-height: 13rem;
+  max-height: clamp(17rem, 50vh, 32rem);
   overflow: auto;
-  padding: .8rem .2rem 0;
+  padding: 1rem clamp(.65rem, 2vw, 1.2rem);
   scrollbar-gutter: stable;
 }
+.room-messages:focus-visible { outline-offset: -3px; }
 .room-message {
   display: flex;
-  justify-content: flex-start;
+  align-items: start;
+  gap: .5rem;
   overflow-wrap: anywhere;
 }
-.room-message-mine { justify-content: flex-end; }
+.room-message-mine { flex-direction: row-reverse; }
+.message-avatar {
+  display: grid;
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--forest);
+  font-size: .78rem;
+  font-weight: 800;
+}
 .message-bubble {
-  max-width: min(100%, 32rem);
+  min-width: 0;
+  max-width: 35rem;
   width: fit-content;
   padding: .6rem .85rem;
   border: 1px solid var(--line);
@@ -160,8 +229,10 @@
 .room-announcements .message-bubble {
   width: 100%;
   max-width: none;
-  border-inline-start: 3px solid var(--moss);
-  border-radius: .2rem;
+  padding: .85rem 1rem;
+  border-inline-start: 4px solid var(--brick);
+  border-radius: 0 .2rem .2rem 0;
+  background: var(--paper);
 }
 .message-bubble p { margin: .25rem 0; white-space: pre-wrap; }
 .message-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; }
@@ -174,7 +245,14 @@
   font-size: .72rem;
   font-weight: 800;
 }
-.room-composer { margin-top: 1rem; }
+.room-composer, .room-read-only {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  padding: .85rem clamp(.75rem, 2vw, 1.2rem);
+  margin: 0;
+}
+.room-read-only { color: var(--muted); font-size: .87rem; }
+.room-conversation > .button { justify-self: start; margin: .75rem; }
 .composer-visibility { margin: 0 0 .45rem; color: var(--muted); font-size: .82rem; }
 .room-composer textarea, .proposal-dialog :is(input, textarea) {
   display: block;
@@ -213,8 +291,9 @@
 .proposal-wide, .proposal-dialog [data-proposal-form] > button { grid-column: 1 / -1; }
 .proposal-dialog [data-proposal-form] > button { justify-self: start; }
 .proposal-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-@media (max-width: 54rem) {
+@media (max-width: 67rem) {
   .room-columns { grid-template-columns: minmax(0, 1fr); }
+  .room-facts dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .2rem 1rem; }
 }
 @media (max-width: 36rem) {
   .room-row-link { grid-template-columns: auto minmax(0, 1fr); }
