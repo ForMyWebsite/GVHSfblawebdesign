@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="directory.css">
   <link rel="stylesheet" href="events.css">
+  <link rel="stylesheet" href="event-rooms.css">
   <script defer src="site.js"></script>
   <script defer src="directory.js"></script>
   <script defer src="calendar.js"></script>
+  <script defer src="event-rooms.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,15 +44,15 @@
       <nav class="section-navigation" aria-label="Calendar sections">
         <a href="#upcoming">Township calendar</a>
         <a href="#event-sources">Organizer calendars</a>
-        <a href="#planning">Before you go</a>
+        <a href="#event-rooms">Community event rooms</a>
       </nav>
       <div class="section-panels">
         <section class="dated-calendar" id="upcoming" data-section-panel data-event-calendar aria-labelledby="dated-heading">
           <div class="dated-calendar-intro">
             <div>
               <h2 id="dated-heading">Township event calendar</h2>
-              <p>These listings appeared on the Concord Township calendar on November 29, 2026. Confirm times, locations, and changes with the township.</p>
-              <a class="button button-primary" href="https://www.townshipofconcord.com/">Visit the Township site</a>
+              <p>Browse township listings, approved community events, and events saved in your browser. Township listings come from the November 29, 2026 calendar.</p>
+              <a class="button button-primary" href="#event-rooms">Browse community event rooms</a>
             </div>
 
             <figure id="picture-c1" class="photo-slot calendar-feature-photo">
@@ -82,7 +84,7 @@
                 </thead>
                 <tbody data-calendar-days></tbody>
               </table>
-              <p class="month-picker-hint">Select any date to see its agenda or add a personal event.</p>
+              <p class="month-picker-hint">Select a date to see its agenda, add a personal event, or propose a community event. Use the arrow keys to move between dates.</p>
               <div class="month-picker-footer">
                 <button type="button" data-current-month>This month</button>
                 <button type="button" data-published-month hidden>Show captured listings</button>
@@ -106,7 +108,11 @@
                 <p data-dated-status role="status"></p>
                 <button type="button" class="dated-clear" data-clear-date hidden>Return to full month</button>
               </div>
-              <form class="personal-event-form" data-personal-form aria-labelledby="personal-form-title" hidden>
+              <div class="calendar-date-actions" data-date-actions hidden>
+                <button type="button" class="button" data-open-personal aria-controls="personal-event-form" aria-expanded="false">Add personal event</button>
+                <button type="button" class="button button-primary" data-open-proposal>Propose community event</button>
+              </div>
+              <form class="personal-event-form" id="personal-event-form" data-personal-form aria-labelledby="personal-form-title" hidden>
                 <h4 id="personal-form-title">Add a personal event</h4>
                 <p>Personal events stay in this browser.</p>
                 <div class="personal-event-fields">
@@ -129,7 +135,7 @@
                   <div>
                     <p class="resource-tag">Public meeting</p>
                     <h4>Council Public Meeting</h4>
-                    <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+                    <p class="dated-source">Township agendas and minutes</p>
                   </div>
                 </li>
                 <li class="dated-event" id="noise-ordinance-hearing" data-event-topic="public-meetings" tabindex="-1">
@@ -137,7 +143,7 @@
                   <div>
                     <p class="resource-tag">Public hearing</p>
                     <h4>Noise Ordinance Public Hearing</h4>
-                    <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+                    <p class="dated-source">Township agendas and minutes</p>
                   </div>
                 </li>
                 <li class="dated-event" id="hanukkah" data-event-topic="observances" tabindex="-1">
@@ -145,7 +151,7 @@
                   <div>
                     <p class="resource-tag">Observance</p>
                     <h4>Hanukkah begins</h4>
-                    <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+                    <p class="dated-source">Township event notices</p>
                   </div>
                 </li>
                 <li class="dated-event" id="concord-holiday-celebration" data-event-topic="community" tabindex="-1">
@@ -153,7 +159,7 @@
                   <div>
                     <p class="resource-tag">Community activity</p>
                     <h4>Concord Celebrates the Holidays &amp; Santa Visits</h4>
-                    <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+                    <p class="dated-source">Township event notices</p>
                   </div>
                 </li>
                 <li class="dated-event" id="miss-brooke-music" data-event-topic="community" tabindex="-1">
@@ -161,7 +167,7 @@
                   <div>
                     <p class="resource-tag">Community activity</p>
                     <h4>Miss Brooke Music Holiday Class</h4>
-                    <a class="dated-source" href="https://www.townshipofconcord.com/">Township event notices</a>
+                    <p class="dated-source">Township event notices</p>
                   </div>
                 </li>
                 <li class="dated-event" id="conditional-use-hearing" data-event-topic="public-meetings" tabindex="-1">
@@ -169,11 +175,22 @@
                   <div>
                     <p class="resource-tag">Continued public hearing</p>
                     <h4>Conditional Use Public Hearing for Concord Acquisition, LLC</h4>
-                    <a class="dated-source" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+                    <p class="dated-source">Township agendas and minutes</p>
                   </div>
                 </li>
               </ul>
               <p class="dated-empty" data-dated-empty hidden></p>
+              <section class="community-agenda" data-community-agenda aria-labelledby="community-agenda-title" hidden>
+                <h4 id="community-agenda-title">Community events</h4>
+                <ul class="dated-list" data-community-list></ul>
+              </section>
+              <template data-community-event-template>
+                <li class="agenda-room">
+                  <h5 data-agenda-room-title></h5>
+                  <time data-agenda-room-date></time>
+                  <p data-agenda-room-location hidden></p>
+                </li>
+              </template>
               <section class="personal-agenda" data-personal-agenda aria-labelledby="personal-agenda-title" hidden>
                 <h4 id="personal-agenda-title">Personal events</h4>
                 <ul class="dated-list" data-personal-list></ul>
@@ -217,7 +234,7 @@
                   <h3>Township public meetings</h3>
                   <p>Find Township Council and board meeting notices, agendas, and public comment details.</p>
                 </div>
-                <a class="directory-link" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Township agendas and minutes</a>
+                <a class="directory-link" href="resources.html#government">Government and public meetings</a>
               </article>
             </li>
             <li class="resource-row" data-category="recreation">
@@ -227,7 +244,7 @@
                   <h3>Township recreation and community events</h3>
                   <p>Find seasonal programs, community gatherings, and registration information.</p>
                 </div>
-                <a class="directory-link" href="https://www.townshipofconcord.com/">Concord Township</a>
+                <a class="directory-link" href="resources.html?category=parks#browse-directory">Parks and recreation resources</a>
               </article>
             </li>
             <li class="resource-row" data-category="recreation">
@@ -271,50 +288,24 @@
               </article>
             </li>
           </ul>
+          <div class="calendar-organizer-photos">
+            <figure id="picture-c2" class="photo-slot">
+              <figcaption>
+                <strong>Picture C2</strong>
+                <span>The Township Council meeting room from the public seating area.</span>
+              </figcaption>
+            </figure>
+            <figure id="picture-c3" class="photo-slot">
+              <figcaption>
+                <strong>Picture C3</strong>
+                <span>A room set up for a library or arts program before it starts.</span>
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
-        <section class="calendar-planning" id="planning" data-section-panel aria-labelledby="calendar-notes-heading">
-          <h2 id="calendar-notes-heading">Before you go</h2>
-          <p>Confirm dates, locations, and changes with the organizer before you travel.</p>
-          <div class="calendar-planning-topics">
-            <section class="calendar-planning-topic" aria-labelledby="plan-meeting">
-              <h3 id="plan-meeting">Attend a public meeting</h3>
-              <div class="copy-and-photo">
-                <div>
-                  <p>Check the meeting location and public comment instructions. The live meeting page has information about attending online.</p>
-                  <a class="directory-link" href="https://www.townshipofconcord.com/government/township_council/agendas___minutes.php">Read Township agendas and minutes</a>
-                  <a class="directory-link" href="https://www.townshipofconcord.com/government/concord_meetings_live!/index.php">Concord Meetings Live</a>
-                </div>
-                <figure id="picture-c2" class="photo-slot">
-                  <figcaption>
-                    <strong>Picture C2</strong>
-                    <span>The Township Council meeting room from the public seating area.</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </section>
-            <section class="calendar-planning-topic" aria-labelledby="plan-program">
-              <h3 id="plan-program">Register for a program</h3>
-              <div class="copy-and-photo">
-                <div>
-                  <p>Check who can attend, the cost, and the registration deadline. Use the organizer’s sign-up link when available.</p>
-                  <a class="directory-link" href="#event-sources">Find an organizer’s calendar</a>
-                </div>
-                <figure id="picture-c3" class="photo-slot">
-                  <figcaption>
-                    <strong>Picture C3</strong>
-                    <span>A room set up for a library or arts program before it starts.</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </section>
-            <section class="calendar-planning-topic" aria-labelledby="plan-access">
-              <h3 id="plan-access">Check access information</h3>
-              <p>Ask the organizer about step-free entrances, seating, parking, or accommodations before you leave.</p>
-              <a class="directory-link" href="tel:+16104598911">Call the Township office at 610-459-8911</a>
-            </section>
-          </div>
-          <a class="directory-link" href="resources.html">Browse local resources</a>
+        <section id="event-rooms" data-section-panel aria-label="Community event rooms">
+          <div id="community-rooms" data-community-rooms></div>
         </section>
       </div>
     </div>
@@ -333,7 +324,7 @@
         <a href="settings.html">Display settings</a>
       </nav>
       <div class="footer-official">
-        <a href="https://www.townshipofconcord.com/">Official Township site</a>
+        <a href="resources.html#government">Township resources</a>
         <a href="tel:+16104598911">Township office · 610-459-8911</a>
       </div>
     </div>

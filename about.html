@@ -32,7 +32,7 @@
       <div class="shell">
         <p class="eyebrow">Sources &amp; project notes</p>
         <h1>About the Hub</h1>
-        <p class="lede">An independent FBLA Website Design prototype for residents of Concord Township in Delaware County, Pennsylvania. The organizations linked here publish the official service details.</p>
+        <p class="lede">An independent FBLA Website Design prototype for residents of Concord Township in Delaware County, Pennsylvania. The hub has no affiliation with the Township government.</p>
       </div>
     </section>
 
@@ -43,17 +43,15 @@
         <a href="#design">Design and development</a>
         <a href="#accessibility">Accessibility</a>
         <a href="#evaluation">Evaluation plan</a>
-        <a href="#demonstration">Classroom demonstration</a>
-        <a href="#privacy">Privacy</a>
       </nav>
       <div class="section-panels">
         <section class="project-section" id="sources" data-section-panel>
           <h2>Research sources</h2>
-          <p>The directory, calendar, and guides link to the organizations responsible for each service. Confirm deadlines, hours, eligibility, and closures with the listed provider before making plans.</p>
+          <p>The sources below support the directory, calendar, and guides. Check with the relevant organization for current hours, deadlines, and eligibility.</p>
           <dl class="source-list">
             <div>
-              <dt><a href="https://www.townshipofconcord.com/">Concord Township</a></dt>
-              <dd>Municipal services, government, permits, public meetings, and parks. The November 29, 2026 recording of the official site shows the homepage events and announcements, the Government and Doing Business pages, and the How Do I navigation.</dd>
+              <dt>Concord Township calendar and announcements, November 29, 2026</dt>
+              <dd>A screen recording documents the Township’s events, announcements, and resources for government, business, and everyday services.</dd>
             </div>
             <div>
               <dt><a href="https://www.delcopa.gov/">Delaware County</a></dt>
@@ -106,12 +104,12 @@
         </section>
         <section class="project-section" id="design" data-section-panel>
           <h2>Design and development</h2>
-          <h3>Start with a resident’s task</h3>
-          <p>The home page puts meetings and events near the top so residents can find schedules quickly. The resource directory handles quick searches, and the guides explain how to get started when a task has several steps.</p>
-          <h3>Repeat the parts that guide people</h3>
-          <p>Every page uses the same navigation, type hierarchy, and focus treatment. The home page leads with local identity, while interior pages use a quieter layout so visitors can scan for a service or follow a checklist.</p>
-          <h3>Keep the prototype portable</h3>
-          <p>Semantic HTML and shared styles provide the page structure. Browser JavaScript handles filtering and saved resources. The site runs on a static web server with no account or database, which supports a local demonstration when conference Wi-Fi is unreliable.</p>
+          <h3>Start with a date</h3>
+          <p>Choose a date in the <a href="events.html">Community Calendar</a> to see what is scheduled and decide what to do next. A personal reminder stays in the current browser and appears only on your calendar.</p>
+          <h3>Review proposed events</h3>
+          <p>A community event proposal goes to the prototype’s review board. The proposal has a conversation where the submitter and reviewers can clarify details before a decision. An approved event appears on the community calendar and gets a room for event discussion.</p>
+          <h3>Run the prototype</h3>
+          <p>The shared proposal, review, and room features run on the prototype server. They are available to participants using the same deployment. This setup is for testing and demonstrations. Its review board and event rooms have no role in official Township decisions.</p>
         </section>
         <section class="project-section" id="accessibility" data-section-panel>
           <h2>Accessibility</h2>
@@ -137,13 +135,13 @@
         </section>
         <section class="project-section" id="evaluation" data-section-panel>
           <h2>Evaluation plan</h2>
-          <p>Browser checks cover page layout, keyboard controls, saved display settings, and personal event creation. Participant and field testing are separate from these prototype checks.</p>
+          <p>Browser checks cover page layout, keyboard controls, saved display settings, and personal reminders. Test the shared event workflow by following a proposal from submission through review and confirming its listing and room after approval.</p>
           <h3>Targets for participant and field testing</h3>
-          <p>A pilot can use the same three tasks on a desktop, tablet, and phone. Find food support, find the official public meeting calendar, and save a resource to revisit.</p>
+          <p>Ask pilot participants to find food support, choose a calendar date and add a personal reminder, and submit a sample event for review. Repeat the tasks on a desktop, tablet, and phone.</p>
           <dl class="metric-list">
             <div>
               <dt>Unassisted task completion rate</dt>
-              <dd>Target at least 90% of attempts. Count an attempt as complete when the participant reaches the correct provider or can reopen the saved resource without help. Record errors and first clicks.</dd>
+              <dd>Target at least 90% of attempts. Check whether the participant reaches the correct provider, can reopen their reminder, or sees confirmation of a submitted proposal without help. Record errors and first clicks.</dd>
             </div>
             <div>
               <dt>Median time on task</dt>
@@ -158,41 +156,6 @@
               <dd>Target zero serious or critical automated accessibility findings, then verify visible focus, keyboard operation, zoom, readable text contrast, and reduced-motion behavior manually. <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></dd>
             </div>
           </dl>
-        </section>
-        <section class="project-section" id="demonstration" data-section-panel>
-          <h2>Classroom demonstration</h2>
-          <p>For a local demonstration, start the development server before class. The pages and their search, filters, and saved list work offline. Official provider pages require an internet connection.</p>
-          <fieldset class="demo-checklist">
-            <legend>Rehearsal checklist</legend>
-            <ul>
-              <li>
-                <input type="checkbox" id="demo-resource">
-                <div>
-                  <label for="demo-resource">Find food assistance, save a result, then reopen it from your saved list.</label>
-                  <a href="resources.html#browse-directory">Open the resource directory</a>
-                </div>
-              </li>
-              <li>
-                <input type="checkbox" id="demo-calendar">
-                <div>
-                  <label for="demo-calendar">Find a public meeting’s source and add a sample personal event on a date you choose.</label>
-                  <a href="events.html">Open the Community Calendar</a>
-                </div>
-              </li>
-              <li>
-                <input type="checkbox" id="demo-display">
-                <div>
-                  <label for="demo-display">Increase the text size and repeat one task at a phone width or using only the keyboard.</label>
-                  <a href="settings.html">Open Display settings</a>
-                </div>
-              </li>
-            </ul>
-          </fieldset>
-        </section>
-        <section class="project-section" id="privacy" data-section-panel>
-          <h2>Privacy</h2>
-          <p>Saved resources, personal calendar events, and display preferences are stored in the current browser. Clear this site’s stored data to remove them, or use Resident Services, Community Calendar, and Display settings to manage them individually. Search terms and filters may appear in the address bar and browser history. Avoid entering personal information into search.</p>
-          <p>External providers manage their own websites and privacy practices.</p>
         </section>
       </div>
     </div>
@@ -211,7 +174,6 @@
         <a href="settings.html">Display settings</a>
       </nav>
       <div class="footer-official">
-        <a href="https://www.townshipofconcord.com/">Official Township site</a>
         <a href="tel:+16104598911">Township office · 610-459-8911</a>
       </div>
     </div>

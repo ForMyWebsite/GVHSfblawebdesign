@@ -1,0 +1,526 @@
+"""Serve Concord Together and its private preview event hub."""
+
+import argparse
+import contextlib
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import sqlite3
+import threading
+import time
+from collections import defaultdict, deque
+from datetime import UTC, date, datetime
+from http.cookies import CookieError, SimpleCookie
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parent
+SESSION_COOKIE = "concord_session"
+SESSION_TTL = 30 * 24 * 60 * 60
+STATIC_PAGE_TYPES = {".html", ".css", ".js", ".md"}
+ASSET_TYPES = {
+    ".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".ico",
+    ".mp4", ".webm", ".woff", ".woff2", ".txt", ".md",
+}
+PROPOSAL_TEXT_LIMITS = {
+    "title": 100,
+    "location": 160,
+    "host": 120,
+    "contact": 160,
+    "description": 1600,
+    "accessibility": 500,
+}
+EVENT_LISTINGS = (
+    ("council-public-meeting", "Council Public Meeting", "2026-12-01",
+     "Public Township Council meeting listed for December 1, 2026."),
+    ("noise-ordinance-hearing", "Noise Ordinance Public Hearing", "2026-12-02",
+     "Public hearing on the noise ordinance listed for December 2, 2026."),
+    ("concord-holiday-celebration", "Concord Celebrates the Holidays & Santa Visits", "2026-12-04",
+     "Holiday celebration and Santa visits listed for December 4, 2026."),
+    ("miss-brooke-music", "Miss Brooke Music Holiday Class", "2026-12-05",
+     "Holiday music class listed for December 5, 2026."),
+    ("conditional-use-hearing", "Conditional Use Public Hearing for Concord Acquisition, LLC",
+     "2026-12-08", "Continued conditional use public hearing listed for December 8, 2026."),
+)
+
+
+class ApiError(Exception):
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status = status
+
+
+def timestamp():
+    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def field_text(data, name, limit, *, optional=False):
+    value = data.get(name, "" if optional else None)
+    if not isinstance(value, str):
+        raise ApiError(400, f"Enter valid text for {name}.")
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        raise ApiError(400, f"Enter valid text for {name}.") from None
+    if any(ord(char) < 32 and char not in "\n\r\t" for char in value):
+        raise ApiError(400, f"Enter valid text for {name}.")
+    value = value.strip()
+    if (not optional and not value) or len(value) > limit:
+        raise ApiError(400, f"Enter up to {limit} characters for {name}.")
+    return value
+
+
+def proposal_fields(data):
+    fields = {
+        field: field_text(data, field, limit, optional=(field == "accessibility"))
+        for field, limit in PROPOSAL_TEXT_LIMITS.items()
+    }
+    contact = fields["contact"]
+    email = re.fullmatch(r"[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+", contact)
+    phone = re.fullmatch(r"\+?[0-9(). -]+", contact) and 7 <= sum(c.isdigit() for c in contact) <= 15
+    if not (email or phone):
+        raise ApiError(400, "Enter an organization email address or phone number.")
+
+    day = field_text(data, "date", 10)
+    try:
+        if date.fromisoformat(day).isoformat() != day:
+            raise ValueError
+    except ValueError:
+        raise ApiError(400, "Choose a valid event date.") from None
+
+    start = field_text(data, "time", 5)
+    end = field_text(data, "endTime", 5, optional=True)
+    if not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", start):
+        raise ApiError(400, "Choose a valid start time.")
+    if end and (not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", end) or end <= start):
+        raise ApiError(400, "Choose an end time after the start time.")
+    return {**fields, "date": day, "time": start, "endTime": end}
+
+
+class CommunityServer(ThreadingHTTPServer):
+    def __init__(self, address, database, board_key="", static_root=ROOT):
+        self.database = Path(database).expanduser().resolve()
+        self.root = Path(static_root).resolve()
+        self.board_key = board_key
+        self.board_sessions = set()
+        self.rate_buckets = defaultdict(deque)
+        self.lock = threading.Lock()
+        self.database.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        # Start with private file permissions even if a database path was supplied.
+        descriptor = os.open(self.database, os.O_CREAT | os.O_WRONLY, 0o600)
+        os.close(descriptor)
+        with contextlib.closing(self.connect()) as db, db:
+            db.execute("PRAGMA journal_mode = WAL")
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS sessions (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, expires INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS events (
+                    id TEXT PRIMARY KEY, owner TEXT REFERENCES sessions(id),
+                    title TEXT NOT NULL, date TEXT NOT NULL, time TEXT NOT NULL DEFAULT '',
+                    endTime TEXT NOT NULL DEFAULT '', location TEXT NOT NULL DEFAULT '',
+                    host TEXT NOT NULL DEFAULT '', contact TEXT NOT NULL DEFAULT '',
+                    description TEXT NOT NULL, accessibility TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL CHECK(status IN ('pending', 'approved', 'declined')),
+                    source TEXT NOT NULL, createdAt TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS members (
+                    event TEXT NOT NULL REFERENCES events(id),
+                    session TEXT NOT NULL REFERENCES sessions(id),
+                    PRIMARY KEY (event, session)
+                );
+                CREATE TABLE IF NOT EXISTS messages (
+                    id INTEGER PRIMARY KEY, event TEXT NOT NULL REFERENCES events(id),
+                    author TEXT NOT NULL, isBoard INTEGER NOT NULL,
+                    text TEXT NOT NULL, channel TEXT NOT NULL, createdAt TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS proposal_owner ON events(owner, status);
+                CREATE INDEX IF NOT EXISTS message_thread ON messages(event, channel, id);
+            """)
+            db.executemany("""
+                INSERT OR IGNORE INTO events (id, title, date, description, status, source, createdAt)
+                VALUES (?, ?, ?, ?, 'approved', 'township-listing', ?)
+            """, ((slug, title, day, text, timestamp()) for slug, title, day, text in EVENT_LISTINGS))
+        super().__init__(address, Handler)
+
+    def connect(self):
+        db = sqlite3.connect(self.database, timeout=5)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys = ON")
+        return db
+
+    def limit(self, address, bucket, maximum, seconds):
+        now = time.monotonic()
+        with self.lock:
+            for key, stamps in list(self.rate_buckets.items()):
+                while stamps and stamps[0] <= now - key[2]:
+                    stamps.popleft()
+                if not stamps:
+                    del self.rate_buckets[key]
+            stamps = self.rate_buckets[address, bucket, seconds]
+            if len(stamps) >= maximum:
+                raise ApiError(429, "Too many requests. Try again shortly.")
+            stamps.append(now)
+
+
+class Handler(SimpleHTTPRequestHandler):
+    timeout = 15
+
+    def __init__(self, request, client_address, server):
+        super().__init__(request, client_address, server, directory=str(server.root))
+
+    def log_message(self, _format, *_args):
+        # Request paths, browser sessions, and application data stay out of the logs.
+        pass
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'self'; object-src 'none'; base-uri 'none'; "
+                         "frame-ancestors 'self'; form-action 'self'")
+        super().end_headers()
+
+    def send_head(self):
+        self.range_length = None
+        path = Path(self.translate_path(self.path)).resolve()
+        if path == self.server.root:
+            path = path / "index.html"
+        if not path.is_relative_to(self.server.root):
+            self.send_error(404)
+            return None
+        parts = path.relative_to(self.server.root).parts
+        extension = path.suffix.lower()
+        allowed = (
+            len(parts) == 1 and extension in STATIC_PAGE_TYPES
+            or len(parts) > 1 and parts[0] == "assets" and extension in ASSET_TYPES
+        )
+        if (not allowed or any(part.startswith(".") for part in parts)
+                or path == self.server.database or not path.is_file()):
+            self.send_error(404)
+            return None
+        if extension == ".mp4" and self.headers.get("Range"):
+            return self.video_range(path)
+        # Serve the checked path so a symlink or directory listing cannot bypass the filter.
+        try:
+            file = path.open("rb")
+        except OSError:
+            self.send_error(404)
+            return None
+        stat = os.fstat(file.fileno())
+        self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(str(path)))
+        self.send_header("Content-Length", str(stat.st_size))
+        self.send_header("Last-Modified", self.date_time_string(stat.st_mtime))
+        if extension == ".mp4":
+            self.send_header("Accept-Ranges", "bytes")
+        self.end_headers()
+        return file
+
+    def video_range(self, path):
+        try:
+            file = path.open("rb")
+        except OSError:
+            self.send_error(404)
+            return None
+        size = os.fstat(file.fileno()).st_size
+        match = re.fullmatch(r"bytes=(\d{0,20})-(\d{0,20})", self.headers["Range"])
+        if match and (match[1] or match[2]):
+            if match[1]:
+                start = int(match[1])
+                end = min(int(match[2]), size - 1) if match[2] else size - 1
+            else:
+                start = max(0, size - int(match[2]))
+                end = size - 1
+            if start <= end and start < size:
+                self.range_length = end - start + 1
+                file.seek(start)
+                self.send_response(206)
+                self.send_header("Content-Type", self.guess_type(str(path)))
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                self.send_header("Content-Length", str(self.range_length))
+                self.end_headers()
+                return file
+        file.close()
+        self.send_response(416)
+        self.send_header("Content-Range", f"bytes */{size}")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return None
+
+    def copyfile(self, source, outputfile):
+        if self.range_length is None:
+            super().copyfile(source, outputfile)
+            return
+        remaining = self.range_length
+        while remaining:
+            block = source.read(min(64 * 1024, remaining))
+            if not block:
+                break
+            outputfile.write(block)
+            remaining -= len(block)
+
+    def do_GET(self):
+        if urlsplit(self.path).path.startswith("/api/"):
+            self.handle_api()
+        else:
+            super().do_GET()
+
+    def do_POST(self):
+        self.handle_api()
+
+    def read_body(self):
+        fetch_site = self.headers.get("Sec-Fetch-Site")
+        origin = self.headers.get("Origin")
+        if fetch_site and fetch_site != "same-origin":
+            raise ApiError(403, "Open the hub directly before submitting.")
+        if not fetch_site and origin:
+            try:
+                parsed_origin = urlsplit(origin)
+            except ValueError:
+                raise ApiError(403, "Open the hub directly before submitting.") from None
+            if parsed_origin.scheme not in {"https", "http"} or parsed_origin.netloc != self.headers.get("Host"):
+                raise ApiError(403, "Open the hub directly before submitting.")
+        if self.headers.get_content_type() != "application/json":
+            raise ApiError(415, "Send the request as JSON.")
+        lengths = self.headers.get_all("Content-Length", [])
+        if len(lengths) != 1 or self.headers.get("Transfer-Encoding"):
+            raise ApiError(400, "The request has an invalid length.")
+        length = lengths[0]
+        if not re.fullmatch(r"[0-9]{1,8}", length) or not 0 < int(length) <= 16384:
+            raise ApiError(413, "This request is too large or has no body.")
+        try:
+            body = json.loads(self.rfile.read(int(length)))
+        except (ValueError, RecursionError):
+            raise ApiError(400, "This request contains invalid JSON.") from None
+        if not isinstance(body, dict):
+            raise ApiError(400, "Use a JSON object for this request.")
+        return body
+
+    def session(self, db):
+        cookies = SimpleCookie()
+        try:
+            cookies.load(self.headers.get("Cookie", ""))
+        except CookieError:
+            pass
+        cookie = cookies.get(SESSION_COOKIE)
+        if cookie and re.fullmatch(r"[A-Za-z0-9_-]{43}", cookie.value):
+            token_hash = hashlib.sha256(cookie.value.encode()).hexdigest()
+            session = db.execute("SELECT * FROM sessions WHERE id = ? AND expires > ?",
+                                 (token_hash, int(time.time()))).fetchone()
+            if session:
+                return session["id"], session["name"]
+
+        token = secrets.token_urlsafe(32)
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
+        name = "Neighbor " + token_hash[:6].upper()
+        db.execute("INSERT INTO sessions VALUES (?, ?, ?)", (token_hash, name, int(time.time()) + SESSION_TTL))
+        self.new_cookie = token
+        return token_hash, name
+
+    def handle_api(self):
+        self.new_cookie = None
+        try:
+            self.server.limit(self.client_address[0], "api", 600, 60)
+            path = urlsplit(self.path).path.removeprefix("/api/")
+            if not self.path.startswith("/api/"):
+                raise ApiError(404, "This endpoint does not exist.")
+            posting = self.command == "POST"
+            if posting:
+                self.server.limit(self.client_address[0], "write", 120, 60)
+            body = self.read_body() if posting else {}
+            with contextlib.closing(self.server.connect()) as db, db:
+                if posting:
+                    db.execute("BEGIN IMMEDIATE")
+                self.session_id, self.display_name = self.session(db)
+                with self.server.lock:
+                    self.is_board = self.session_id in self.server.board_sessions
+                status, payload = self.route(db, path, posting, body)
+        except ApiError as error:
+            # A failed transaction may have rolled back a new session.
+            self.new_cookie = None
+            status, payload = error.status, {"error": str(error)}
+        except sqlite3.Error:
+            self.new_cookie = None
+            status, payload = 503, {"error": "The event hub could not save or load data. Try again shortly."}
+
+        encoded = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(encoded)))
+        self.send_header("Cache-Control", "no-store")
+        if self.new_cookie:
+            secure = "; Secure" if self.headers.get("X-Forwarded-Proto") == "https" else ""
+            self.send_header("Set-Cookie", f"{SESSION_COOKIE}={self.new_cookie}; Path=/; "
+                             f"HttpOnly; SameSite=Lax; Max-Age={SESSION_TTL}{secure}")
+        self.end_headers()
+        self.wfile.write(encoded)
+
+    def session_view(self):
+        return {"displayName": self.display_name, "isBoard": self.is_board}
+
+    def route(self, db, path, posting, body):
+        if path == "session" and not posting:
+            return 200, self.session_view()
+        if path in {"board", "board/logout"} and posting:
+            return 200, self.board_access(path, body)
+        if path == "community" and not posting:
+            return 200, self.community(db)
+        if path == "proposals" and posting:
+            return 201, {"event": self.submit_proposal(db, body)}
+
+        match = re.fullmatch(r"(proposals|rooms)/([a-z0-9-]{1,64})(?:/(messages|decision|join))?", path)
+        if match:
+            group, event_id, action = match.groups()
+            private = group == "proposals"
+            event = self.get_event(db, event_id, private)
+            if not posting and not action:
+                payload = self.event_view(db, event, private)
+                messages = self.thread(db, event_id, private) if private or payload["joined"] else []
+                return 200, {"event": payload, "messages": messages}
+
+            if posting and action == "messages":
+                return 201, {"message": self.add_message(db, event, body, private)}
+            if posting and action == "decision" and private:
+                return 200, {"event": self.decide(db, event, body)}
+            if posting and action == "join" and not private:
+                db.execute("INSERT OR IGNORE INTO members VALUES (?, ?)", (event_id, self.session_id))
+                return 200, {"event": self.event_view(db, event, private=False)}
+        raise ApiError(404, "This endpoint does not exist.")
+
+    def board_access(self, path, body):
+        if path == "board":
+            if not self.server.board_key:
+                raise ApiError(503, "Board access is not configured for this preview.")
+            self.server.limit(self.client_address[0], "board", 6, 300)
+            key = body.get("key")
+            if (not isinstance(key, str) or len(key) > 200
+                    or not hmac.compare_digest(key.encode("utf-8", "surrogatepass"), self.server.board_key.encode("utf-8"))):
+                raise ApiError(403, "The board access key is incorrect.")
+        self.is_board = path == "board"
+        with self.server.lock:
+            if self.is_board:
+                self.server.board_sessions.add(self.session_id)
+            else:
+                self.server.board_sessions.discard(self.session_id)
+        return self.session_view()
+
+    def community(self, db):
+        joined = {row[0] for row in db.execute("SELECT event FROM members WHERE session = ?", (self.session_id,))}
+        common = "source = 'community-proposal'"
+        if self.is_board:
+            proposals = db.execute("SELECT * FROM events WHERE " + common
+                                   + " ORDER BY status = 'pending' DESC, createdAt DESC").fetchall()
+        else:
+            proposals = db.execute("SELECT * FROM events WHERE " + common
+                                   + " AND owner = ? ORDER BY createdAt DESC", (self.session_id,)).fetchall()
+        rooms = db.execute("SELECT * FROM events WHERE status = 'approved' ORDER BY date, time, title").fetchall()
+        return {
+            "session": self.session_view(),
+            "proposals": [self.event_view(db, row, True, row["id"] in joined) for row in proposals],
+            "rooms": [self.event_view(db, row, False, row["id"] in joined) for row in rooms],
+        }
+
+    def get_event(self, db, event_id, private):
+        event = db.execute("SELECT * FROM events WHERE id = ?", (event_id,)).fetchone()
+        if event and private and event["source"] == "community-proposal":
+            if self.is_board or event["owner"] == self.session_id:
+                return event
+        if event and not private and event["status"] == "approved":
+            return event
+        raise ApiError(404, "This event or proposal is not available.")
+
+    def event_view(self, db, event, private, joined=None):
+        if joined is None:
+            joined = bool(db.execute("SELECT 1 FROM members WHERE event = ? AND session = ?",
+                                     (event["id"], self.session_id)).fetchone())
+        result = {name: event[name] for name in (
+            "id", "title", "date", "time", "endTime", "location", "host",
+            "description", "accessibility", "status", "source",
+        )}
+        result["joined"] = joined
+        result["canAnnounce"] = joined and (self.is_board or event["owner"] == self.session_id)
+        if private:
+            result["contact"] = event["contact"]
+        return result
+
+    def submit_proposal(self, db, body):
+        event = {"id": secrets.token_hex(16), "owner": self.session_id, "createdAt": timestamp(),
+                 **proposal_fields(body)}
+        db.execute("""
+            INSERT INTO events (
+                id, owner, title, date, time, endTime, location, host, contact,
+                description, accessibility, status, source, createdAt
+            ) VALUES (
+                :id, :owner, :title, :date, :time, :endTime, :location, :host, :contact,
+                :description, :accessibility, 'pending', 'community-proposal', :createdAt
+            )
+        """, event)
+        return self.event_view(db, self.get_event(db, event["id"], True), private=True)
+
+    def thread(self, db, event_id, private):
+        filter_sql = "channel = 'review'" if private else "channel IN ('chat', 'announcement')"
+        recent = db.execute("""
+            SELECT id, author, isBoard, text, channel, createdAt FROM messages
+            WHERE event = ? AND """ + filter_sql + " ORDER BY id DESC LIMIT 200", (event_id,))
+        return [{**dict(row), "isBoard": bool(row["isBoard"])} for row in reversed(recent.fetchall())]
+
+    def add_message(self, db, event, body, private):
+        channel = "review" if private else body.get("channel")
+        if not private:
+            if channel not in ("chat", "announcement"):
+                raise ApiError(400, "Choose a valid room channel.")
+            access = self.event_view(db, event, private=False)
+            if not access["joined"]:
+                raise ApiError(403, "Join the room before posting.")
+            if channel == "announcement" and not access["canAnnounce"]:
+                raise ApiError(403, "Announcements are available to the event host and board.")
+        message = {
+            "author": "Board reviewer" if self.is_board else self.display_name,
+            "isBoard": self.is_board,
+            "text": field_text(body, "text", 1200),
+            "channel": channel,
+            "createdAt": timestamp(),
+        }
+        saved = db.execute("""
+            INSERT INTO messages (event, author, isBoard, text, channel, createdAt)
+            VALUES (:event, :author, :isBoard, :text, :channel, :createdAt)
+        """, {"event": event["id"], **message})
+        return {"id": saved.lastrowid, **message}
+
+    def decide(self, db, event, body):
+        if not self.is_board:
+            raise ApiError(403, "Only the board can approve or decline a proposal.")
+        decision = body.get("decision")
+        if decision not in ("approved", "declined"):
+            raise ApiError(400, "Choose approve or decline.")
+        if event["status"] != "pending":
+            raise ApiError(409, "This proposal already has a decision.")
+        db.execute("UPDATE events SET status = ? WHERE id = ?", (decision, event["id"]))
+        return self.event_view(db, self.get_event(db, event["id"], True), private=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bind", default="0.0.0.0")
+    parser.add_argument("--port", type=int, default=8080)
+    data_root = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+    parser.add_argument("--database", default=os.environ.get("CONCORD_DB") or
+                        data_root / "concord-together" / "events.sqlite3")
+    args = parser.parse_args()
+    with CommunityServer((args.bind, args.port), args.database, os.environ.get("CONCORD_BOARD_KEY", "")) as server:
+        print(f"Concord Together is listening on port {server.server_port}.", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()

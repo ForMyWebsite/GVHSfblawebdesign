@@ -37,7 +37,9 @@ if (workspace) {
 
   function showSection(hash) {
     const target = document.getElementById(hash.slice(1));
-    const destination = target?.closest('[data-section-panel]');
+    const roomLink = /^#(?:room|proposal)-[\w-]+$/.test(hash);
+    const destination = target?.closest('[data-section-panel]')
+      || (roomLink && workspace.querySelector('#event-rooms'));
     const panel = panels.includes(destination) ? destination
       : hash && currentPanel ? currentPanel : defaultPanel;
     if (!panel || currentPanel === panel) return;
@@ -49,7 +51,7 @@ if (workspace) {
       else link.removeAttribute('aria-current');
     }
 
-    if (destination === panel) requestAnimationFrame(() => target.scrollIntoView());
+    if (destination === panel) requestAnimationFrame(() => (target || panel).scrollIntoView());
   }
 
   showSection(location.hash);

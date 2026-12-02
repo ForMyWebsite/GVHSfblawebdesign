@@ -12,7 +12,13 @@ if (eventCalendar) {
   const previousMonth = eventCalendar.querySelector('[data-previous-month]');
   const nextMonth = eventCalendar.querySelector('[data-next-month]');
   const publishedMonth = eventCalendar.querySelector('[data-published-month]');
+  const dateActions = eventCalendar.querySelector('[data-date-actions]');
+  const personalButton = eventCalendar.querySelector('[data-open-personal]');
+  const proposalButton = eventCalendar.querySelector('[data-open-proposal]');
   const personalForm = eventCalendar.querySelector('[data-personal-form]');
+  const communityAgenda = eventCalendar.querySelector('[data-community-agenda]');
+  const communityList = eventCalendar.querySelector('[data-community-list]');
+  const communityTemplate = eventCalendar.querySelector('[data-community-event-template]');
   const personalTitle = personalForm.elements.namedItem('title');
   const personalTime = personalForm.elements.namedItem('time');
   const personalDetails = personalForm.elements.namedItem('details');
@@ -24,10 +30,14 @@ if (eventCalendar) {
   const personalEvents = new Map();
   const events = [...eventCalendar.querySelector('[data-dated-list]').children].map(row => ({
     row,
+    heading: row.querySelector('h4'),
     date: row.querySelector('time').dateTime,
     topic: row.dataset.eventTopic,
     title: row.querySelector('h4').textContent,
   })).sort((first, second) => first.date.localeCompare(second.date));
+
+  const townshipIds = new Set(events.map(event => event.row.id));
+  let communityRooms = new Map();
 
   const monthFormatter = new Intl.DateTimeFormat('en-US', {
     month: 'long', year: 'numeric', timeZone: 'UTC',
@@ -55,6 +65,8 @@ if (eventCalendar) {
   let month = linkedEvent()?.date.slice(0, 7)
     || (validMonth ? requestedMonth : nextEvent?.date.slice(0, 7) || thisMonth);
   let selectedDay = '';
+  let keyboardDay = '';
+  let personalEditorOpen = false;
 
   if (!linkedEvent() && events.some(event => event.topic === requestedTopic)) {
     topic.value = requestedTopic;
@@ -64,13 +76,70 @@ if (eventCalendar) {
     return new Date(key + 'T00:00:00Z');
   }
 
+  function validDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01') return false;
+    const date = calendarDate(value);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
+
+  function validTime(value) {
+    return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+  }
+
+  function roomLink(room, title = room.title) {
+    const link = document.createElement('a');
+    link.href = '#room-' + room.id;
+    link.dataset.openRoom = room.id;
+    link.textContent = title;
+    return link;
+  }
+
+  function fillEventDate(date, event) {
+    date.dateTime = event.date;
+    date.textContent = dateFormatter.format(calendarDate(event.date));
+    if (validTime(event.time)) {
+      date.dateTime += 'T' + event.time;
+      date.textContent += ' at ' + timeFormatter.format(new Date('1970-01-01T' + event.time + ':00Z')) + ' Eastern';
+    }
+  }
+
+  function roomMonthEvents() {
+    return [...communityRooms.values()]
+      .filter(room => !townshipIds.has(room.id) && room.date.startsWith(month))
+      .sort((first, second) => first.date.localeCompare(second.date) || first.time.localeCompare(second.time));
+  }
+
+  function updateCommunityList() {
+    const rows = document.createDocumentFragment();
+    const matching = roomMonthEvents().filter(room => !selectedDay || room.date === selectedDay);
+    for (const room of matching) {
+      const row = communityTemplate.content.cloneNode(true);
+      row.querySelector('[data-agenda-room-title]').append(roomLink(room));
+      fillEventDate(row.querySelector('[data-agenda-room-date]'), room);
+      const location = row.querySelector('[data-agenda-room-location]');
+      location.textContent = room.location;
+      location.hidden = !room.location;
+      rows.append(row);
+    }
+    communityAgenda.hidden = matching.length === 0;
+    communityList.replaceChildren(rows);
+  }
+
+  function updateTownshipRooms() {
+    for (const event of events) {
+      const room = communityRooms.get(event.row.id);
+      const prior = event.heading.querySelector('a');
+      if (room && !prior) event.heading.replaceChildren(roomLink(room, event.title));
+      if (!room && prior) event.heading.textContent = event.title;
+    }
+  }
+
   function readPersonalEvent(value) {
     try {
       const saved = JSON.parse(value);
       if (typeof saved?.title !== 'string' || !saved.title.trim() || saved.title.length > 80) return null;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(saved.date) || saved.date < '1900-01-01') return null;
-      if (calendarDate(saved.date).toISOString().slice(0, 10) !== saved.date) return null;
-      if (typeof saved.time !== 'string' || (saved.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(saved.time))) return null;
+      if (!validDate(saved.date)) return null;
+      if (saved.time !== '' && !validTime(saved.time)) return null;
       const details = saved.details ?? '';
       if (typeof details !== 'string' || details.length > 160) return null;
       return { date: saved.date, title: saved.title.trim(), time: saved.time, details: details.trim() };
@@ -103,13 +172,7 @@ if (eventCalendar) {
     for (const [key, event] of matching) {
       const row = personalTemplate.content.cloneNode(true);
       row.querySelector('[data-personal-title]').textContent = event.title;
-      const date = row.querySelector('[data-personal-date]');
-      date.dateTime = event.date;
-      date.textContent = dateFormatter.format(calendarDate(event.date));
-      if (event.time) {
-        date.dateTime += 'T' + event.time;
-        date.textContent += ' at ' + timeFormatter.format(new Date('1970-01-01T' + event.time + ':00Z')) + ' Eastern';
-      }
+      fillEventDate(row.querySelector('[data-personal-date]'), event);
       const details = row.querySelector('[data-personal-details]');
       details.textContent = event.details;
       details.hidden = !event.details;
@@ -146,12 +209,17 @@ if (eventCalendar) {
     empty.hidden = matching.length > 0;
     empty.textContent = topic.value
       ? 'No captured listings match this event type in ' + monthTitle + '.'
-      : 'Check the organizer calendars below for current dates.';
-    personalForm.hidden = !selectedDay;
+      : 'Use Organizer calendars to find current schedules.';
+    dateActions.hidden = !selectedDay;
+    proposalButton.dataset.date = selectedDay;
+    personalForm.hidden = !selectedDay || !personalEditorOpen;
+    personalButton.setAttribute('aria-expanded', String(!personalForm.hidden));
+    updateCommunityList();
     updatePersonalList();
   }
 
   function selectDay(day) {
+    if (day !== selectedDay) personalEditorOpen = false;
     selectedDay = day;
     personalStatus.textContent = '';
     for (const button of days.querySelectorAll('button[data-day]')) {
@@ -168,8 +236,12 @@ if (eventCalendar) {
     const offset = start.getUTCDay();
     const matching = [
       ...monthEvents(),
+      ...roomMonthEvents().map(room => ({ ...room, community: true })),
       ...personalMonthEvents().map(([, event]) => ({ ...event, personal: true })),
     ];
+    if (!keyboardDay.startsWith(month + '-')) {
+      keyboardDay = thisMonth === month ? today : month + '-01';
+    }
     const weeks = document.createDocumentFragment();
 
     for (let week = 0; week < Math.ceil((offset + last) / 7); week += 1) {
@@ -184,6 +256,7 @@ if (eventCalendar) {
           dayLabel.className = 'month-day';
           dayLabel.type = 'button';
           dayLabel.dataset.day = date;
+          dayLabel.tabIndex = date === keyboardDay ? 0 : -1;
           dayLabel.textContent = day;
           dayLabel.setAttribute('aria-controls', 'calendar-agenda');
           dayLabel.setAttribute('aria-pressed', String(selectedDay === date));
@@ -192,7 +265,11 @@ if (eventCalendar) {
           dayLabel.setAttribute('aria-label', [
             dateFormatter.format(calendarDate(date)),
             dayEvents.length + (dayEvents.length === 1 ? ' event' : ' events'),
-            ...visibleEvents.map(event => event.personal ? 'Personal event ' + event.title : event.title),
+            ...visibleEvents.map(event => {
+              if (event.personal) return 'Personal event ' + event.title;
+              if (event.community) return 'Community event ' + event.title;
+              return event.title;
+            }),
           ].join('. '));
 
           if (dayEvents.length) {
@@ -200,6 +277,7 @@ if (eventCalendar) {
             for (const event of visibleEvents) {
               const title = document.createElement('span');
               title.className = 'month-event-name';
+              if (event.community) title.classList.add('month-community-name');
               title.textContent = event.title;
               dayLabel.append(title);
             }
@@ -233,6 +311,7 @@ if (eventCalendar) {
   function setCalendar(newMonth) {
     month = newMonth;
     selectedDay = '';
+    personalEditorOpen = false;
     personalStatus.textContent = '';
     const url = new URL(location.href);
     url.searchParams.set('month', month);
@@ -243,9 +322,12 @@ if (eventCalendar) {
     renderMonth();
   }
 
-  function refreshPersonalEvents() {
+  function refreshCalendar() {
     const focusedDay = document.activeElement?.dataset?.day;
     const focusedRemove = document.activeElement?.dataset?.removePersonal;
+    const focusedRoom = eventCalendar.contains(document.activeElement)
+      ? document.activeElement?.dataset?.openRoom : '';
+    updateTownshipRooms();
     renderMonth();
     if (focusedDay) {
       days.querySelector('[data-day="' + focusedDay + '"]')?.focus({ preventScroll: true });
@@ -255,7 +337,38 @@ if (eventCalendar) {
       const sameButton = removeButtons.find(button => button.dataset.removePersonal === focusedRemove);
       (sameButton || removeButtons[0] || listTitle).focus({ preventScroll: true });
     }
+    if (focusedRoom) {
+      const sameLink = [...eventCalendar.querySelectorAll('[data-open-room]')]
+        .find(link => link.dataset.openRoom === focusedRoom);
+      (sameLink || listTitle).focus({ preventScroll: true });
+    }
   }
+
+  document.addEventListener('concord:community-rooms', event => {
+    if (!Array.isArray(event.detail)) return;
+    communityRooms = new Map();
+    for (const room of event.detail) {
+      if (room?.status !== 'approved' || !validDate(room.date)) continue;
+      if (!['string', 'number'].includes(typeof room.id)) continue;
+      const id = String(room.id);
+      if (!/^[A-Za-z0-9_-]{1,100}$/.test(id) || typeof room.title !== 'string' || !room.title.trim()) continue;
+      communityRooms.set(id, {
+        id,
+        date: room.date,
+        title: room.title,
+        time: validTime(room.time) ? room.time : '',
+        location: typeof room.location === 'string' ? room.location : '',
+      });
+    }
+    refreshCalendar();
+  });
+
+  personalButton.addEventListener('click', () => {
+    personalEditorOpen = !personalEditorOpen;
+    personalForm.hidden = !personalEditorOpen;
+    personalButton.setAttribute('aria-expanded', String(personalEditorOpen));
+    if (personalEditorOpen) personalTitle.focus();
+  });
 
   personalTitle.addEventListener('input', () => personalTitle.setCustomValidity(''));
   personalForm.addEventListener('submit', event => {
@@ -302,7 +415,7 @@ if (eventCalendar) {
     }
 
     personalEvents.delete(key);
-    refreshPersonalEvents();
+    refreshCalendar();
     personalStatus.textContent = 'Personal event removed.';
   });
 
@@ -316,7 +429,7 @@ if (eventCalendar) {
       if (entry) personalEvents.set(event.key, entry);
       else personalEvents.delete(event.key);
     }
-    refreshPersonalEvents();
+    refreshCalendar();
   });
 
   function shiftMonth(offset) {
@@ -333,10 +446,39 @@ if (eventCalendar) {
     nextMonth.focus();
   });
   topic.addEventListener('change', () => setCalendar(month));
+  function rememberCalendarDate(button) {
+    days.querySelector('[tabindex="0"]')?.setAttribute('tabindex', '-1');
+    keyboardDay = button.dataset.day;
+    button.tabIndex = 0;
+  }
+
+  days.addEventListener('focusin', event => {
+    const button = event.target.closest('button[data-day]');
+    if (button) rememberCalendarDate(button);
+  });
+  const arrowOffsets = new Map([
+    ['ArrowLeft', -1], ['ArrowRight', 1], ['ArrowUp', -7], ['ArrowDown', 7],
+  ]);
+  days.addEventListener('keydown', event => {
+    const offset = arrowOffsets.get(event.key);
+    const day = event.target.closest('button[data-day]');
+    if (!offset || !day) return;
+    event.preventDefault();
+    const date = calendarDate(day.dataset.day);
+    date.setUTCDate(date.getUTCDate() + offset);
+    const nextDay = date.toISOString().slice(0, 10);
+    if (!validDate(nextDay)) return;
+    if (nextDay.slice(0, 7) !== month) {
+      keyboardDay = nextDay;
+      setCalendar(nextDay.slice(0, 7));
+    }
+    days.querySelector('[data-day="' + nextDay + '"]')?.focus();
+  });
   days.addEventListener('click', event => {
     const button = event.target.closest('button[data-day]');
     if (button) {
-      selectDay(button.dataset.day);
+      rememberCalendarDate(button);
+      selectDay(keyboardDay);
       listTitle.focus();
     }
   });
@@ -351,6 +493,7 @@ if (eventCalendar) {
     month = event.date.slice(0, 7);
     topic.value = '';
     selectedDay = '';
+    personalEditorOpen = false;
     renderMonth();
     event.row.scrollIntoView();
     event.row.focus({ preventScroll: true });

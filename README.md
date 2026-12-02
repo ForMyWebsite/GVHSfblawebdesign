@@ -1,19 +1,34 @@
 # Concord Together
 
-Concord Together is an independent community resource website prototype for Concord Township, Delaware County, Pennsylvania. It gives residents a way to find services, plan around township events, and work through tasks such as moving to the township. The site links to the organizations responsible for each service.
+Concord Together is an independent community resource website prototype for Concord Township, Delaware County, Pennsylvania. It gives residents a way to find services, plan around township events, and work through tasks such as moving to the township. Resident Services includes local guidance and contact information.
 
 ## Run in GitHub Codespaces
 
-1. In GitHub, pick **Code**, open **Codespaces**, and select **Create codespace**.
+1. Open the same **Codespace** that contains your uploaded media.
 2. Open a terminal in the repository and run:
 
    ```sh
-   python3 -m http.server 8080 --bind 0.0.0.0
+   python3 server.py --port 8080
    ```
 
 3. In the **Ports** tab, open port **8080** in a browser. If it is missing, choose **Forward a Port** and enter **8080**. Keep the terminal running while using the site. Press **Ctrl+C** to stop it.
 
-The same command runs the site locally from the repository folder. Open `http://localhost:8080` on the same device. Python 3 is the only server requirement.
+The same command runs the site locally from the repository folder. Open `http://localhost:8080` on the same device. Python 3.11 or newer is the only server requirement. If a static server is already using port 8080, stop that server first with **Ctrl+C** in its terminal.
+
+### Board review in a private preview
+
+To enable board review for a demo, start the server with a reviewer key. In a Bash terminal, enter the key at the hidden prompt.
+
+```sh
+read -rsp 'Board reviewer key: ' CONCORD_BOARD_KEY
+printf '\n'
+export CONCORD_BOARD_KEY
+python3 server.py --port 8080
+```
+
+In a separate browser profile connected to the same preview, open **Community Calendar → Event rooms → My proposals** and enter the key to open the review queue. In the first profile, submit a sample proposal from a date or from Event rooms. Reviewers can ask questions or approve and publish the event. Open the published room, join it, and try an announcement as the host or reviewer and a chat message as an attendee.
+
+The queue and rooms are shared by browsers connected to this server. Proposals and host contact information stay visible to the submitter and reviewer. The app places proposals in its review queue. Township officials receive them only if they are given access to that installation. Use a private Codespaces preview and sample contact details for the demonstration.
 
 ## Pages and interactions
 
@@ -21,7 +36,7 @@ The same command runs the site locally from the repository folder. Open `http://
 | --- | --- |
 | **Home** | Find the calendar, resident services, township updates, and local places. |
 | **Resident Services** | Search and save resources, or jump to resident guides, government, business, and township updates on one page. |
-| **Community Calendar** | Browse the monthly township listings, choose a date, and add or remove personal events stored in this browser. |
+| **Community Calendar** | Browse dates and event details, add private reminders, propose events, and join approved event rooms. |
 | **About the Hub** | Review research sources, accessibility controls, and FBLA project evidence. |
 | **Display settings** | Change the site palette, contrast, text size, and motion from any page. Settings are stored in the current browser. |
 
@@ -29,8 +44,8 @@ The same command runs the site locally from the repository folder. Open `http://
 
 - The navigation focuses on the four main pages. Resident Services groups municipal information and practical guides by task.
 - Bold Archivo headings, Manrope body text, shared focus styles, and repeating content landmarks create a consistent hierarchy. Photo slots sit within related content, separate from the page titles.
-- The month grid distinguishes verified township listings from personal entries. A visitor can add an event without publishing it to a shared calendar.
-- The static site supports offline practice. The calendar, filters, saved resources, and display settings use the browser. Official provider links require an internet connection.
+- The month grid keeps private reminders separate from published events. Proposals go to a private board conversation and appear in the shared calendar after approval.
+- Browser storage keeps reminders, saved resources, and display preferences on the current browser. SQLite stores shared proposals, memberships, announcements, and chat. Only members can open room conversations, and only the host or board can post announcements.
 
 ## FBLA rubric evidence
 
@@ -39,7 +54,7 @@ The reference is the supplied *2026–2027 Website Design Competitive Events Gui
 | Website criterion | Evidence to review |
 | --- | --- |
 | Planning, development, and implementation | Review the design decisions above and the design and development notes in the site. Walk through a task from its home-page entry point to the provider. |
-| Features and community relevance | Search and save a resource, find a public meeting, add a personal calendar event, and use a resident guide. |
+| Features and community relevance | Search and save a resource, propose a community event, review it in a second browser profile, and join the approved room. |
 | Visual design and accessibility | Inspect responsive layouts, heading order, keyboard focus, the skip link, and the palette, contrast, text size, and motion controls. |
 | Content quality and sources | Compare guidance with linked providers and review the credits on the project notes page. |
 | Cross-platform support | Repeat a task using desktop, tablet, and phone layouts. See the browser and viewport checks below. |
@@ -69,8 +84,8 @@ Use `assets/media/home/home-banner.mp4` for the original clip. An existing `asse
 
 ## Calendar and news sources
 
-The November 29, 2026 township recording supplies the first six dated listings and three township headlines. Event times, locations, and changes come from the organizer. The calendar is a maintained snapshot, so review the official schedules before each demonstration and update the dated entries in `events.html` when verified details change.
+The November 29, 2026 township recording supplies the first six dated listings and three township headlines. Event times, locations, and changes come from the organizer. The recorded events are a dated snapshot. Add current information through the event room or update the dated entries when independently verified.
 
 ## Offline demonstration
 
-Download or clone the repository to the presentation device ahead of time. Start the local Python server and test the pages with the network disconnected. Keep the pages and their bundled assets together. Use the local directory, resident guides, and source references during the demo. Official links open when an Internet connection is available.
+Download or clone the repository to the presentation device ahead of time. Start the local Python server and test the pages with the network disconnected. Keep the pages and their bundled assets together. Use the local directory, resident guides, and event rooms during the demo. Two browser profiles on the same device can share the local server without a connection to an external service.
