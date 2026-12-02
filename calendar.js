@@ -22,7 +22,6 @@ if (eventCalendar) {
   const proposalAgenda = eventCalendar.querySelector('[data-proposal-agenda]');
   const proposalList = eventCalendar.querySelector('[data-proposal-list]');
   const proposalTemplate = eventCalendar.querySelector('[data-proposal-template]');
-  const proposalLabels = new Map([['pending', 'Pending'], ['declined', 'Declined']]);
   const personalTitle = personalForm.elements.namedItem('title');
   const personalTime = personalForm.elements.namedItem('time');
   const personalDetails = personalForm.elements.namedItem('details');
@@ -159,8 +158,8 @@ if (eventCalendar) {
       row.querySelector('[data-agenda-proposal-title]').append(link);
       fillEventDate(row.querySelector('[data-agenda-proposal-date]'), proposal);
       const status = row.querySelector('[data-agenda-proposal-status]');
-      status.dataset.kind = proposal.status;
-      status.textContent = proposalLabels.get(proposal.status);
+      status.dataset.kind = 'pending';
+      status.textContent = 'Pending';
       rows.append(row);
     }
     proposalAgenda.hidden = matching.length === 0;
@@ -272,7 +271,7 @@ if (eventCalendar) {
   }
 
   function appendDayEvents(dayLabel, events) {
-    const regular = events.filter(event => !proposalLabels.has(event.kind));
+    const regular = events.filter(event => event.kind !== 'pending');
     const spoken = regular.slice(0, 2);
     for (const event of events) {
       const chip = document.createElement('span');
@@ -282,45 +281,45 @@ if (eventCalendar) {
       name.className = 'month-event-name';
       name.textContent = event.title;
       chip.append(name);
-      if (proposalLabels.has(event.kind)) {
+      if (event.kind === 'pending') {
         const status = document.createElement('span');
         status.className = 'month-proposal-status';
-        status.textContent = proposalLabels.get(event.kind);
+        status.textContent = 'Pending';
         chip.append(status);
       }
       dayLabel.append(chip);
     }
 
-    for (const [kind, label] of proposalLabels) {
-      const proposals = events.filter(event => event.kind === kind);
-      if (!proposals.length) continue;
+    const counts = [];
+    for (const [kind, label, description] of [
+      ['township', 'Public', 'public event'],
+      ['personal', 'Mine', 'personal event'],
+      ['pending', 'Pending', 'pending request'],
+    ]) {
+      const entries = events.filter(event => event.kind === kind);
+      if (!entries.length) continue;
       const chip = document.createElement('span');
       chip.className = 'month-compact-status event-chip';
       chip.dataset.kind = kind;
       chip.textContent = label;
-      if (proposals.length > 1) {
+      counts.push(label + ', ' + entries.length + ' ' + description + (entries.length === 1 ? '' : 's'));
+      if (kind === 'pending') spoken.push(entries[0]);
+      if (entries.length > 1) {
         const count = document.createElement('span');
         count.className = 'month-compact-status-count';
-        count.textContent = ' ' + proposals.length;
+        count.textContent = ' ' + entries.length;
         chip.append(count);
       }
       dayLabel.append(chip);
-      spoken.push(proposals[0]);
-    }
-
-    if (regular.length) {
-      const count = document.createElement('span');
-      count.className = 'month-event-count';
-      count.textContent = regular.length > 9 ? '9+' : regular.length;
-      dayLabel.append(count);
     }
 
     return [
       events.length + (events.length === 1 ? ' event' : ' events'),
+      ...counts,
       ...spoken.map(event => {
-        if (proposalLabels.has(event.kind)) return proposalLabels.get(event.kind) + ' proposal ' + event.title;
+        if (event.kind === 'pending') return 'Pending proposal ' + event.title;
         if (event.kind === 'personal') return 'Personal event ' + event.title;
-        if (event.kind === 'community') return 'Community event ' + event.title;
+        if (event.community) return 'Community event ' + event.title;
         return event.title;
       }),
     ];
@@ -334,9 +333,9 @@ if (eventCalendar) {
     const offset = start.getUTCDay();
     const matching = [
       ...monthEvents().map(event => ({ ...event, kind: 'township' })),
-      ...roomMonthEvents().map(room => ({ ...room, kind: 'community' })),
+      ...roomMonthEvents().map(room => ({ ...room, kind: 'township', community: true })),
       ...personalMonthEvents().map(([, event]) => ({ ...event, kind: 'personal' })),
-      ...proposalMonthEvents().map(proposal => ({ ...proposal, kind: proposal.status })),
+      ...proposalMonthEvents().map(proposal => ({ ...proposal, kind: 'pending' })),
     ];
     if (!keyboardDay.startsWith(month + '-')) {
       keyboardDay = thisMonth === month ? today : month + '-01';
@@ -436,9 +435,9 @@ if (eventCalendar) {
     if (!Array.isArray(event.detail)) return;
     privateProposals = new Map();
     for (const record of event.detail) {
-      if (!proposalLabels.has(record?.status)) continue;
+      if (record?.status !== 'pending') continue;
       const proposal = eventSummary(record);
-      if (proposal) privateProposals.set(proposal.id, { ...proposal, status: record.status });
+      if (proposal) privateProposals.set(proposal.id, proposal);
     }
     refreshCalendar();
   });

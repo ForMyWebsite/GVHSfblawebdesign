@@ -76,39 +76,59 @@ class CommunityTest(unittest.TestCase):
 
         session = self.request(self.board, "/api/board", {"key": "review-key"})
         self.assertTrue(session["isBoard"])
-        self.request(self.board, proposal + "/messages", {"text": "Where should volunteers park?"}, status=201)
+        self.request(self.board, proposal + "/messages", {
+            "text": "Where should volunteers park?", "visibility": "public",
+        }, status=201)
         self.request(self.owner, proposal + "/messages", {"text": "Use the visitor lot."}, status=201)
         review = self.request(self.owner, proposal)
         self.assertEqual(len(review["messages"]), 2)
         self.assertEqual([message["mine"] for message in review["messages"]], [False, True])
         self.assertEqual(review["messages"][0]["author"], "Morgan")
         self.assertTrue(review["messages"][0]["isBoard"])
+        self.assertEqual(review["messages"][0]["visibility"], "private")
         self.assertEqual(review["messages"][1]["affiliation"], "Park Volunteers")
         self.assertFalse(self.request(self.board, proposal)["event"]["isOwn"])
         self.request(self.board, proposal + "/decision", {"decision": "approved"})
         self.request(self.board, proposal + "/decision", {"decision": "declined"}, status=409)
         approved = self.request(self.neighbor, room)
         self.assertNotIn("contact", approved["event"])
-        self.assertEqual(approved["messages"], [])
+        self.assertTrue(approved["messages"])
+        self.assertTrue(all(message["isGuide"] and message["createdAt"] is None
+                            for message in approved["messages"]))
         self.assertFalse(approved["event"]["joined"])
 
         self.request(self.neighbor, room + "/messages", {"text": "Hello", "channel": "chat"}, status=403)
         self.request(self.neighbor, room + "/join", {})
         self.request(self.neighbor, room + "/join", {})
         self.request(self.neighbor, room + "/messages", {"text": "Invalid", "channel": []}, status=400)
-        self.request(self.neighbor, room + "/messages", {"text": "I'll come", "channel": "chat"}, status=201)
+        self.request(self.neighbor, room + "/messages", {
+            "text": "I'll come", "channel": "chat", "visibility": "public",
+        }, status=201)
         self.request(self.neighbor, room + "/messages", {"text": "New time", "channel": "announcement"}, status=403)
         joined = self.request(self.owner, room + "/join", {})["event"]
         self.assertEqual(joined["memberCount"], 2)
         self.request(self.owner, room + "/messages", {
-            "text": "Bring gloves.", "channel": "announcement",
+            "text": "Bring gloves.", "channel": "announcement", "visibility": "public",
         }, status=201)
-        conversation = self.request(self.neighbor, room)["messages"]
+        conversation = [message for message in self.request(self.neighbor, room)["messages"]
+                        if not message["isGuide"]]
         self.assertEqual({row["channel"] for row in conversation}, {"chat", "announcement"})
         self.assertEqual([message["mine"] for message in conversation], [True, False])
         self.assertEqual([message["author"] for message in conversation], ["Jules", "Avery"])
         self.assertTrue(all("sender" not in message for message in conversation))
         self.assertNotIn("Where should volunteers park?", [row["text"] for row in conversation])
+        older_write = self.request(self.neighbor, room + "/messages", {
+            "text": "Written from an older page", "channel": "chat",
+        }, status=201)["message"]
+        self.assertEqual(older_write["visibility"], "members")
+        self.assertIn(older_write["text"], [message["text"] for message in self.request(self.owner, room)["messages"]])
+        guest = self.request(self.board, room)
+        self.assertFalse(guest["event"]["joined"])
+        self.assertNotIn("contact", guest["event"])
+        guest_posts = [message for message in guest["messages"] if not message["isGuide"]]
+        self.assertEqual([message["text"] for message in guest_posts], ["I'll come", "Bring gloves."])
+        self.assertTrue(all(message["visibility"] == "public" for message in guest_posts))
+        self.request(self.board, room + "/messages", {"text": "Still not a member", "channel": "chat"}, status=403)
         self.assertFalse(self.request(self.board, "/api/board/logout", {})["isBoard"])
         self.request(self.board, proposal, status=404)
 
@@ -183,16 +203,25 @@ class CommunityTest(unittest.TestCase):
         existing = self.request(visitor, room, headers=headers)
         self.assertTrue(existing["event"]["joined"])
         self.assertEqual(existing["event"]["memberCount"], 1)
-        self.assertEqual(existing["messages"][0]["text"], "Original message")
-        self.assertFalse(existing["messages"][0]["mine"])
+        legacy_message = next(message for message in existing["messages"] if not message["isGuide"])
+        self.assertEqual(legacy_message["text"], "Original message")
+        self.assertEqual(legacy_message["visibility"], "members")
+        self.assertFalse(legacy_message["mine"])
+        guest = self.request(build_opener(), room)
+        self.assertTrue(guest["messages"])
+        self.assertTrue(all(message["isGuide"] for message in guest["messages"]))
         self.request(visitor, room + "/messages", {"text": "Missing a profile", "channel": "chat"},
                      status=409, headers=headers)
         self.request(visitor, "/api/profile", {"displayName": "Taylor"}, headers=headers)
-        self.request(visitor, room + "/messages", {"text": "New message", "channel": "chat"},
-                     status=201, headers=headers)
-        migrated = self.request(visitor, room, headers=headers)["messages"]
+        self.request(visitor, room + "/messages", {
+            "text": "New message", "channel": "chat", "visibility": "public",
+        }, status=201, headers=headers)
+        migrated = [message for message in self.request(visitor, room, headers=headers)["messages"]
+                    if not message["isGuide"]]
         self.assertEqual([message["author"] for message in migrated], ["Neighbor 123456", "Taylor"])
         self.assertEqual([message["mine"] for message in migrated], [False, True])
+        public = self.request(build_opener(), room)["messages"]
+        self.assertEqual([message["text"] for message in public if not message["isGuide"]], ["New message"])
 
     def test_static_files_and_video_ranges(self):
         for route in ("/.git/config", "/events.sqlite3", "/test_server.py", "/assets/"):

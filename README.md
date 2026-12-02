@@ -1,6 +1,6 @@
 # Concord Together
 
-Concord Together is an independent community resource website prototype for Concord Township, Delaware County, Pennsylvania. It gives residents a way to find services, plan around township events, and work through tasks such as moving to the township. Resident Services includes local guidance and contact information.
+Concord Together is an independent community resource for Concord Township, Delaware County, Pennsylvania. It gives residents a way to find services, plan around township events, and work through tasks such as moving to the township. Resident Services includes local guidance and contact information.
 
 ## Run in GitHub Codespaces
 
@@ -15,9 +15,9 @@ Concord Together is an independent community resource website prototype for Conc
 
 The same command runs the site locally from the repository folder. Open `http://localhost:8080` on the same device. Python 3.11 or newer is the only server requirement. If a static server is already using port 8080, stop that server first with **Ctrl+C** in its terminal.
 
-### Board review in a private preview
+### Private board review
 
-To enable board review for a demo, start the server with a reviewer key. In a Bash terminal, enter the key at the hidden prompt.
+To enable board review, start the server with a reviewer key. In a Bash terminal, enter the key at the hidden prompt.
 
 ```sh
 read -rsp 'Board reviewer key: ' CONCORD_BOARD_KEY
@@ -26,9 +26,9 @@ export CONCORD_BOARD_KEY
 python3 server.py --port 8080
 ```
 
-In a separate browser profile, open the private preview address followed by `/events.html#review=YOUR_REVIEWER_KEY`. Use a URL-safe key made of letters, numbers, dashes, and underscores. The hub exchanges the key for reviewer access and clears it from the address bar. Keep that link private. In the first profile, submit a sample proposal from a date or from Event rooms. The submitter sees a labeled proposal chip on their own calendar while it is in review. Reviewers can ask questions or approve and publish the event. Open the published room, enter a display name to join, and try an announcement as the host or reviewer and a chat message as an attendee. Member numbers marked “demo” are sample values for the presentation.
+In a separate browser profile, open the private Codespaces port address followed by `/events.html#review=YOUR_REVIEWER_KEY`. Use a URL-safe key made of letters, numbers, dashes, and underscores. The hub exchanges the key for reviewer access and clears it from the address bar. Keep that link private. Residents submit proposals from a calendar date or from Event rooms and see a labeled request on their own calendar while it is in review. Reviewers can ask questions or approve and publish an event. Residents can join published rooms with a display name to send their own messages. Room member counts reflect joined profiles.
 
-The queue and rooms are shared by browsers connected to this server. Proposals and host contact information stay visible to the submitter and reviewer. The app places proposals in its review queue. Township officials receive them only if they are given access to that installation. Use a private Codespaces preview and sample contact details for the demonstration.
+The queue and rooms are shared by browsers connected to this server. Proposals and the host contact information stay visible to the submitter and reviewers. The hub’s review queue is independent of municipal approvals.
 
 ## Pages and interactions
 
@@ -45,7 +45,7 @@ The queue and rooms are shared by browsers connected to this server. Proposals a
 - The navigation focuses on the four main pages. Resident Services groups municipal information and practical guides by task.
 - Bold Archivo headings, Manrope body text, shared focus styles, and repeating content landmarks create a consistent hierarchy. Photo slots sit within related content, separate from the page titles.
 - The month grid keeps private reminders separate from published events. Proposals go to a private board conversation and appear in the shared calendar after approval.
-- Browser storage keeps reminders, saved resources, and display preferences on the current browser. SQLite stores shared proposals, memberships, announcements, and chat. Only members can open room conversations, and only the host or board can post announcements.
+- Browser storage keeps reminders, saved resources, and display preferences on the current browser. SQLite stores shared proposals, memberships, announcements, and chat. Room visitors can read public conversations before joining. Joining allows posting in General chat. Only the host or board can publish announcements.
 
 ## FBLA rubric evidence
 
@@ -72,7 +72,7 @@ The reference is the supplied *2026–2027 Website Design Competitive Events Gui
 
 Collect evidence about the test conditions, including date, browser, viewport, and whether the connection was offline, throttled, or unthrottled. Record the observed results separately from the targets above.
 
-## Prototype verification
+## Browser verification
 
 Chromium checks at 320, 390, 834, 1100, and 1440 pixels covered all five pages, sidebar navigation and direct section links, photo previews, and adding and removing events. Selected automated accessibility rules passed at 390 and 1440 pixels. The static township listings were verified with JavaScript disabled. A temporary test clip verified banner playback and reduced motion. Physical device, participant, and field testing remain evaluation targets.
 
@@ -80,12 +80,12 @@ Chromium checks at 320, 390, 834, 1100, and 1440 pixels covered all five pages, 
 
 The [photo list](PHOTO-LIST.md) describes all 12 photos and gives their exact paths. Upload them in the appropriate folder under [assets/media](assets/media). The site displays named uploads automatically.
 
-Use `assets/media/home/home-banner.mp4` for the original clip. An existing `assets/home-banner.mp4` also works. Regular code updates leave media files in place. Keep a separate backup of media that lives only in a Codespace, especially videos too large to commit to ordinary Git.
+Use `assets/media/home/home-banner.mp4` for the original clip. An existing `assets/home-banner.mp4` also works. A fresh Codespace starts with the files saved in Git. If uploads are missing, open the original instance from [GitHub Codespaces](https://github.com/codespaces) and check `assets/media/` and `assets/home-banner.mp4`. Download any files you recover before moving between Codespaces. In the original Codespace, `git pull --ff-only origin main` pulls code updates without resetting your local uploads.
 
 ## Calendar and news sources
 
 The November 29, 2026 township recording supplies the first six dated listings and three township headlines. Event times, locations, and changes come from the organizer. The recorded events are a dated snapshot. Add current information through the event room or update the dated entries when independently verified.
 
-## Offline demonstration
+## Running offline
 
-Download or clone the repository to the presentation device ahead of time. Start the local Python server and test the pages with the network disconnected. Keep the pages and their bundled assets together. Use the local directory, resident guides, and event rooms during the demo. Two browser profiles on the same device can share the local server without a connection to an external service.
+Download or clone the repository ahead of time. Start the local Python server and keep the pages and their assets together. Two browser profiles on the same device can share the directory, resident guides, and event rooms without a connection to an external service.

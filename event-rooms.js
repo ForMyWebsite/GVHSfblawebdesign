@@ -234,8 +234,10 @@
   function addFact(list, label, value) {
     if (!value) return;
     const item = element('div');
-    item.append(element('dt', '', label), element('dd', '', value));
+    const detail = element('dd', '', value);
+    item.append(element('dt', '', label), detail);
     list.append(item);
+    return detail;
   }
 
   function eventFacts(event, privateProposal) {
@@ -251,19 +253,9 @@
     addFact(facts, 'Accessibility and attendance', event.accessibility);
     details.append(element('h4', '', 'Event details'), facts);
     if (!privateProposal) {
-      const demoCount = 33 + [...event.id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 22;
-      addFact(facts, 'Membership', demoCount + ' demo members');
-      const count = element('p', 'room-member-count');
-      updateMembers(count, event.memberCount);
-      details.append(count);
+      addFact(facts, 'Room members', String(event.memberCount ?? 0)).className = 'room-member-count';
     }
     return details;
-  }
-
-  function updateMembers(count, memberCount) {
-    if (!count) return;
-    count.hidden = !memberCount;
-    count.textContent = memberCount + ' joined in this preview';
   }
 
   function renderMessages(messages) {
@@ -285,14 +277,20 @@
       const row = element('li', post.mine ? 'room-message room-message-mine' : 'room-message');
       const bubble = element('div', 'message-bubble');
       const meta = element('div', 'message-meta');
-      const stamp = new Date(post.createdAt);
-      const time = element('time', '', Number.isNaN(stamp.valueOf()) ? '' : postTime.format(stamp));
-      time.dateTime = post.createdAt;
       meta.append(element('strong', '', post.author));
       if (post.isBoard) meta.append(element('span', 'message-role', 'Board'));
-      else if (post.channel === 'announcement') meta.append(element('span', 'message-role', 'Host'));
+      else if (post.channel === 'announcement' && !post.isGuide) meta.append(element('span', 'message-role', 'Host'));
       if (post.affiliation) meta.append(element('span', 'message-affiliation', post.affiliation));
-      bubble.append(meta, element('p', '', post.text), time);
+      if (post.visibility === 'members') meta.append(element('span', 'message-role', 'Members only'));
+      bubble.append(meta, element('p', '', post.text));
+      if (post.createdAt) {
+        const stamp = new Date(post.createdAt);
+        if (!Number.isNaN(stamp.valueOf())) {
+          const time = element('time', '', postTime.format(stamp));
+          time.dateTime = post.createdAt;
+          bubble.append(time);
+        }
+      }
       row.append(bubble);
       list.append(row);
     }
@@ -336,13 +334,15 @@
         published.href = '#room-' + event.id;
         conversation.append(published);
       }
-    } else if (!event.joined) {
-      conversation.append(
-        element('h4', '', 'Join the event room'),
-        element('p', 'room-context', 'Join to read announcements and talk with others who are interested in this event.'),
-        button('Join event room', 'join', true),
-      );
     } else {
+      const roomHeader = element('div', 'room-conversation-heading');
+      const introduction = element('div');
+      introduction.append(element('h4', '', 'Event conversation'));
+      if (!event.joined) {
+        introduction.append(element('p', 'room-context', 'Read announcements and public messages. Join the room to send a message.'));
+        roomHeader.append(introduction, button('Join event room', 'join', true));
+      } else roomHeader.append(introduction);
+      conversation.append(roomHeader);
       const channels = element('div', 'room-tabs room-channels');
       channels.setAttribute('role', 'group');
       channels.setAttribute('aria-label', 'Event room channels');
@@ -353,18 +353,19 @@
       conversation.append(channels);
     }
 
-    if (isProposal || event.joined) {
-      const messagesList = element('ol', thread === 'announcement' && !isProposal
-        ? 'room-messages room-announcements' : 'room-messages');
-      messagesList.setAttribute('aria-live', 'polite');
-      conversation.append(messagesList);
-      if ((isProposal || thread === 'chat' || event.canAnnounce) && !overview.session.hasProfile) {
+    const isAnnouncement = !isProposal && thread === 'announcement';
+    const messagesList = element('ol', isAnnouncement ? 'room-messages room-announcements' : 'room-messages');
+    messagesList.setAttribute('aria-live', 'polite');
+    messagesList.setAttribute('aria-label', isProposal ? 'Board replies' : isAnnouncement ? 'Announcements' : 'General chat');
+    conversation.append(messagesList);
+    if (isProposal || (event.joined && (!isAnnouncement || event.canAnnounce))) {
+      if (!overview.session.hasProfile) {
         conversation.append(button('Set your display name', 'edit-profile', true));
-      } else if (isProposal || thread === 'chat' || event.canAnnounce) {
+      } else {
         const composer = element('form', 'room-composer');
         composer.dataset.messageForm = '';
         const label = isProposal ? (overview.session.isBoard ? 'Message the proposer' : 'Message the board')
-          : thread === 'announcement' ? 'Write an announcement' : 'Write a message';
+          : isAnnouncement ? 'Write an announcement' : 'Write a message';
         const textLabel = element('label', '', label);
         textLabel.htmlFor = 'room-message';
         const input = element('textarea');
@@ -374,11 +375,16 @@
         input.rows = 3;
         input.required = true;
         input.value = draft || '';
-        const send = element('button', 'button button-primary', thread === 'announcement' && !isProposal ? 'Send announcement' : 'Send message');
+        const visibility = element('p', 'composer-visibility', isProposal
+          ? 'Only the submitter and board reviewers can read this message.'
+          : 'Anyone who opens this room can read this message. Keep personal contact information private.');
+        visibility.id = 'room-message-visibility';
+        input.setAttribute('aria-describedby', visibility.id);
+        const send = element('button', 'button button-primary', isAnnouncement ? 'Send announcement' : 'Send message');
         send.type = 'submit';
         const bottom = element('div', 'composer-footer');
         bottom.append(element('small', '', 'Messaging as ' + overview.session.displayName), send);
-        composer.append(textLabel, input, bottom);
+        composer.append(textLabel, visibility, input, bottom);
         conversation.append(composer);
       }
     }
@@ -562,7 +568,10 @@
     const route = current.route;
     const path = routePath(route);
     const body = { text: form.elements.text.value };
-    if (route.type === 'room') body.channel = thread;
+    if (route.type === 'room') {
+      body.channel = thread;
+      body.visibility = 'public';
+    }
     try {
       await request(path + '/messages', body);
       form.reset();
@@ -604,7 +613,8 @@
         else {
           current.messages = data.messages;
           current.event = data.event;
-          updateMembers(screen.querySelector('.room-member-count'), data.event.memberCount);
+          const count = screen.querySelector('.room-member-count');
+          if (count) count.textContent = String(data.event.memberCount ?? 0);
           renderMessages(data.messages);
         }
       } else {

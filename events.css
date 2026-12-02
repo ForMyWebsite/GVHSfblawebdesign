@@ -80,7 +80,7 @@
   display: flex;
   align-items: flex-start;
   flex-direction: column;
-  gap: .22rem;
+  gap: .3rem;
   width: 100%;
   min-height: clamp(6.4rem, 9vw, 7.1rem);
   padding: .42rem .38rem;
@@ -103,42 +103,20 @@
 }
 
 .event-chip {
-  --chip-bg: #e8efe2;
-  --chip-text: #253e2b;
-  --chip-line: #b7c9ad;
+  --chip-bg: #285e42;
   padding: .18rem .36rem;
-  border: 1px solid var(--chip-line);
+  border: 1px solid transparent;
   border-radius: .25rem;
   background: var(--chip-bg);
-  color: var(--chip-text);
+  color: #fff;
   font-size: .74rem;
   line-height: 1.24;
   font-weight: 750;
 }
 
-.event-chip[data-kind="community"] {
-  --chip-bg: #e2edf7;
-  --chip-text: #1d4164;
-  --chip-line: #b3cbe1;
-}
+.event-chip[data-kind="personal"] { --chip-bg: #254d82; }
 
-.event-chip[data-kind="personal"] {
-  --chip-bg: #eee7f3;
-  --chip-text: #4c375d;
-  --chip-line: #cdbed8;
-}
-
-.event-chip[data-kind="pending"] {
-  --chip-bg: #fff0d3;
-  --chip-text: #613b10;
-  --chip-line: #ddbb80;
-}
-
-.event-chip[data-kind="declined"] {
-  --chip-bg: #f9e6e7;
-  --chip-text: #70293a;
-  --chip-line: #deb3ba;
-}
+.event-chip[data-kind="pending"] { --chip-bg: #8e4212; }
 
 :root[data-contrast="monochrome"] .event-chip { filter: grayscale(1); }
 
@@ -160,16 +138,7 @@
 
 .month-proposal-status { font-size: .66rem; }
 
-.month-event-count, .month-compact-status { display: none; }
-
-.month-event-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-  list-style: none;
-  margin: .7rem 0 0;
-  padding: 0;
-}
+.month-compact-status { display: none; }
 
 .month-picker-hint {
   margin: .65rem 0 .4rem;
@@ -266,6 +235,12 @@
   font-family: var(--heading);
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.3;
+}
+
+.dated-summary {
+  margin: .25rem 0 0;
+  color: var(--muted);
+  font-size: .88rem;
 }
 
 .dated-source {
@@ -470,19 +445,7 @@
 
   .month-compact-status-count { display: block; }
 
-  .month-event-count {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.18rem;
-    min-height: 1.18rem;
-    padding-inline: .14rem;
-    border: 1px solid var(--line);
-    border-radius: .25rem;
-    background: var(--wash);
-    color: var(--ink);
-    font-size: .65rem;
-    line-height: 1;
-  }
+
 }
 
 @media (max-width: 34rem) {

@@ -102,7 +102,7 @@
 .room-facts dl div { padding: .55rem 0; border-bottom: 1px solid var(--line); }
 .room-facts dt { font-size: .78rem; font-weight: 800; color: var(--muted); }
 .room-facts dd { margin: .16rem 0 0; font-size: .94rem; }
-.room-member-count { margin: .65rem 0 0; color: var(--muted); font-size: .82rem; }
+.room-facts .room-member-count { font-weight: 750; }
 .room-overview {
   padding: .3rem 0 1.25rem;
   margin: 0 0 1.25rem;
@@ -119,6 +119,15 @@
 }
 .room-conversation { min-width: 0; }
 .room-conversation h4, .room-facts h4 { font: 780 1.08rem/1.25 var(--heading); margin: 0 0 .45rem; }
+.room-conversation-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: .45rem 1rem;
+  margin-bottom: .7rem;
+}
+.room-conversation-heading .room-context { margin: 0; }
 .decision-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin: .9rem 0; }
 .room-messages {
   display: flex;
@@ -166,6 +175,7 @@
   font-weight: 800;
 }
 .room-composer { margin-top: 1rem; }
+.composer-visibility { margin: 0 0 .45rem; color: var(--muted); font-size: .82rem; }
 .room-composer textarea, .proposal-dialog :is(input, textarea) {
   display: block;
   width: 100%;

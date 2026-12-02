@@ -1,4 +1,4 @@
-"""Serve Concord Together and its private preview event hub."""
+"""Serve Concord Together and its community event hub."""
 
 import argparse
 import contextlib
@@ -37,20 +37,61 @@ PROPOSAL_TEXT_LIMITS = {
 }
 EVENT_LISTINGS = (
     ("council-public-meeting", "Council Public Meeting", "2026-12-01",
-     "The December 1 listing is for a public meeting of Concord Township Council. "
-     "Use this room to discuss attending and follow announcements for confirmed meeting details."),
+     "The December 1 listing is for a public meeting of Concord Township Council. Use this room to "
+     "discuss attendance, questions about the agenda, and ways to follow council business. The listing "
+     "available to the hub confirms the date. It does not include a start time or venue."),
     ("noise-ordinance-hearing", "Noise Ordinance Public Hearing", "2026-12-02",
-     "The December 2 public hearing concerns the Township noise ordinance. "
-     "Join the room to follow scheduling updates and discuss the hearing with other attendees."),
+     "The December 2 public hearing concerns the Township noise ordinance. The room focuses on the "
+     "hearing and how residents can follow or take part. The listing does not include the hearing "
+     "time, location, or instructions for public comment."),
     ("concord-holiday-celebration", "Concord Celebrates the Holidays & Santa Visits", "2026-12-04",
-     "The Township's December 4 calendar entry lists a Concord holiday celebration and Santa visits. "
-     "Check the room for timing or location updates as they are confirmed."),
+     "The December 4 calendar entry lists a Concord holiday celebration and Santa visits. Families "
+     "can use this room to plan their visit and share confirmed details about the schedule and location. "
+     "The listing does not include a start time or venue."),
     ("miss-brooke-music", "Miss Brooke Music Holiday Class", "2026-12-05",
-     "Miss Brooke Music Holiday Class appears on the Township calendar for December 5. "
-     "Use the room to follow confirmed class details and coordinate with other attendees."),
+     "Miss Brooke Music Holiday Class is listed on December 5. Use this room for the class schedule, "
+     "arrival questions, and any confirmed registration details. The listing does not specify the "
+     "venue, time, age range, or what to bring."),
     ("conditional-use-hearing", "Conditional Use Public Hearing for Concord Acquisition, LLC",
      "2026-12-08", "The December 8 calendar lists a continuation of the public hearing on the "
-     "conditional use application for Concord Acquisition, LLC. Follow the room for confirmed updates."),
+     "conditional use application for Concord Acquisition, LLC. This room follows that application "
+     "and any confirmed hearing updates. Venue, time, and application materials are not listed here."),
+)
+ROOM_GUIDES = {
+    "council-public-meeting": (
+        "The public Council meeting is listed for December 1. The available listing does not "
+        "include a start time or venue.",
+        "If you're planning to attend, what would help you find the right place or follow the agenda?",
+        "Use this thread to ask how to take part or share confirmed accessibility details.",
+    ),
+    "noise-ordinance-hearing": (
+        "The December 2 hearing concerns the Township noise ordinance. The available listing "
+        "does not include a start time or venue.",
+        "What do you want to understand about the hearing or public comment process?",
+        "If you're sharing a question about the ordinance, keep it focused on the proposal and hearing.",
+    ),
+    "concord-holiday-celebration": (
+        "The December 4 listing combines a Concord holiday celebration with Santa visits. "
+        "Start time and venue are not listed here.",
+        "Planning a family visit? This is a place to ask about arrival, parking, or accessibility.",
+        "If you find a confirmed event schedule, you can share it with neighbors here.",
+    ),
+    "miss-brooke-music": (
+        "Miss Brooke Music Holiday Class is listed for December 5. Registration and class "
+        "details are not included in the available listing.",
+        "What would make it easier to decide whether the class is right for your household?",
+        "Use this thread to ask about registration or what participants should bring.",
+    ),
+    "conditional-use-hearing": (
+        "The December 8 hearing continues the conditional use application for Concord Acquisition, LLC.",
+        "What information about attending or following the continued hearing would help?",
+        "This thread is for questions about the named application and confirmed hearing updates.",
+    ),
+}
+DEFAULT_ROOM_GUIDE = (
+    "The calendar shows the event details supplied by the organizer. Watch this channel for confirmed changes.",
+    "Have a question about attending? Use this discussion to ask about arrival, registration, or accessibility.",
+    "If you're sharing an update, include where it came from so others can confirm it.",
 )
 
 
@@ -144,7 +185,8 @@ class CommunityServer(ThreadingHTTPServer):
                     id INTEGER PRIMARY KEY, event TEXT NOT NULL REFERENCES events(id),
                     author TEXT NOT NULL, isBoard INTEGER NOT NULL,
                     text TEXT NOT NULL, channel TEXT NOT NULL, createdAt TEXT NOT NULL,
-                    sender TEXT REFERENCES sessions(id), affiliation TEXT NOT NULL DEFAULT ''
+                    sender TEXT REFERENCES sessions(id), affiliation TEXT NOT NULL DEFAULT '',
+                    public INTEGER NOT NULL DEFAULT 0
                 );
                 CREATE INDEX IF NOT EXISTS proposal_owner ON events(owner, status);
                 CREATE INDEX IF NOT EXISTS message_thread ON messages(event, channel, id);
@@ -160,6 +202,8 @@ class CommunityServer(ThreadingHTTPServer):
                 db.execute("ALTER TABLE messages ADD COLUMN sender TEXT REFERENCES sessions(id)")
             if "affiliation" not in message_columns:
                 db.execute("ALTER TABLE messages ADD COLUMN affiliation TEXT NOT NULL DEFAULT ''")
+            if "public" not in message_columns:
+                db.execute("ALTER TABLE messages ADD COLUMN public INTEGER NOT NULL DEFAULT 0")
             db.executemany("""
                 INSERT INTO events (id, title, date, description, status, source, createdAt)
                 VALUES (?, ?, ?, ?, 'approved', 'township-listing', ?)
@@ -421,7 +465,7 @@ class Handler(SimpleHTTPRequestHandler):
             event = self.get_event(db, event_id, private)
             if not posting and not action:
                 payload = self.event_view(db, event, private)
-                messages = self.thread(db, event_id, private) if private or payload["joined"] else []
+                messages = self.thread(db, event_id, private, payload["joined"])
                 return 200, {"event": payload, "messages": messages}
 
             if posting and action == "messages":
@@ -437,7 +481,7 @@ class Handler(SimpleHTTPRequestHandler):
     def board_access(self, path, body):
         if path == "board":
             if not self.server.board_key:
-                raise ApiError(503, "Board access is not configured for this preview.")
+                raise ApiError(503, "Board access is unavailable.")
             self.server.limit(self.client_address[0], "board", 6, 300)
             key = body.get("key")
             if (not isinstance(key, str) or len(key) > 200
@@ -513,19 +557,44 @@ class Handler(SimpleHTTPRequestHandler):
         """, event)
         return self.event_view(db, self.get_event(db, event["id"], True), private=True)
 
-    def thread(self, db, event_id, private):
+    def thread(self, db, event_id, private, joined):
         filter_sql = "channel = 'review'" if private else "channel IN ('chat', 'announcement')"
+        if not private and not joined:
+            # Default visibility for migrated member posts stays members-only.
+            filter_sql += " AND public = 1"
         recent = db.execute("""
             SELECT id, author, isBoard, text, channel, createdAt, affiliation,
-                   sender = ? AS mine
+                   sender = ? AS mine, public
             FROM messages
             WHERE event = ? AND """ + filter_sql + " ORDER BY id DESC LIMIT 200",
             (self.session_id, event_id),
         )
-        return [
-            {**dict(row), "isBoard": bool(row["isBoard"]), "mine": bool(row["mine"])}
-            for row in reversed(recent.fetchall())
-        ]
+        messages = []
+        if not private:
+            for index, text in enumerate(ROOM_GUIDES.get(event_id, DEFAULT_ROOM_GUIDE)):
+                messages.append({
+                    "id": f"guide-{index}",
+                    "author": "Room guide",
+                    "affiliation": "",
+                    "isBoard": False,
+                    "mine": False,
+                    "isGuide": True,
+                    "visibility": "public",
+                    "text": text,
+                    "channel": "announcement" if index == 0 else "chat",
+                    "createdAt": None,
+                })
+        for row in reversed(recent.fetchall()):
+            message = dict(row)
+            public = message.pop("public")
+            message.update(
+                isBoard=bool(row["isBoard"]),
+                mine=bool(row["mine"]),
+                isGuide=False,
+                visibility="private" if private else ("public" if public else "members"),
+            )
+            messages.append(message)
+        return messages
 
     def add_message(self, db, event, body, private):
         channel = "review" if private else body.get("channel")
@@ -546,11 +615,19 @@ class Handler(SimpleHTTPRequestHandler):
             "channel": channel,
             "createdAt": timestamp(),
         }
+        # Only clients that showed a publication disclosure opt into guest visibility.
+        public = not private and body.get("visibility") == "public"
         saved = db.execute("""
-            INSERT INTO messages (event, author, isBoard, text, channel, createdAt, affiliation, sender)
-            VALUES (:event, :author, :isBoard, :text, :channel, :createdAt, :affiliation, :sender)
-        """, {"event": event["id"], "sender": self.session_id, **message})
-        return {"id": saved.lastrowid, "mine": True, **message}
+            INSERT INTO messages (event, author, isBoard, text, channel, createdAt, affiliation, sender, public)
+            VALUES (:event, :author, :isBoard, :text, :channel, :createdAt, :affiliation, :sender, :public)
+        """, {"event": event["id"], "sender": self.session_id, "public": int(public), **message})
+        return {
+            "id": saved.lastrowid,
+            "mine": True,
+            "isGuide": False,
+            "visibility": "private" if private else ("public" if public else "members"),
+            **message,
+        }
 
     def decide(self, db, event, body):
         if not self.is_board:
