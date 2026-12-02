@@ -26,7 +26,7 @@ export CONCORD_BOARD_KEY
 python3 server.py --port 8080
 ```
 
-In a separate browser profile connected to the same preview, open **Community Calendar → Event rooms → My proposals** and enter the key to open the review queue. In the first profile, submit a sample proposal from a date or from Event rooms. Reviewers can ask questions or approve and publish the event. Open the published room, join it, and try an announcement as the host or reviewer and a chat message as an attendee.
+In a separate browser profile, open the private preview address followed by `/events.html#review=YOUR_REVIEWER_KEY`. Use a URL-safe key made of letters, numbers, dashes, and underscores. The hub exchanges the key for reviewer access and clears it from the address bar. Keep that link private. In the first profile, submit a sample proposal from a date or from Event rooms. The submitter sees a labeled proposal chip on their own calendar while it is in review. Reviewers can ask questions or approve and publish the event. Open the published room, enter a display name to join, and try an announcement as the host or reviewer and a chat message as an attendee. Member numbers marked “demo” are sample values for the presentation.
 
 The queue and rooms are shared by browsers connected to this server. Proposals and host contact information stay visible to the submitter and reviewer. The app places proposals in its review queue. Township officials receive them only if they are given access to that installation. Use a private Codespaces preview and sample contact details for the demonstration.
 

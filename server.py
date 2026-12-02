@@ -37,15 +37,20 @@ PROPOSAL_TEXT_LIMITS = {
 }
 EVENT_LISTINGS = (
     ("council-public-meeting", "Council Public Meeting", "2026-12-01",
-     "Public Township Council meeting listed for December 1, 2026."),
+     "The December 1 listing is for a public meeting of Concord Township Council. "
+     "Use this room to discuss attending and follow announcements for confirmed meeting details."),
     ("noise-ordinance-hearing", "Noise Ordinance Public Hearing", "2026-12-02",
-     "Public hearing on the noise ordinance listed for December 2, 2026."),
+     "The December 2 public hearing concerns the Township noise ordinance. "
+     "Join the room to follow scheduling updates and discuss the hearing with other attendees."),
     ("concord-holiday-celebration", "Concord Celebrates the Holidays & Santa Visits", "2026-12-04",
-     "Holiday celebration and Santa visits listed for December 4, 2026."),
+     "The Township's December 4 calendar entry lists a Concord holiday celebration and Santa visits. "
+     "Check the room for timing or location updates as they are confirmed."),
     ("miss-brooke-music", "Miss Brooke Music Holiday Class", "2026-12-05",
-     "Holiday music class listed for December 5, 2026."),
+     "Miss Brooke Music Holiday Class appears on the Township calendar for December 5. "
+     "Use the room to follow confirmed class details and coordinate with other attendees."),
     ("conditional-use-hearing", "Conditional Use Public Hearing for Concord Acquisition, LLC",
-     "2026-12-08", "Continued conditional use public hearing listed for December 8, 2026."),
+     "2026-12-08", "The December 8 calendar lists a continuation of the public hearing on the "
+     "conditional use application for Concord Acquisition, LLC. Follow the room for confirmed updates."),
 )
 
 
@@ -118,7 +123,8 @@ class CommunityServer(ThreadingHTTPServer):
             db.execute("PRAGMA journal_mode = WAL")
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS sessions (
-                    id TEXT PRIMARY KEY, name TEXT NOT NULL, expires INTEGER NOT NULL
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, expires INTEGER NOT NULL,
+                    affiliation TEXT NOT NULL DEFAULT '', has_profile INTEGER NOT NULL DEFAULT 0
                 );
                 CREATE TABLE IF NOT EXISTS events (
                     id TEXT PRIMARY KEY, owner TEXT REFERENCES sessions(id),
@@ -137,14 +143,27 @@ class CommunityServer(ThreadingHTTPServer):
                 CREATE TABLE IF NOT EXISTS messages (
                     id INTEGER PRIMARY KEY, event TEXT NOT NULL REFERENCES events(id),
                     author TEXT NOT NULL, isBoard INTEGER NOT NULL,
-                    text TEXT NOT NULL, channel TEXT NOT NULL, createdAt TEXT NOT NULL
+                    text TEXT NOT NULL, channel TEXT NOT NULL, createdAt TEXT NOT NULL,
+                    sender TEXT REFERENCES sessions(id), affiliation TEXT NOT NULL DEFAULT ''
                 );
                 CREATE INDEX IF NOT EXISTS proposal_owner ON events(owner, status);
                 CREATE INDEX IF NOT EXISTS message_thread ON messages(event, channel, id);
             """)
+            db.execute("BEGIN IMMEDIATE")
+            session_columns = {column["name"] for column in db.execute("PRAGMA table_info(sessions)")}
+            if "affiliation" not in session_columns:
+                db.execute("ALTER TABLE sessions ADD COLUMN affiliation TEXT NOT NULL DEFAULT ''")
+            if "has_profile" not in session_columns:
+                db.execute("ALTER TABLE sessions ADD COLUMN has_profile INTEGER NOT NULL DEFAULT 0")
+            message_columns = {column["name"] for column in db.execute("PRAGMA table_info(messages)")}
+            if "sender" not in message_columns:
+                db.execute("ALTER TABLE messages ADD COLUMN sender TEXT REFERENCES sessions(id)")
+            if "affiliation" not in message_columns:
+                db.execute("ALTER TABLE messages ADD COLUMN affiliation TEXT NOT NULL DEFAULT ''")
             db.executemany("""
-                INSERT OR IGNORE INTO events (id, title, date, description, status, source, createdAt)
+                INSERT INTO events (id, title, date, description, status, source, createdAt)
                 VALUES (?, ?, ?, ?, 'approved', 'township-listing', ?)
+                ON CONFLICT(id) DO UPDATE SET description = excluded.description WHERE events.source = 'township-listing'
             """, ((slug, title, day, text, timestamp()) for slug, title, day, text in EVENT_LISTINGS))
         super().__init__(address, Handler)
 
@@ -315,14 +334,15 @@ class Handler(SimpleHTTPRequestHandler):
             session = db.execute("SELECT * FROM sessions WHERE id = ? AND expires > ?",
                                  (token_hash, int(time.time()))).fetchone()
             if session:
-                return session["id"], session["name"]
+                return session["id"], session["name"], session["affiliation"], bool(session["has_profile"])
 
         token = secrets.token_urlsafe(32)
         token_hash = hashlib.sha256(token.encode()).hexdigest()
         name = "Neighbor " + token_hash[:6].upper()
-        db.execute("INSERT INTO sessions VALUES (?, ?, ?)", (token_hash, name, int(time.time()) + SESSION_TTL))
+        db.execute("INSERT INTO sessions (id, name, expires) VALUES (?, ?, ?)",
+                   (token_hash, name, int(time.time()) + SESSION_TTL))
         self.new_cookie = token
-        return token_hash, name
+        return token_hash, name, "", False
 
     def handle_api(self):
         self.new_cookie = None
@@ -338,7 +358,7 @@ class Handler(SimpleHTTPRequestHandler):
             with contextlib.closing(self.server.connect()) as db, db:
                 if posting:
                     db.execute("BEGIN IMMEDIATE")
-                self.session_id, self.display_name = self.session(db)
+                self.session_id, self.display_name, self.affiliation, self.has_profile = self.session(db)
                 with self.server.lock:
                     self.is_board = self.session_id in self.server.board_sessions
                 status, payload = self.route(db, path, posting, body)
@@ -363,11 +383,30 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(encoded)
 
     def session_view(self):
-        return {"displayName": self.display_name, "isBoard": self.is_board}
+        return {
+            "displayName": self.display_name,
+            "affiliation": self.affiliation,
+            "hasProfile": self.has_profile,
+            "isBoard": self.is_board,
+        }
+
+    def save_profile(self, db, body):
+        name = " ".join(field_text(body, "displayName", 60).split())
+        affiliation = " ".join(field_text(body, "affiliation", 100, optional=True).split())
+        db.execute("UPDATE sessions SET name = ?, affiliation = ?, has_profile = 1 WHERE id = ?",
+                   (name, affiliation, self.session_id))
+        self.display_name, self.affiliation, self.has_profile = name, affiliation, True
+        return self.session_view()
+
+    def require_profile(self):
+        if not self.has_profile:
+            raise ApiError(409, "Save a display name first.")
 
     def route(self, db, path, posting, body):
         if path == "session" and not posting:
             return 200, self.session_view()
+        if path == "profile" and posting:
+            return 200, self.save_profile(db, body)
         if path in {"board", "board/logout"} and posting:
             return 200, self.board_access(path, body)
         if path == "community" and not posting:
@@ -390,6 +429,7 @@ class Handler(SimpleHTTPRequestHandler):
             if posting and action == "decision" and private:
                 return 200, {"event": self.decide(db, event, body)}
             if posting and action == "join" and not private:
+                self.require_profile()
                 db.execute("INSERT OR IGNORE INTO members VALUES (?, ?)", (event_id, self.session_id))
                 return 200, {"event": self.event_view(db, event, private=False)}
         raise ApiError(404, "This endpoint does not exist.")
@@ -420,7 +460,10 @@ class Handler(SimpleHTTPRequestHandler):
         else:
             proposals = db.execute("SELECT * FROM events WHERE " + common
                                    + " AND owner = ? ORDER BY createdAt DESC", (self.session_id,)).fetchall()
-        rooms = db.execute("SELECT * FROM events WHERE status = 'approved' ORDER BY date, time, title").fetchall()
+        rooms = db.execute("""
+            SELECT events.*, (SELECT COUNT(*) FROM members WHERE event = events.id) AS memberCount
+            FROM events WHERE status = 'approved' ORDER BY date, time, title
+        """).fetchall()
         return {
             "session": self.session_view(),
             "proposals": [self.event_view(db, row, True, row["id"] in joined) for row in proposals],
@@ -448,9 +491,15 @@ class Handler(SimpleHTTPRequestHandler):
         result["canAnnounce"] = joined and (self.is_board or event["owner"] == self.session_id)
         if private:
             result["contact"] = event["contact"]
+            result["isOwn"] = event["owner"] == self.session_id
+        else:
+            result["memberCount"] = event["memberCount"] if "memberCount" in event.keys() else db.execute(
+                "SELECT COUNT(*) FROM members WHERE event = ?", (event["id"],)
+            ).fetchone()[0]
         return result
 
     def submit_proposal(self, db, body):
+        self.require_profile()
         event = {"id": secrets.token_hex(16), "owner": self.session_id, "createdAt": timestamp(),
                  **proposal_fields(body)}
         db.execute("""
@@ -467,9 +516,16 @@ class Handler(SimpleHTTPRequestHandler):
     def thread(self, db, event_id, private):
         filter_sql = "channel = 'review'" if private else "channel IN ('chat', 'announcement')"
         recent = db.execute("""
-            SELECT id, author, isBoard, text, channel, createdAt FROM messages
-            WHERE event = ? AND """ + filter_sql + " ORDER BY id DESC LIMIT 200", (event_id,))
-        return [{**dict(row), "isBoard": bool(row["isBoard"])} for row in reversed(recent.fetchall())]
+            SELECT id, author, isBoard, text, channel, createdAt, affiliation,
+                   sender = ? AS mine
+            FROM messages
+            WHERE event = ? AND """ + filter_sql + " ORDER BY id DESC LIMIT 200",
+            (self.session_id, event_id),
+        )
+        return [
+            {**dict(row), "isBoard": bool(row["isBoard"]), "mine": bool(row["mine"])}
+            for row in reversed(recent.fetchall())
+        ]
 
     def add_message(self, db, event, body, private):
         channel = "review" if private else body.get("channel")
@@ -481,18 +537,20 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ApiError(403, "Join the room before posting.")
             if channel == "announcement" and not access["canAnnounce"]:
                 raise ApiError(403, "Announcements are available to the event host and board.")
+        self.require_profile()
         message = {
-            "author": "Board reviewer" if self.is_board else self.display_name,
+            "author": self.display_name,
+            "affiliation": self.affiliation,
             "isBoard": self.is_board,
             "text": field_text(body, "text", 1200),
             "channel": channel,
             "createdAt": timestamp(),
         }
         saved = db.execute("""
-            INSERT INTO messages (event, author, isBoard, text, channel, createdAt)
-            VALUES (:event, :author, :isBoard, :text, :channel, :createdAt)
-        """, {"event": event["id"], **message})
-        return {"id": saved.lastrowid, **message}
+            INSERT INTO messages (event, author, isBoard, text, channel, createdAt, affiliation, sender)
+            VALUES (:event, :author, :isBoard, :text, :channel, :createdAt, :affiliation, :sender)
+        """, {"event": event["id"], "sender": self.session_id, **message})
+        return {"id": saved.lastrowid, "mine": True, **message}
 
     def decide(self, db, event, body):
         if not self.is_board:

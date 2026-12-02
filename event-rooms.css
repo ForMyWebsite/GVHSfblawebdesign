@@ -73,9 +73,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
-.board-access label, .room-composer label { display: block; margin-bottom: .35rem; font-weight: 800; }
-.board-key-row { display: flex; align-items: start; flex-wrap: wrap; gap: .5rem; }
-.board-key-row input { flex: 1 1 10rem; }
+.room-composer label { display: block; margin-bottom: .35rem; font-weight: 800; }
 .room-back { display: inline-block; margin-bottom: 1rem; font-weight: 750; font-size: .88rem; }
 .room-title {
   padding: clamp(1rem, 3vw, 1.65rem);
@@ -104,25 +102,63 @@
 .room-facts dl div { padding: .55rem 0; border-bottom: 1px solid var(--line); }
 .room-facts dt { font-size: .78rem; font-weight: 800; color: var(--muted); }
 .room-facts dd { margin: .16rem 0 0; font-size: .94rem; }
-.room-description { margin: 1rem 0 0; white-space: pre-wrap; }
+.room-member-count { margin: .65rem 0 0; color: var(--muted); font-size: .82rem; }
+.room-overview {
+  padding: .3rem 0 1.25rem;
+  margin: 0 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.room-overview h4 { font: 780 1.3rem/1.25 var(--heading); margin: .25rem 0 .45rem; }
+.room-overview p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .room-conversation { min-width: 0; }
 .room-conversation h4, .room-facts h4 { font: 780 1.08rem/1.25 var(--heading); margin: 0 0 .45rem; }
 .decision-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin: .9rem 0; }
 .room-messages {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
   max-height: 28rem;
   overflow: auto;
-  padding-inline: .2rem;
+  padding: .8rem .2rem 0;
   scrollbar-gutter: stable;
 }
 .room-message {
-  padding: .9rem 0;
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-start;
   overflow-wrap: anywhere;
 }
-.room-message p { margin: .35rem 0 0; white-space: pre-wrap; }
+.room-message-mine { justify-content: flex-end; }
+.message-bubble {
+  max-width: min(100%, 32rem);
+  width: fit-content;
+  padding: .6rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem .85rem .85rem .85rem;
+  background: var(--white);
+}
+.room-message-mine .message-bubble {
+  border-radius: .85rem .3rem .85rem .85rem;
+  border-color: var(--moss);
+  background: var(--wash);
+}
+.room-announcements .message-bubble {
+  width: 100%;
+  max-width: none;
+  border-inline-start: 3px solid var(--moss);
+  border-radius: .2rem;
+}
+.message-bubble p { margin: .25rem 0; white-space: pre-wrap; }
 .message-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; }
 .message-meta strong { font-size: .88rem; }
-.message-meta time { color: var(--muted); font-size: .75rem; }
+.message-affiliation, .message-bubble time { color: var(--muted); font-size: .75rem; }
+.message-bubble time { display: block; }
 .message-role {
   background: var(--wash);
   padding: .04rem .4rem;
@@ -130,7 +166,7 @@
   font-weight: 800;
 }
 .room-composer { margin-top: 1rem; }
-.room-composer textarea, .proposal-dialog :is(input, textarea), .board-key-row input {
+.room-composer textarea, .proposal-dialog :is(input, textarea) {
   display: block;
   width: 100%;
   min-width: 0;
@@ -175,3 +211,7 @@
   .room-row-link .room-status { grid-column: 2; }
   .proposal-dialog [data-proposal-form] { grid-template-columns: minmax(0, 1fr); }
 }
+
+.profile-dialog { width: min(93vw, 31rem); }
+.profile-dialog [data-profile-form] { display: grid; gap: .8rem; margin-top: 1rem; }
+.profile-dialog [data-profile-form] > button { justify-self: start; }

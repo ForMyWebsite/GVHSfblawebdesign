@@ -1,8 +1,12 @@
+import hashlib
 import http.cookiejar
 import json
+import sqlite3
 import tempfile
 import threading
+import time
 import unittest
+from contextlib import closing
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
@@ -28,6 +32,12 @@ class CommunityTest(unittest.TestCase):
         self.owner, self.neighbor, self.board = (
             build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar())) for _ in range(3)
         )
+        for client, name, affiliation in (
+            (self.owner, "Avery", "Park Volunteers"),
+            (self.neighbor, "Jules", ""),
+            (self.board, "Morgan", ""),
+        ):
+            self.request(client, "/api/profile", {"displayName": name, "affiliation": affiliation})
 
     def request(self, client, route, body=None, status=200, headers=None):
         data = json.dumps(body).encode() if body is not None else None
@@ -57,6 +67,7 @@ class CommunityTest(unittest.TestCase):
         proposal = "/api/proposals/" + event["id"]
         room = "/api/rooms/" + event["id"]
         self.assertEqual(event["status"], "pending")
+        self.assertTrue(event["isOwn"])
         self.assertEqual(event["contact"], "organizer@example.org")
         self.assertEqual(self.request(self.neighbor, "/api/community")["proposals"], [])
         self.request(self.neighbor, proposal, status=404)
@@ -67,7 +78,13 @@ class CommunityTest(unittest.TestCase):
         self.assertTrue(session["isBoard"])
         self.request(self.board, proposal + "/messages", {"text": "Where should volunteers park?"}, status=201)
         self.request(self.owner, proposal + "/messages", {"text": "Use the visitor lot."}, status=201)
-        self.assertEqual(len(self.request(self.owner, proposal)["messages"]), 2)
+        review = self.request(self.owner, proposal)
+        self.assertEqual(len(review["messages"]), 2)
+        self.assertEqual([message["mine"] for message in review["messages"]], [False, True])
+        self.assertEqual(review["messages"][0]["author"], "Morgan")
+        self.assertTrue(review["messages"][0]["isBoard"])
+        self.assertEqual(review["messages"][1]["affiliation"], "Park Volunteers")
+        self.assertFalse(self.request(self.board, proposal)["event"]["isOwn"])
         self.request(self.board, proposal + "/decision", {"decision": "approved"})
         self.request(self.board, proposal + "/decision", {"decision": "declined"}, status=409)
         approved = self.request(self.neighbor, room)
@@ -81,12 +98,16 @@ class CommunityTest(unittest.TestCase):
         self.request(self.neighbor, room + "/messages", {"text": "Invalid", "channel": []}, status=400)
         self.request(self.neighbor, room + "/messages", {"text": "I'll come", "channel": "chat"}, status=201)
         self.request(self.neighbor, room + "/messages", {"text": "New time", "channel": "announcement"}, status=403)
-        self.request(self.owner, room + "/join", {})
+        joined = self.request(self.owner, room + "/join", {})["event"]
+        self.assertEqual(joined["memberCount"], 2)
         self.request(self.owner, room + "/messages", {
             "text": "Bring gloves.", "channel": "announcement",
         }, status=201)
         conversation = self.request(self.neighbor, room)["messages"]
         self.assertEqual({row["channel"] for row in conversation}, {"chat", "announcement"})
+        self.assertEqual([message["mine"] for message in conversation], [True, False])
+        self.assertEqual([message["author"] for message in conversation], ["Jules", "Avery"])
+        self.assertTrue(all("sender" not in message for message in conversation))
         self.assertNotIn("Where should volunteers park?", [row["text"] for row in conversation])
         self.assertFalse(self.request(self.board, "/api/board/logout", {})["isBoard"])
         self.request(self.board, proposal, status=404)
@@ -111,6 +132,67 @@ class CommunityTest(unittest.TestCase):
             "miss-brooke-music", "conditional-use-hearing",
         })
         self.assertTrue(all(room["source"] == "township-listing" and "contact" not in room for room in rooms))
+
+    def test_profile_required_and_persistent(self):
+        visitor = build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        room = "/api/rooms/council-public-meeting"
+        self.assertFalse(self.request(visitor, "/api/session")["hasProfile"])
+        self.request(visitor, room + "/join", {}, status=409)
+        self.request(visitor, "/api/proposals", {}, status=409)
+        self.request(visitor, "/api/profile", {"displayName": "  "}, status=400)
+        saved = self.request(visitor, "/api/profile", {"displayName": " Casey  Reed "})
+        self.assertEqual(saved, {
+            "displayName": "Casey Reed", "affiliation": "", "hasProfile": True, "isBoard": False,
+        })
+        self.assertEqual(self.request(visitor, "/api/community")["session"], saved)
+        self.assertEqual(self.request(visitor, room + "/join", {})["event"]["memberCount"], 1)
+        self.assertEqual(self.request(visitor, room + "/join", {})["event"]["memberCount"], 1)
+        self.assertEqual(self.request(self.neighbor, room)["event"]["memberCount"], 1)
+
+    def test_legacy_profiles_migrate_without_losing_memberships_or_messages(self):
+        root = Path(self.temp.name)
+        database = root / "legacy.sqlite3"
+        legacy_token = "a" * 43
+        legacy_id = hashlib.sha256(legacy_token.encode()).hexdigest()
+        with closing(sqlite3.connect(database)) as legacy, legacy:
+            legacy.executescript("""
+                CREATE TABLE sessions (id TEXT PRIMARY KEY, name TEXT NOT NULL, expires INTEGER NOT NULL);
+                CREATE TABLE members (event TEXT NOT NULL, session TEXT NOT NULL, PRIMARY KEY(event, session));
+                CREATE TABLE messages (
+                    id INTEGER PRIMARY KEY, event TEXT NOT NULL, author TEXT NOT NULL,
+                    isBoard INTEGER NOT NULL, text TEXT NOT NULL, channel TEXT NOT NULL, createdAt TEXT NOT NULL
+                );
+            """)
+            legacy.execute("INSERT INTO sessions VALUES (?, ?, ?)", (legacy_id, "Neighbor 123456", int(time.time()) + 300))
+            legacy.execute("INSERT INTO members VALUES (?, ?)", ("council-public-meeting", legacy_id))
+            legacy.execute("INSERT INTO messages VALUES (1, ?, ?, 0, ?, 'chat', ?)", (
+                "council-public-meeting", "Neighbor 123456", "Original message", "2026-12-01T12:00:00Z",
+            ))
+        server = CommunityServer(("127.0.0.1", 0), database, "review-key", root)
+        self.addCleanup(server.server_close)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        self.base = f"http://127.0.0.1:{server.server_port}"
+        visitor = build_opener()
+        headers = {"Cookie": "concord_session=" + legacy_token}
+        room = "/api/rooms/council-public-meeting"
+
+        profile = self.request(visitor, "/api/session", headers=headers)
+        self.assertFalse(profile["hasProfile"])
+        self.assertEqual(profile["displayName"], "Neighbor 123456")
+        existing = self.request(visitor, room, headers=headers)
+        self.assertTrue(existing["event"]["joined"])
+        self.assertEqual(existing["event"]["memberCount"], 1)
+        self.assertEqual(existing["messages"][0]["text"], "Original message")
+        self.assertFalse(existing["messages"][0]["mine"])
+        self.request(visitor, room + "/messages", {"text": "Missing a profile", "channel": "chat"},
+                     status=409, headers=headers)
+        self.request(visitor, "/api/profile", {"displayName": "Taylor"}, headers=headers)
+        self.request(visitor, room + "/messages", {"text": "New message", "channel": "chat"},
+                     status=201, headers=headers)
+        migrated = self.request(visitor, room, headers=headers)["messages"]
+        self.assertEqual([message["author"] for message in migrated], ["Neighbor 123456", "Taylor"])
+        self.assertEqual([message["mine"] for message in migrated], [False, True])
 
     def test_static_files_and_video_ranges(self):
         for route in ("/.git/config", "/events.sqlite3", "/test_server.py", "/assets/"):

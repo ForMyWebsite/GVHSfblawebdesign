@@ -84,6 +84,13 @@
                 </thead>
                 <tbody data-calendar-days></tbody>
               </table>
+              <ul class="month-event-legend" aria-label="Calendar event labels">
+                <li class="event-chip" data-kind="township">Township</li>
+                <li class="event-chip" data-kind="community">Community</li>
+                <li class="event-chip" data-kind="personal">Personal</li>
+                <li class="event-chip" data-kind="pending">Pending</li>
+                <li class="event-chip" data-kind="declined">Declined</li>
+              </ul>
               <p class="month-picker-hint">Select a date to see its agenda, add a personal event, or propose a community event. Use the arrow keys to move between dates.</p>
               <div class="month-picker-footer">
                 <button type="button" data-current-month>This month</button>
@@ -189,6 +196,19 @@
                   <h5 data-agenda-room-title></h5>
                   <time data-agenda-room-date></time>
                   <p data-agenda-room-location hidden></p>
+                </li>
+              </template>
+              <section class="proposal-agenda" data-proposal-agenda aria-labelledby="proposal-agenda-title" hidden>
+                <h4 id="proposal-agenda-title">Your event proposals</h4>
+                <ul class="dated-list" data-proposal-list></ul>
+              </section>
+              <template data-proposal-template>
+                <li class="agenda-room agenda-proposal">
+                  <div>
+                    <h5 data-agenda-proposal-title></h5>
+                    <time data-agenda-proposal-date></time>
+                  </div>
+                  <span class="event-chip" data-agenda-proposal-status></span>
                 </li>
               </template>
               <section class="personal-agenda" data-personal-agenda aria-labelledby="personal-agenda-title" hidden>

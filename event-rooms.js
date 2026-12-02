@@ -18,6 +18,8 @@
 
   let overview;
   let publishedRooms;
+  let ownProposals;
+  let profileAction;
   let active = 'public';
   let thread = 'announcement';
   let current;
@@ -48,6 +50,8 @@
         </div>
         <label>Location<input name="location" required maxlength="120"></label>
         <label>Host or organization<input name="host" required maxlength="100"></label>
+        <label>Your display name<input name="displayName" required maxlength="60" autocomplete="nickname"></label>
+        <label>Group or role <small>(optional)</small><input name="affiliation" maxlength="80"></label>
         <label class="proposal-wide">Organization email or phone
           <input name="contact" required maxlength="120" aria-describedby="private-contact-note">
           <small id="private-contact-note">Only you and the board can see this. Use the host’s public contact information.</small>
@@ -60,14 +64,31 @@
         <button class="button button-primary" type="submit">Send for review</button>
       </form>
     </dialog>
+    <dialog class="proposal-dialog profile-dialog" aria-labelledby="profile-title">
+      <div class="proposal-heading">
+        <h3 id="profile-title">Your room profile</h3>
+        <form method="dialog"><button class="button" type="submit" aria-label="Close profile">Close</button></form>
+      </div>
+      <p>Your display name and optional group or role appear with your messages. A first name or nickname is enough.</p>
+      <form data-profile-form>
+        <label>Display name<input name="displayName" required maxlength="60" autocomplete="nickname" autofocus></label>
+        <label>Group or role <small>(optional)</small><input name="affiliation" maxlength="80"></label>
+        <p class="form-error" role="status" hidden></p>
+        <button class="button button-primary" type="submit">Save profile</button>
+      </form>
+    </dialog>
   `;
 
   const screen = workspace.querySelector('.rooms-view');
   const alert = workspace.querySelector('.rooms-alert');
   const dialog = workspace.querySelector('.proposal-dialog');
+  const profileDialog = workspace.querySelector('.profile-dialog');
+  const profileForm = workspace.querySelector('[data-profile-form]');
+  const profileTitle = profileDialog.querySelector('h3');
+  const profileSubmit = profileForm.querySelector('[type="submit"]');
   const proposalForm = workspace.querySelector('[data-proposal-form]');
   const proposeButton = workspace.querySelector('[data-open-proposal]');
-  document.body.append(dialog);
+  document.body.append(dialog, profileDialog);
 
   function element(tag, className = '', text = '') {
     const node = document.createElement(tag);
@@ -145,6 +166,14 @@
       document.dispatchEvent(new CustomEvent('concord:community-rooms', { detail: overview.rooms }));
       publishedRooms = signature;
     }
+    const proposals = overview.proposals.filter(event => event.isOwn).map(({ id, title, date, time, status }) => ({
+      id, title, date, time, status,
+    }));
+    const proposalSignature = JSON.stringify(proposals);
+    if (ownProposals !== proposalSignature) {
+      document.dispatchEvent(new CustomEvent('concord:community-proposals', { detail: proposals }));
+      ownProposals = proposalSignature;
+    }
     const boardActive = overview.session.isBoard;
     proposeButton.hidden = boardActive;
     document.querySelectorAll('#upcoming [data-open-proposal]').forEach(control => {
@@ -195,23 +224,11 @@
     roomIndex(list);
     screen.append(tabs, list);
 
-    if (active !== 'proposals') return;
-    const board = element('div', 'board-access');
-    if (overview.session.isBoard) {
-      board.append(element('p', '', 'Board review is active in this browser.'), button('Exit board review', 'board-logout'));
-    } else {
-      board.innerHTML = `
-        <form data-board-form>
-          <label for="board-key">Board reviewer key</label>
-          <div class="board-key-row">
-            <input type="password" id="board-key" name="key" required maxlength="160" autocomplete="off">
-            <button class="button" type="submit">Open review queue</button>
-          </div>
-          <p class="form-error" role="status" hidden></p>
-        </form>
-      `;
+    if (active === 'proposals' && overview.session.isBoard) {
+      const board = element('div', 'board-access');
+      board.append(button('Exit board review', 'board-logout'));
+      screen.append(board);
     }
-    screen.append(board);
   }
 
   function addFact(list, label, value) {
@@ -228,13 +245,25 @@
     const time = value => clockTime.format(new Date('2000-01-01T' + value + ':00Z'));
     addFact(facts, 'Date', fullDate);
     if (event.time) addFact(facts, 'Time', time(event.time) + (event.endTime ? ' – ' + time(event.endTime) : '') + ' Eastern');
-    addFact(facts, 'Location', event.location);
+    addFact(facts, 'Location', event.location || 'Location not listed');
     addFact(facts, 'Host', event.host);
     if (privateProposal) addFact(facts, 'Private contact', event.contact);
     addFact(facts, 'Accessibility and attendance', event.accessibility);
     details.append(element('h4', '', 'Event details'), facts);
-    if (event.description) details.append(element('p', 'room-description', event.description));
+    if (!privateProposal) {
+      const demoCount = 33 + [...event.id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 22;
+      addFact(facts, 'Membership', demoCount + ' demo members');
+      const count = element('p', 'room-member-count');
+      updateMembers(count, event.memberCount);
+      details.append(count);
+    }
     return details;
+  }
+
+  function updateMembers(count, memberCount) {
+    if (!count) return;
+    count.hidden = !memberCount;
+    count.textContent = memberCount + ' joined in this preview';
   }
 
   function renderMessages(messages) {
@@ -253,15 +282,18 @@
       return;
     }
     for (const post of filtered) {
-      const row = element('li', 'room-message');
+      const row = element('li', post.mine ? 'room-message room-message-mine' : 'room-message');
+      const bubble = element('div', 'message-bubble');
       const meta = element('div', 'message-meta');
       const stamp = new Date(post.createdAt);
       const time = element('time', '', Number.isNaN(stamp.valueOf()) ? '' : postTime.format(stamp));
       time.dateTime = post.createdAt;
       meta.append(element('strong', '', post.author));
       if (post.isBoard) meta.append(element('span', 'message-role', 'Board'));
-      meta.append(time);
-      row.append(meta, element('p', '', post.text));
+      else if (post.channel === 'announcement') meta.append(element('span', 'message-role', 'Host'));
+      if (post.affiliation) meta.append(element('span', 'message-affiliation', post.affiliation));
+      bubble.append(meta, element('p', '', post.text), time);
+      row.append(bubble);
       list.append(row);
     }
     if (atEnd) list.scrollTop = list.scrollHeight;
@@ -283,6 +315,9 @@
     title.id = route.type + '-' + route.id;
     title.tabIndex = -1;
     head.append(element('span', 'room-status', statusLabel(event)), title);
+
+    const description = element('section', 'room-overview');
+    description.append(element('h4', '', 'About this event'), element('p', '', event.description));
 
     const columns = element('div', 'room-columns');
     columns.append(eventFacts(event, isProposal));
@@ -319,13 +354,16 @@
     }
 
     if (isProposal || event.joined) {
-      const messagesList = element('ol', 'room-messages');
+      const messagesList = element('ol', thread === 'announcement' && !isProposal
+        ? 'room-messages room-announcements' : 'room-messages');
       messagesList.setAttribute('aria-live', 'polite');
       conversation.append(messagesList);
-      if (isProposal || thread === 'chat' || event.canAnnounce) {
+      if ((isProposal || thread === 'chat' || event.canAnnounce) && !overview.session.hasProfile) {
+        conversation.append(button('Set your display name', 'edit-profile', true));
+      } else if (isProposal || thread === 'chat' || event.canAnnounce) {
         const composer = element('form', 'room-composer');
         composer.dataset.messageForm = '';
-        const label = isProposal ? 'Message the board or submitter'
+        const label = isProposal ? (overview.session.isBoard ? 'Message the proposer' : 'Message the board')
           : thread === 'announcement' ? 'Write an announcement' : 'Write a message';
         const textLabel = element('label', '', label);
         textLabel.htmlFor = 'room-message';
@@ -336,17 +374,17 @@
         input.rows = 3;
         input.required = true;
         input.value = draft || '';
-        const send = element('button', 'button button-primary', thread === 'announcement' && !isProposal ? 'Post announcement' : 'Send message');
+        const send = element('button', 'button button-primary', thread === 'announcement' && !isProposal ? 'Send announcement' : 'Send message');
         send.type = 'submit';
         const bottom = element('div', 'composer-footer');
-        bottom.append(element('small', '', 'Posting as ' + overview.session.displayName), send);
+        bottom.append(element('small', '', 'Messaging as ' + overview.session.displayName), send);
         composer.append(textLabel, input, bottom);
         conversation.append(composer);
       }
     }
 
     columns.append(conversation);
-    screen.replaceChildren(back, head, columns);
+    screen.replaceChildren(back, head, description, columns);
     renderMessages(messages);
   }
 
@@ -375,9 +413,23 @@
 
   async function initialize() {
     showAlert('');
+    let reviewError;
+    const reviewKey = new URLSearchParams(location.hash.slice(1)).get('review');
+    if (reviewKey) {
+      history.replaceState(null, '', '#event-rooms');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      try {
+        await request('board', { key: reviewKey });
+        active = 'proposals';
+      } catch (error) {
+        reviewError = error.message;
+      }
+    }
+
     try {
       await loadOverview();
       await renderRoute();
+      if (reviewError) showAlert(reviewError);
     } catch (error) {
       hasServer = false;
       showAlert(error.message);
@@ -393,6 +445,13 @@
       screen.querySelector('[aria-pressed="true"]')?.focus();
     } else if (name === 'retry') {
       await initialize();
+    } else if (name === 'join' || name === 'edit-profile') {
+      profileAction = name;
+      fillProfileForm(profileForm);
+      profileTitle.textContent = name === 'join' ? 'Join event room' : 'Set your display name';
+      profileSubmit.textContent = name === 'join' ? 'Save and join' : 'Save profile';
+      profileForm.querySelector('.form-error').hidden = true;
+      profileDialog.showModal();
     } else if (name === 'announcement' || name === 'chat') {
       if (thread !== name) {
         thread = name;
@@ -403,15 +462,13 @@
       control.disabled = true;
       try {
         if (name === 'board-logout') await request('board/logout', {});
-        else if (name === 'join') await request(routePath(current.route) + '/join', {});
         else {
           const decision = name === 'approve' ? 'approved' : 'declined';
           await request(routePath(current.route) + '/decision', { decision });
         }
         await loadOverview();
         await renderRoute();
-        showAlert(name === 'join' ? 'You joined this event room.'
-          : name === 'approve' ? 'Event approved and added to the public calendar.'
+        showAlert(name === 'approve' ? 'Event approved and added to the public calendar.'
           : name === 'decline' ? 'Proposal declined.' : 'You exited board review.');
       } catch (error) {
         showAlert(error.message);
@@ -433,6 +490,7 @@
       const error = proposalForm.querySelector('.form-error');
       error.hidden = true;
       proposalForm.elements.date.value = trigger.dataset.date || today();
+      fillProfileForm(proposalForm);
       dialog.showModal();
     }
     const roomBack = event.target.closest('[data-rooms-back]');
@@ -448,7 +506,8 @@
     submit.disabled = true;
     notice.hidden = true;
     try {
-      const input = Object.fromEntries(new FormData(proposalForm));
+      const { displayName, affiliation, ...input } = Object.fromEntries(new FormData(proposalForm));
+      overview.session = await request('profile', { displayName, affiliation });
       const { event: saved } = await request('proposals', input);
       dialog.close();
       proposalForm.reset();
@@ -466,31 +525,53 @@
     }
   });
 
+  function fillProfileForm(form) {
+    form.elements.displayName.value = overview?.session.hasProfile ? overview.session.displayName : '';
+    form.elements.affiliation.value = overview?.session.affiliation || '';
+  }
+
+  profileForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const notice = profileForm.querySelector('.form-error');
+    notice.hidden = true;
+    profileSubmit.disabled = true;
+    const route = current?.route;
+    const action = profileAction;
+    try {
+      overview.session = await request('profile', Object.fromEntries(new FormData(profileForm)));
+      if (action === 'join' && route?.type === 'room') await request(routePath(route) + '/join', {});
+      profileDialog.close();
+      await loadOverview();
+      await renderRoute();
+      showAlert(action === 'join' ? 'You joined this event room.' : 'Display name saved.');
+    } catch (error) {
+      notice.textContent = error.message;
+      notice.hidden = false;
+    } finally {
+      profileSubmit.disabled = false;
+    }
+  });
+
   screen.addEventListener('submit', async event => {
     const form = event.target;
-    if (!form.matches('[data-board-form], [data-message-form]')) return;
+    if (!form.matches('[data-message-form]')) return;
     event.preventDefault();
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
     showAlert('');
+    const route = current.route;
+    const path = routePath(route);
+    const body = { text: form.elements.text.value };
+    if (route.type === 'room') body.channel = thread;
     try {
-      if (form.matches('[data-board-form]')) {
-        await request('board', { key: form.elements.key.value });
-        await loadOverview();
-        renderIndex();
-        showAlert('Board review is active.');
-      } else {
-        const route = current.route;
-        const path = routePath(route);
-        const body = { text: form.elements.text.value };
-        if (route.type === 'room') body.channel = thread;
-        await request(path + '/messages', body);
-        form.reset();
-        if (location.hash === '#' + route.type + '-' + route.id) {
-          const data = await request(path);
-          current.messages = data.messages;
-          renderMessages(data.messages);
-        }
+      await request(path + '/messages', body);
+      form.reset();
+      if (location.hash === '#' + route.type + '-' + route.id) {
+        const data = await request(path);
+        if (location.hash !== '#' + route.type + '-' + route.id) return;
+        current.messages = data.messages;
+        renderMessages(data.messages);
+        form.elements.text.focus({ preventScroll: true });
       }
     } catch (error) {
       showAlert(error.message);
@@ -522,6 +603,8 @@
             || data.event.canAnnounce !== before.canAnnounce) renderDetail(route, data);
         else {
           current.messages = data.messages;
+          current.event = data.event;
+          updateMembers(screen.querySelector('.room-member-count'), data.event.memberCount);
           renderMessages(data.messages);
         }
       } else {
